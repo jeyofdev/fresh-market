@@ -1,0 +1,62 @@
+<article
+  class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col shadow-sm hover:border-light-primary transition-colors duration-state-change"
+>
+  <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container-low">
+    <img [src]="product().image" [alt]="product().name" class="w-full h-full object-cover" />
+  </div>
+
+  <div class="p-gutter-md flex flex-col justify-between gap-gutter-md flex-1">
+    <div class="flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span
+          data-design-text-token="label-md"
+          class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
+        >
+          {{ product().category }}
+        </span>
+
+        <span
+          data-design-text-token="label-md"
+          class="font-label text-label-md text-light-on-surface-variant"
+        >
+          {{ product().origin }}
+        </span>
+      </div>
+
+      <h3
+        data-design-text-token="title-md"
+        class="font-headline text-title-md text-light-on-surface"
+      >
+        {{ product().name }}
+      </h3>
+
+      <span
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-light-on-surface-variant"
+      >
+        {{ product().unit }}
+      </span>
+    </div>
+
+    <div
+      class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant"
+    >
+      <span
+        data-design-text-token="title-lg"
+        class="font-headline text-title-lg text-light-on-surface tabular-nums"
+      >
+        {{ product().price | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
+      </span>
+
+      <button
+        type="button"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+          >add_shopping_cart</span
+        >
+        <span>Ajouter</span>
+      </button>
+    </div>
+  </div>
+</article>
