@@ -6,7 +6,8 @@
     "start": "ng serve --port 4200 -o",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "server": "npx json-server db.json --port 3000"
   },
   "private": true,
   "packageManager": "bun@1.1.41",
@@ -21,6 +22,7 @@
     "@spartan-ng/brain": "^1.11.1",
     "class-variance-authority": "^0.7.0",
     "cn": "^0.5.2",
+    "json-server": "^1.0.0-beta.15",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
