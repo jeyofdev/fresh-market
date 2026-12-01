@@ -396,5 +396,31 @@
       "tags": ["Artisanal", "Gourmand"],
       "createdAt": "2026-11-17"
     }
+  ],
+  "categories": [
+    {
+      "id": "fruits",
+      "title": "Fruits de saison",
+      "subtitle": "Mangues, fraises & vergers",
+      "imageSrc": "",
+      "imageAlt": "Fruits de saison",
+      "stitchSrc": ""
+    },
+    {
+      "id": "légumes",
+      "title": "Légumes du terroir",
+      "subtitle": "Tomates anciennes & avocats",
+      "imageSrc": "",
+      "imageAlt": "Légumes du terroir",
+      "stitchSrc": ""
+    },
+    {
+      "id": "épices",
+      "title": "Épices du monde",
+      "subtitle": "Curcuma & poivre de Kampot",
+      "imageSrc": "",
+      "imageAlt": "Épices du monde",
+      "stitchSrc": ""
+    }
   ]
 }

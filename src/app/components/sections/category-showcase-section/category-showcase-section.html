@@ -1,0 +1,34 @@
+<section [attr.aria-label]="ariaLabel()" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg mt-8">
+  @for (item of categories(); track item.category) {
+    <button
+      type="button"
+      [attr.data-cat-card]="item.category"
+      (click)="onSelect(item.category)"
+      class="cat-showcase-btn group text-left rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:border-light-primary hover:shadow-sm transition-colors duration-state-change"
+    >
+      <img
+        [src]="item.imageSrc"
+        [alt]="item.imageAlt"
+        [attr.data-stitch-original-src]="item.stitchSrc ?? null"
+        class="w-16 h-16 rounded-lg object-cover shrink-0"
+      />
+      <div class="flex flex-col gap-gutter-xs flex-1">
+        <span
+          data-design-text-token="title-md"
+          class="font-headline text-title-md text-light-on-surface"
+        >
+          {{ item.title }}
+        </span>
+        <span
+          data-design-text-token="body-md"
+          class="font-body text-body-md text-light-on-surface-variant"
+        >
+          {{ item.subtitle }}
+        </span>
+      </div>
+      <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">
+        chevron_right
+      </span>
+    </button>
+  }
+</section>
