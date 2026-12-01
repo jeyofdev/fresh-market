@@ -1,0 +1,124 @@
+<aside
+  aria-label="Filtres du catalogue"
+  class="lg:col-span-3 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg shadow-sm"
+>
+  <div class="flex items-center justify-between gap-gutter-sm">
+    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+      Filtres
+    </h3>
+    <button
+      id="reset-filters-btn"
+      type="button"
+      (click)="onReset()"
+      class="font-label text-label-md text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded"
+    >
+      <span data-design-text-token="label-md">Réinitialiser</span>
+    </button>
+  </div>
+
+  <!-- Filtre Catégorie -->
+  <div class="flex flex-col gap-gutter-sm">
+    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+      Catégorie
+    </span>
+    <div id="category-chips" class="flex flex-wrap gap-gutter-xs">
+      <button
+        data-category="all"
+        [attr.data-component-id]="
+          selectedCategory() === 'all' ? 'chip-filter-selected' : 'chip-action'
+        "
+        data-component-type="chip"
+        data-component-variant="filter"
+        type="button"
+        [attr.aria-pressed]="selectedCategory() === 'all'"
+        (click)="onSelectCategory('all')"
+        [class]="
+          selectedCategory() === 'all'
+            ? 'category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change'
+            : 'category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change'
+        "
+      >
+        <span data-design-text-token="label-md" class="font-label text-label-md">Tous</span>
+      </button>
+
+      @for (category of categories(); track category) {
+        <button
+          [attr.data-category]="category"
+          [attr.data-component-id]="
+            selectedCategory() === category ? 'chip-filter-selected' : 'chip-action'
+          "
+          data-component-type="chip"
+          data-component-variant="filter"
+          type="button"
+          [attr.aria-pressed]="selectedCategory() === category"
+          (click)="onSelectCategory(category)"
+          [class]="
+            selectedCategory() === category
+              ? 'category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change'
+              : 'category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change'
+          "
+        >
+          <span data-design-text-token="label-md" class="font-label text-label-md">{{
+            category
+          }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Filtre Intervalle de prix -->
+  <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+      Intervalle de prix (€)
+    </span>
+    <div class="grid grid-cols-2 gap-gutter-sm">
+      <label
+        data-component-id="input-field-text"
+        data-component-type="input-field"
+        data-component-variant="text"
+        class="flex flex-col gap-gutter-xs"
+      >
+        <span
+          data-design-text-token="label-md"
+          class="font-label text-label-md text-light-on-surface-variant"
+        >
+          Min (€)
+        </span>
+        <input
+          id="price-min"
+          type="number"
+          min="0"
+          step="0.5"
+          placeholder="0"
+          [value]="priceMin() ?? ''"
+          (input)="onMinInput($event)"
+          class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+        />
+      </label>
+
+      <label
+        data-component-id="input-field-text"
+        data-component-type="input-field"
+        data-component-variant="text"
+        class="flex flex-col gap-gutter-xs"
+      >
+        <span
+          data-design-text-token="label-md"
+          class="font-label text-label-md text-light-on-surface-variant"
+        >
+          Max (€)
+        </span>
+        <input
+          id="price-max"
+          type="number"
+          min="0"
+          step="0.5"
+          placeholder="25"
+          [value]="priceMax() ?? ''"
+          (input)="onMaxInput($event)"
+          class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+        />
+      </label>
+    </div>
+  </div>
+</aside>

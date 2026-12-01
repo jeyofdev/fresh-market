@@ -1,0 +1,94 @@
+<section
+  id="catalogue"
+  aria-labelledby="catalog-heading"
+  class="flex flex-col gap-gutter-lg pt-gutter-md"
+>
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs">
+      <h2
+        id="catalog-heading"
+        data-design-text-token="headline-md"
+        class="font-headline text-headline-md text-light-on-surface"
+      >
+        Notre sélection du jour
+      </h2>
+      <p
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-light-on-surface-variant"
+      >
+        Filtrez par catégorie, mot-clé ou budget pour composer votre panier.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-gutter-md shrink-0">
+      <span
+        id="results-count"
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-light-on-surface-variant tabular-nums"
+      >
+        {{ totalResults() }} {{ totalResults() > 1 ? 'produits' : 'produit' }}
+      </span>
+      <label class="flex items-center gap-gutter-sm">
+        <span class="sr-only">Trier par</span>
+        <select
+          id="sort-select"
+          [value]="sortBy()"
+          (change)="onSortChange($event)"
+          class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-gutter-md pr-gutter-xl py-gutter-sm font-label text-label-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+        >
+          <option value="default">Tri : Pertinence</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <!-- Recherche mobile -->
+  <div class="md:hidden">
+    <label class="relative flex items-center w-full">
+      <span class="sr-only">Rechercher par mot-clé</span>
+      <span
+        class="material-symbols-outlined text-title-md text-light-outline absolute left-4 pointer-events-none"
+        aria-hidden="true"
+      >
+        search
+      </span>
+      <input
+        id="search-input-mobile"
+        type="search"
+        placeholder="Rechercher un produit..."
+        [value]="searchQuery()"
+        (input)="onMobileSearchInput($event)"
+        class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+      />
+    </label>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <app-product-filters
+      class="contents"
+      [categories]="categories()"
+      [selectedCategory]="selectedCategory()"
+      [priceMin]="priceMin()"
+      [priceMax]="priceMax()"
+      (categoryChange)="categoryChange.emit($event)"
+      (priceRangeChange)="priceRangeChange.emit($event)"
+      (resetFilters)="resetFilters.emit()"
+    />
+
+    <div class="lg:col-span-9 flex flex-col gap-gutter-xl">
+      <app-product-list [isEmpty]="isEmpty()" (resetFilters)="resetFilters.emit()">
+        <ng-content />
+      </app-product-list>
+
+      @if (!isEmpty()) {
+        <app-product-pagination
+          [currentPage]="currentPage()"
+          [totalPages]="totalPages()"
+          (pageChange)="pageChange.emit($event)"
+        />
+      }
+    </div>
+  </div>
+</section>

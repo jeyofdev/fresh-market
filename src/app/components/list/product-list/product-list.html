@@ -1,0 +1,49 @@
+<div
+  id="products-grid"
+  [class]="
+    isEmpty()
+      ? 'hidden grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch'
+      : 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch'
+  "
+>
+  <ng-content />
+</div>
+
+<div
+  id="empty-state"
+  [class]="
+    isEmpty()
+      ? 'flex rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center flex-col items-center gap-gutter-md shadow-sm'
+      : 'hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center flex-col items-center gap-gutter-md shadow-sm'
+  "
+>
+  <span
+    class="w-12 h-12 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface-variant mx-auto"
+  >
+    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search_off</span>
+  </span>
+  <div class="flex flex-col gap-gutter-xs max-w-md mx-auto">
+    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">
+      Aucun produit ne correspond à votre recherche
+    </h3>
+    <p
+      data-design-text-token="body-md"
+      class="font-body text-body-md text-light-on-surface-variant"
+    >
+      Essayez un autre mot-clé ou élargissez votre intervalle de prix et vos catégories.
+    </p>
+  </div>
+  <button
+    id="empty-reset-btn"
+    data-component-id="button-secondary"
+    data-component-type="button"
+    data-component-variant="secondary"
+    type="button"
+    (click)="onReset()"
+    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change mx-auto"
+  >
+    <span data-design-text-token="label-lg" class="font-label text-label-lg"
+      >Réinitialiser les filtres</span
+    >
+  </button>
+</div>

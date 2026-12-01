@@ -1,0 +1,60 @@
+<nav
+  id="pagination-bar"
+  aria-label="Pagination du catalogue"
+  class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant"
+>
+  <span
+    id="pagination-info"
+    data-design-text-token="body-md"
+    class="font-body text-body-md text-light-on-surface-variant tabular-nums"
+  >
+    Page {{ currentPage() }} sur {{ totalPages() }}
+  </span>
+
+  <div class="flex items-center gap-gutter-sm">
+    <button
+      id="prev-page-btn"
+      data-component-id="button-secondary"
+      data-component-type="button"
+      data-component-variant="secondary"
+      type="button"
+      [disabled]="currentPage() <= 1"
+      (click)="prevPage()"
+      class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low disabled:text-light-on-surface-variant disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change"
+    >
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">Précédent</span>
+    </button>
+
+    <div id="page-numbers" class="flex items-center gap-gutter-xs">
+      @for (page of pages(); track page) {
+        <button
+          type="button"
+          [attr.aria-current]="page === currentPage() ? 'page' : null"
+          (click)="goToPage(page)"
+          [class]="
+            page === currentPage()
+              ? 'inline-flex items-center justify-center min-w-8 h-8 px-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change'
+              : 'inline-flex items-center justify-center min-w-8 h-8 px-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change'
+          "
+        >
+          {{ page }}
+        </button>
+      }
+    </div>
+
+    <button
+      id="next-page-btn"
+      data-component-id="button-secondary"
+      data-component-type="button"
+      data-component-variant="secondary"
+      type="button"
+      [disabled]="currentPage() >= totalPages()"
+      (click)="nextPage()"
+      class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low disabled:text-light-on-surface-variant disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change"
+    >
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">Suivant</span>
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+    </button>
+  </div>
+</nav>
