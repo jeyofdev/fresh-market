@@ -4,7 +4,6 @@ import { Component, input, output } from '@angular/core';
   selector: 'app-product-hero-section',
   imports: [],
   templateUrl: './product-hero-section.html',
-  styleUrl: './product-hero-section.css',
 })
 export class ProductHeroSection {
   ariaLabel = input<string>('Mise en avant du marché');

@@ -4,7 +4,6 @@ import { Component, input, output } from '@angular/core';
   selector: 'app-search-bar',
   imports: [],
   templateUrl: './search-bar.html',
-  styleUrl: './search-bar.css',
 })
 export class SearchBar {
   value = input<string>('');

@@ -1,19 +1,15 @@
 import { Component, input, output } from '@angular/core';
-import {
-  PriceRange,
-  ProductFilters,
-} from '@app/components/sections/product-filters/product-filters';
 
+import { PriceRange } from '@app/model/price-range.model';
+import { ProductFilters } from '@app/components/sections/product-filters-section/product-filters-section';
 import { ProductList } from '@app/components/list/product-list/product-list';
 import { ProductPagination } from '@app/components/pagination/product-pagination/product-pagination';
-
-export type SortOption = 'default' | 'price-asc' | 'price-desc';
+import { SortOption } from '@app/types/type';
 
 @Component({
   selector: 'app-product-list-section',
   imports: [ProductFilters, ProductList, ProductPagination],
   templateUrl: './product-list-section.html',
-  styleUrl: './product-list-section.css',
 })
 export class ProductListSection {
   totalResults = input<number>(8);

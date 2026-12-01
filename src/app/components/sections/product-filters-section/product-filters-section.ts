@@ -1,15 +1,11 @@
 import { Component, input, output } from '@angular/core';
 
-export interface PriceRange {
-  min: number | null;
-  max: number | null;
-}
+import { PriceRange } from '@app/model/price-range.model';
 
 @Component({
   selector: 'app-product-filters',
   imports: [],
-  templateUrl: './product-filters.html',
-  styleUrl: './product-filters.css',
+  templateUrl: './product-filters-section.html',
 })
 export class ProductFilters {
   categories = input<string[]>(['Fruits', 'Légumes', 'Épices']);

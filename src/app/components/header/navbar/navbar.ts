@@ -1,18 +1,16 @@
 import { Component, input, output, signal } from '@angular/core';
 
+import { ActiveRouteType } from '@app/types/type';
 import { Logo } from '@app/components/ui/logo/logo';
 import { LucideAngularModule } from 'lucide-angular';
 import { NavLink } from '@app/components/header/nav-link/nav-link';
 import { RouterLink } from '@angular/router';
 import { SearchBar } from '@app/components/header/search-bar/search-bar';
 
-export type ActiveRouteType = '' | 'panier' | 'connexion';
-
 @Component({
   selector: 'app-navbar',
   imports: [LucideAngularModule, RouterLink, Logo, NavLink, SearchBar],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css',
 })
 export class Navbar {
   searchQuery = input<string>('');

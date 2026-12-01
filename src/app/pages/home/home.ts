@@ -1,21 +1,18 @@
 import { Component, WritableSignal, computed, effect, inject, signal } from '@angular/core';
-import {
-  ProductListSection,
-  SortOption,
-} from '@app/components/sections/product-list-section/product-list-section';
 
 import { CategoryShowcaseSection } from '@app/components/sections/category-showcase-section/category-showcase-section';
-import { PriceRange } from '@app/components/sections/product-filters/product-filters';
+import { PriceRange } from '@app/model/price-range.model';
 import { Product } from '@app/model/product.model';
 import { ProductCard } from '@app/components/card/product-card/product-card';
 import { ProductHeroSection } from '@app/components/sections/hero/product-hero-section/product-hero-section';
+import { ProductListSection } from '@app/components/sections/product-list-section/product-list-section';
 import { ProductService } from '@app/services/product.service';
+import { SortOption } from '@app/types/type';
 
 @Component({
   selector: 'app-home',
   imports: [ProductHeroSection, CategoryShowcaseSection, ProductListSection, ProductCard],
   templateUrl: './home.html',
-  styleUrl: './home.css',
 })
 export class Home {
   private productService = inject(ProductService);

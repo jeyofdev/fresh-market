@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProductFilters } from './product-filters';
+import { ProductFilters } from './product-filters-section';
 
 describe('ProductFilters', () => {
   let component: ProductFilters;

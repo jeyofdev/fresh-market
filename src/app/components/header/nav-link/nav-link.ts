@@ -1,13 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-export type NavLinkVariant = 'nav' | 'outline' | 'primary';
+import { NavLinkVariant } from '@app/types/type';
 
 @Component({
   selector: 'app-nav-link',
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './nav-link.html',
-  styleUrl: './nav-link.css',
 })
 export class NavLink {
   routerLink = input.required<string | any[]>();

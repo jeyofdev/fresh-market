@@ -1,4 +1,4 @@
-import { ProductCategory, StockStatus } from '@app/type/type';
+import { ProductCategory, StockStatus } from '@app/types/type';
 
 export interface Product {
   id: string;

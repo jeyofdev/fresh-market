@@ -7,7 +7,6 @@ import { Product } from '@app/model/product.model';
   selector: 'app-product-card',
   imports: [CurrencyPipe],
   templateUrl: './product-card.html',
-  styleUrl: './product-card.css',
 })
 export class ProductCard {
   product = input.required<Product>();

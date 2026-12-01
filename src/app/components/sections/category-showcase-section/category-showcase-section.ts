@@ -7,7 +7,6 @@ import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
   selector: 'app-category-showcase-section',
   imports: [],
   templateUrl: './category-showcase-section.html',
-  styleUrl: './category-showcase-section.css',
 })
 export class CategoryShowcaseSection {
   private categoryService = inject(CategoryService);

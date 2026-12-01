@@ -6,7 +6,6 @@ import { RouterLink } from '@angular/router';
   selector: 'app-logo',
   imports: [RouterLink],
   templateUrl: './logo.html',
-  styleUrl: './logo.css',
 })
 export class Logo {
   routerLink = input<string | string[]>('/');

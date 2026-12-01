@@ -4,6 +4,5 @@ import { Component } from '@angular/core';
   selector: 'app-dashboard-product-edit',
   imports: [],
   templateUrl: './dashboard-product-edit.html',
-  styleUrl: './dashboard-product-edit.css',
 })
 export class DashboardProductEdit {}
