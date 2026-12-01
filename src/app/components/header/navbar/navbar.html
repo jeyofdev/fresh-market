@@ -4,7 +4,11 @@
   <div
     class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg"
   >
-    <app-logo (clicked)="onNavClick($event, 'home')" />
+    <app-logo (clicked)="onNavClick($event, '')" />
+
+    <div class="hidden md:block flex-1 max-w-md">
+      <app-search-bar [value]="searchQuery()" (searchChange)="searchChange.emit($event)" />
+    </div>
 
     <nav aria-label="Navigation principale" class="flex items-center gap-gutter-sm shrink-0">
       <app-nav-link
@@ -12,7 +16,7 @@
         icon="storefront"
         label="Catalogue"
         variant="nav"
-        [active]="activeRoute() === 'home'"
+        [active]="activeRoute() === ''"
       />
 
       <app-nav-link

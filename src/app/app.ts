@@ -1,7 +1,7 @@
+import { ActiveRouteType, Navbar } from './components/header/navbar/navbar';
 import { Component, signal } from '@angular/core';
 
 import { HlmButtonImports } from '@app/components/ui/button/src';
-import { Navbar } from './components/header/navbar/navbar';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -14,9 +14,9 @@ export class App {
 
   searchTerm = signal('');
   itemsCount = signal(2);
-  currentRoute = signal<'catalogue' | 'panier' | 'connexion'>('catalogue');
+  currentRoute = signal<ActiveRouteType>('');
 
-  onNavigate(route: 'catalogue' | 'panier' | 'connexion'): void {
+  onNavigate(route: ActiveRouteType): void {
     this.currentRoute.set(route);
   }
 }

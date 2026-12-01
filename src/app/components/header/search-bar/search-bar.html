@@ -1,0 +1,22 @@
+<label
+  data-component-id="input-field-icon"
+  data-component-type="input-field"
+  data-component-variant="with-icon"
+  class="relative flex items-center w-full"
+>
+  <span class="sr-only">{{ srLabel() }}</span>
+  <span
+    class="material-symbols-outlined text-title-md text-light-outline absolute left-4 pointer-events-none"
+    aria-hidden="true"
+  >
+    search
+  </span>
+  <input
+    [id]="inputId()"
+    type="search"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    (input)="onInput($event)"
+    class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change"
+  />
+</label>
