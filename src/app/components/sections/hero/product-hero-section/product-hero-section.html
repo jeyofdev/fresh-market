@@ -1,0 +1,49 @@
+<section
+  [attr.aria-label]="ariaLabel()"
+  class="rounded-xl overflow-hidden bg-light-primary text-light-on-primary grid grid-cols-1 lg:grid-cols-12 shadow-sm"
+>
+  <div class="lg:col-span-6 p-gutter-xl lg:p-section flex flex-col justify-center gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-sm">
+      <span
+        class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">{{ badgeIcon() }}</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">{{ badgeText() }}</span>
+      </span>
+
+      <h1
+        data-design-text-token="display-lg"
+        class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance"
+      >
+        {{ title() }}
+      </h1>
+
+      <p
+        data-design-text-token="body-lg"
+        class="font-body text-body-lg text-light-secondary-container text-pretty max-w-lg"
+      >
+        {{ description() }}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <a
+        [href]="ctaHref()"
+        (click)="onCtaClick($event)"
+        class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary hover:bg-light-secondary-container transition-colors duration-state-change"
+      >
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">{{ ctaLabel() }}</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">{{ ctaIcon() }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="lg:col-span-6 min-h-[260px] lg:min-h-[380px] relative bg-light-primary-container">
+    <img
+      [src]="imageSrc()"
+      [alt]="imageAlt()"
+      class="w-full h-full object-cover"
+      data-stitch-original-src="8b9bf41b743a60be===../../images/hero_marche_frais.jpg"
+    />
+  </div>
+</section>

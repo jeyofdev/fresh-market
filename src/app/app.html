@@ -1,8 +1,17 @@
-<app-navbar
-  [searchQuery]="searchTerm()"
-  [cartCount]="itemsCount()"
-  [activeRoute]="currentRoute()"
-  (searchChange)="searchTerm.set($event)"
-  (navigate)="onNavigate($event)"
-/>
-<router-outlet></router-outlet>
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <app-navbar
+      [searchQuery]="searchTerm()"
+      [cartCount]="itemsCount()"
+      [activeRoute]="currentRoute()"
+      (searchChange)="searchTerm.set($event)"
+      (navigate)="onNavigate($event)"
+    />
+
+    <main
+      class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl"
+    >
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

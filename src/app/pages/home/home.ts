@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { ProductHeroSection } from '@app/components/sections/hero/product-hero-section/product-hero-section';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [ProductHeroSection],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
