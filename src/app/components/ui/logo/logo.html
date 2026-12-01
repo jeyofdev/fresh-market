@@ -1,0 +1,27 @@
+<a
+  [routerLink]="routerLink()"
+  (click)="onClick($event)"
+  class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg"
+>
+  <span
+    class="w-10 h-10 rounded-xl bg-light-primary text-light-on-primary flex items-center justify-center"
+  >
+    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">{{ icon() }}</span>
+  </span>
+
+  <span class="flex flex-col">
+    <span
+      data-design-text-token="title-lg"
+      class="font-headline text-title-lg text-light-on-surface leading-none"
+    >
+      {{ brandName() }}
+    </span>
+
+    <span
+      data-design-text-token="label-md"
+      class="font-label text-label-md text-light-on-surface-variant"
+    >
+      {{ tagline() }}
+    </span>
+  </span>
+</a>

@@ -1,0 +1,31 @@
+<a
+  [id]="linkId()"
+  [routerLink]="routerLink()"
+  routerLinkActive
+  #rla="routerLinkActive"
+  [attr.aria-label]="computedAriaLabel()"
+  [attr.aria-current]="active() || rla.isActive ? 'page' : null"
+  [attr.data-component-id]="variant() === 'primary' ? 'button-primary' : null"
+  [attr.data-component-type]="variant() === 'primary' ? 'button' : null"
+  [attr.data-component-variant]="variant() === 'primary' ? 'primary' : null"
+  [class]="linkClasses()"
+>
+  <span [class]="iconClasses()" aria-hidden="true">{{ icon() }}</span>
+  <span data-design-text-token="label-lg" class="font-label text-label-lg">{{ label() }}</span>
+
+  @if (badgeCount() !== null) {
+    <span
+      id="cart-badge"
+      data-component-id="badge-numeric"
+      data-component-type="badge"
+      data-component-variant="numeric"
+      role="status"
+      aria-hidden="true"
+      class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-accent text-on-accent tabular-nums"
+    >
+      <span id="cart-count" data-design-text-token="label-md" class="font-label text-label-md">
+        {{ badgeCount() }}
+      </span>
+    </span>
+  }
+</a>

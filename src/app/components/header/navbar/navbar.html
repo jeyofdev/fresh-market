@@ -1,0 +1,37 @@
+<header
+  class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant"
+>
+  <div
+    class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg"
+  >
+    <app-logo (clicked)="onNavClick($event, 'home')" />
+
+    <nav aria-label="Navigation principale" class="flex items-center gap-gutter-sm shrink-0">
+      <app-nav-link
+        routerLink="/"
+        icon="storefront"
+        label="Catalogue"
+        variant="nav"
+        [active]="activeRoute() === 'home'"
+      />
+
+      <app-nav-link
+        linkId="nav-cart-link"
+        routerLink="/panier"
+        icon="shopping_basket"
+        label="Panier"
+        variant="outline"
+        [badgeCount]="cartCount()"
+        [active]="activeRoute() === 'panier'"
+      />
+
+      <app-nav-link
+        routerLink="/auth/login"
+        icon="person"
+        label="Connexion"
+        variant="primary"
+        [active]="activeRoute() === 'connexion'"
+      />
+    </nav>
+  </div>
+</header>

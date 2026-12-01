@@ -1,1 +1,8 @@
+<app-navbar
+  [searchQuery]="searchTerm()"
+  [cartCount]="itemsCount()"
+  [activeRoute]="currentRoute()"
+  (searchChange)="searchTerm.set($event)"
+  (navigate)="onNavigate($event)"
+/>
 <router-outlet></router-outlet>
