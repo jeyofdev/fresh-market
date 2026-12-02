@@ -3,6 +3,7 @@ import { Observable, map } from 'rxjs';
 
 import { HttpClient } from '@angular/common/http';
 import { Product } from '@app/model/product.model';
+import { SaveProduct } from '@app/model/save-product.model';
 
 @Injectable({
   providedIn: 'root',
@@ -29,5 +30,11 @@ export class ProductService {
         products.filter((product) => product.id !== currentProductId).slice(0, limit),
       ),
     );
+  }
+
+  save(formValue: SaveProduct): Observable<Product> {
+    return this.httpClient
+      .post<Product>(`${this.BASE_URL}/products`, formValue)
+      .pipe(map((product) => product));
   }
 }

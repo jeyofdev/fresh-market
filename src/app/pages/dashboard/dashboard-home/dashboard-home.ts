@@ -11,12 +11,13 @@ import { DashboardHeader } from '@app/components/sections/dashboard-header-secti
 import { DashboardProductStatsSection } from '@app/components/sections/dashboard-product-stats-section/dashboard-product-stats-section';
 import { Product } from '@app/model/product.model';
 import { ProductService } from '@app/services/product.service';
+import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-home',
-  imports: [DashboardHeader, DashboardProductStatsSection, DashboardProductsSection],
+  imports: [DashboardHeader, DashboardProductStatsSection, DashboardProductsSection, RouterLink],
   templateUrl: './dashboard-home.html',
 })
 export class DashboardHome {
@@ -82,10 +83,6 @@ export class DashboardHome {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe();
-  }
-
-  openAddProductModal(): void {
-    console.log('open');
   }
 
   onEditProduct(row: AdminProductRow): void {

@@ -1,1 +1,416 @@
-<p>dashboard-product-add works!</p>
+<app-dashboard-breadcrump mode="create" reference="FM-101"></app-dashboard-breadcrump>
+
+<app-dashboard-header-section
+  title="Ajouter un produit"
+  description="Renseignez les informations du produit pour l&#39;ajouter au catalogue FreshMarket."
+></app-dashboard-header-section>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mt-8">
+  <section
+    aria-labelledby="page-title"
+    class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-lg"
+  >
+    <form
+      #productForm="ngForm"
+      (ngSubmit)="onSubmit(productForm)"
+      novalidate
+      class="flex flex-col gap-gutter-md"
+    >
+      <!-- Référence et slug -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Référence</span>
+
+          <input
+            type="text"
+            name="reference"
+            ngModel
+            required
+            #reference="ngModel"
+            placeholder="PRD-001"
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          />
+
+          @if (reference.touched && reference.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              La référence est requise.
+            </span>
+          }
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Slug</span>
+
+          <input
+            type="text"
+            name="slug"
+            ngModel
+            required
+            #slug="ngModel"
+            placeholder="mangues-kent-bio"
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          />
+
+          @if (slug.touched && slug.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              Le slug est requis.
+            </span>
+          }
+        </label>
+      </div>
+
+      <!-- Nom et catégorie -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Nom du produit</span>
+
+          <input
+            type="text"
+            name="name"
+            ngModel
+            required
+            minlength="2"
+            #name="ngModel"
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          />
+
+          @if (name.touched && name.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              Le nom du produit est requis.
+            </span>
+          }
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Catégorie</span>
+
+          <select
+            name="category"
+            ngModel
+            required
+            #category="ngModel"
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          >
+            <option value="" disabled selected>Sélectionner une catégorie</option>
+
+            @for (item of categories(); track item.id) {
+              <option [value]="item.id">
+                {{ item.title }}
+              </option>
+            }
+          </select>
+
+          @if (category.touched && category.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              La catégorie est requise.
+            </span>
+          }
+        </label>
+      </div>
+
+      <!-- Prix, unité et stock -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Prix (€)</span>
+
+          <input
+            type="number"
+            name="price"
+            ngModel
+            required
+            min="0.1"
+            step="0.1"
+            #price="ngModel"
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          />
+
+          @if (price.touched && price.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              Prix invalide.
+            </span>
+          }
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Unité de vente</span>
+
+          <input
+            type="text"
+            name="unit"
+            ngModel
+            required
+            #unit="ngModel"
+            placeholder="kg, pièce, litre..."
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          />
+
+          @if (unit.touched && unit.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              L'unité est requise.
+            </span>
+          }
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Quantité en stock</span>
+
+          <input
+            type="number"
+            name="stock"
+            ngModel
+            required
+            min="0"
+            step="1"
+            #stock="ngModel"
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          />
+
+          @if (stock.touched && stock.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              Stock requis (≥ 0).
+            </span>
+          }
+        </label>
+      </div>
+
+      <!-- Statut du stock -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Statut du stock</span>
+
+        <select
+          name="stockStatus"
+          ngModel
+          required
+          #stockStatus="ngModel"
+          class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+        >
+          <option value="" disabled selected>Sélectionner un statut</option>
+          <option value="IN_STOCK">En stock</option>
+          <option value="LOW_STOCK">Stock faible</option>
+          <option value="OUT_OF_STOCK">Rupture de stock</option>
+        </select>
+
+        @if (stockStatus.touched && stockStatus.invalid) {
+          <span role="alert" class="font-label text-label-md text-light-error">
+            Le statut du stock est requis.
+          </span>
+        }
+      </label>
+
+      <!-- Image principale -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Visuel du produit</span>
+
+        <input
+          type="url"
+          name="image"
+          ngModel
+          required
+          #image="ngModel"
+          placeholder="https://example.com/product.jpg"
+          class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+        />
+
+        @if (image.touched && image.invalid) {
+          <span role="alert" class="font-label text-label-md text-light-error">
+            Une URL d'image valide est requise.
+          </span>
+        }
+      </label>
+
+      <!-- Images supplémentaires -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Images supplémentaires</span>
+
+        <textarea
+          name="images"
+          ngModel
+          rows="3"
+          placeholder="Une URL par ligne"
+          class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+        ></textarea>
+      </label>
+
+      <!-- Description courte -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Description courte</span>
+
+        <input
+          type="text"
+          name="shortDescription"
+          ngModel
+          required
+          maxlength="160"
+          #shortDescription="ngModel"
+          class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+        />
+
+        @if (shortDescription.touched && shortDescription.invalid) {
+          <span role="alert" class="font-label text-label-md text-light-error">
+            La description courte est requise.
+          </span>
+        }
+      </label>
+
+      <!-- Description complète -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Description</span>
+
+        <textarea
+          name="description"
+          ngModel
+          required
+          minlength="10"
+          rows="3"
+          #description="ngModel"
+          class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+        ></textarea>
+
+        @if (description.touched && description.invalid) {
+          <span role="alert" class="font-label text-label-md text-light-error">
+            La description est requise.
+          </span>
+        }
+      </label>
+
+      <!-- Origine, conservation et conditionnement -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Origine</span>
+
+          <input
+            type="text"
+            name="origin"
+            ngModel
+            required
+            #origin="ngModel"
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          />
+
+          @if (origin.touched && origin.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              L'origine est requise.
+            </span>
+          }
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Conservation</span>
+
+          <input
+            type="text"
+            name="conservation"
+            ngModel
+            required
+            #conservation="ngModel"
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          />
+
+          @if (conservation.touched && conservation.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              La conservation est requise.
+            </span>
+          }
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Conditionnement</span>
+
+          <input
+            type="text"
+            name="packaging"
+            ngModel
+            required
+            #packaging="ngModel"
+            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+          />
+
+          @if (packaging.touched && packaging.invalid) {
+            <span role="alert" class="font-label text-label-md text-light-error">
+              Le conditionnement est requis.
+            </span>
+          }
+        </label>
+      </div>
+
+      <!-- Tags -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Tags</span>
+
+        <input
+          type="text"
+          name="tags"
+          ngModel
+          placeholder="bio, local, frais (séparés par des virgules)"
+          class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+        />
+      </label>
+
+      <!-- Options -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex items-center gap-gutter-sm">
+          <input
+            type="checkbox"
+            name="isOrganic"
+            ngModel
+            class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary"
+          />
+          <span class="font-label text-label-lg text-light-on-surface"> Produit biologique </span>
+        </label>
+
+        <label class="flex items-center gap-gutter-sm">
+          <input
+            type="checkbox"
+            name="isFeatured"
+            ngModel
+            class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary"
+          />
+          <span class="font-label text-label-lg text-light-on-surface"> Produit mis en avant </span>
+        </label>
+      </div>
+
+      <!-- Date de création -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Date de création</span>
+
+        <input
+          type="datetime-local"
+          name="createdAt"
+          ngModel
+          required
+          #createdAt="ngModel"
+          class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+        />
+
+        @if (createdAt.touched && createdAt.invalid) {
+          <span role="alert" class="font-label text-label-md text-light-error">
+            La date de création est requise.
+          </span>
+        }
+      </label>
+
+      <!-- Actions -->
+      <div
+        class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-gutter-sm"
+      >
+        <button
+          type="button"
+          (click)="onCancel()"
+          class="px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant"
+        >
+          Annuler
+        </button>
+
+        <button
+          type="submit"
+          [disabled]="productForm.invalid"
+          class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary disabled:opacity-50"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">save</span>
+
+          <span class="font-label text-label-lg">Créer le produit</span>
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

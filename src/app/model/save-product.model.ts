@@ -1,0 +1,23 @@
+import { ProductCategory, StockStatus } from '@app/types/type';
+
+export interface SaveProduct {
+  reference: string;
+  slug: string;
+  name: string;
+  category: ProductCategory;
+  description: string;
+  shortDescription: string;
+  price: number;
+  unit: string;
+  stock: number;
+  stockStatus: StockStatus;
+  image: string;
+  images: string[];
+  isOrganic: boolean;
+  isFeatured: boolean;
+  origin: string;
+  conservation: string;
+  packaging: string;
+  tags: string[];
+  createdAt: string;
+}

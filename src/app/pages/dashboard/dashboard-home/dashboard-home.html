@@ -1,4 +1,9 @@
-<app-dashboard-header-section (actionClick)="openAddProductModal()" />
+<app-dashboard-header-section
+  title="Gestion du catalogue"
+  description="Pilotez les produits, les tarifs, les niveaux de stock et les catégories du magasin."
+  [hasCTA]="true"
+  routerLink="/dashboard/product/add"
+/>
 
 <app-dashboard-product-stats-section
   [totalProducts]="products().length"

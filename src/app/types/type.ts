@@ -21,3 +21,5 @@ export type AuthConfirmationVariant = 'login' | 'register';
 export type ProductStatVariant = 'default' | 'warning';
 
 export type AdminTab = 'products' | 'categories';
+
+export type ProductFormMode = 'create' | 'edit';
