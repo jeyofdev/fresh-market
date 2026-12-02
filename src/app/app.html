@@ -1,9 +1,9 @@
-@let isLogin = currentUrl() === 'auth/login';
+@let isAuth = currentUrl().startsWith('auth');
 
 <div class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-dvh flex flex-col">
     <app-navbar
-      [variant]="isLogin ? 'auth' : 'default'"
+      [variant]="isAuth ? 'auth' : 'default'"
       [searchQuery]="searchTerm()"
       [cartCount]="itemsCount()"
       [activeRoute]="currentRoute()"
@@ -13,7 +13,7 @@
 
     <main
       [class]="
-        isLogin
+        isAuth
           ? 'flex-1 max-w-4xl w-full mx-auto px-page-margin py-gutter-md flex flex-col justify-center'
           : 'flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl'
       "
@@ -21,6 +21,6 @@
       <router-outlet></router-outlet>
     </main>
 
-    <app-footer [variant]="isLogin ? 'auth' : 'default'"></app-footer>
+    <app-footer [variant]="isAuth ? 'auth' : 'default'"></app-footer>
   </div>
 </div>

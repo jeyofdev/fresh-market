@@ -37,6 +37,37 @@ export class AuthService {
     return { success: true };
   }
 
+  register(
+    fullName: string,
+    email: string,
+    password: string,
+  ): { success: boolean; error?: string } {
+    const normalizedEmail = email.trim();
+    const normalizedName = fullName.trim();
+
+    if (!normalizedName) {
+      return { success: false, error: 'Veuillez saisir votre nom complet.' };
+    }
+
+    if (!normalizedEmail || !normalizedEmail.includes('@')) {
+      return { success: false, error: 'Veuillez saisir une adresse e-mail valide.' };
+    }
+
+    if (!password || password.length < 6) {
+      return { success: false, error: 'Le mot de passe doit contenir au moins 6 caractères.' };
+    }
+
+    const user: AuthUser = {
+      email: normalizedEmail,
+      role: 'client',
+    };
+
+    this._currentUser.set(user);
+    this.storageService.saveToStorage(user);
+
+    return { success: true };
+  }
+
   logout(): void {
     this._currentUser.set(null);
     try {
