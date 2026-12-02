@@ -1,0 +1,35 @@
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+  <div class="flex flex-col gap-gutter-xs">
+    <h1
+      data-design-text-token="headline-lg"
+      class="font-headline text-headline-lg text-light-on-surface"
+    >
+      {{ title() }}
+    </h1>
+
+    <p
+      data-design-text-token="body-lg"
+      class="font-body text-body-lg text-light-on-surface-variant"
+    >
+      {{ description() }}
+    </p>
+  </div>
+
+  <button
+    [id]="buttonId()"
+    data-component-id="button-with-icon"
+    data-component-type="button"
+    data-component-variant="with-icon"
+    type="button"
+    (click)="actionClick.emit()"
+    class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change shrink-0"
+  >
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">{{
+      actionIcon()
+    }}</span>
+
+    <span data-design-text-token="label-lg" class="font-label text-label-lg">{{
+      actionLabel()
+    }}</span>
+  </button>
+</section>

@@ -1,5 +1,6 @@
 import { DashboardCategories } from '@app/pages/dashboard/dashboard-categories/dashboard-categories';
 import { DashboardCategoryEdit } from '@app/pages/dashboard/dashboard-category-edit/dashboard-category-edit';
+import { DashboardHome } from '@app/pages/dashboard/dashboard-home/dashboard-home';
 import { DashboardProductAdd } from '@app/pages/dashboard/dashboard-product-add/dashboard-product-add';
 import { DashboardProductEdit } from '@app/pages/dashboard/dashboard-product-edit/dashboard-product-edit';
 import { Home } from '@app/pages/home/home';
@@ -27,7 +28,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    component: ProductDetails,
+    component: DashboardHome,
   },
   {
     path: 'dashboard/product/add',
