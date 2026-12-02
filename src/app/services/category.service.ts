@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
+import { SaveCategory, UpdateCategory } from '@app/model/save-category';
 
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { HttpClient } from '@angular/common/http';
@@ -21,5 +22,23 @@ export class CategoryService {
     return this.httpClient
       .get<CategoryShowcaseItem>(`${this.BASE_URL}/categories/${categoryId}`)
       .pipe(map((category) => category));
+  }
+
+  save(formValue: SaveCategory): Observable<CategoryShowcaseItem> {
+    return this.httpClient
+      .post<CategoryShowcaseItem>(`${this.BASE_URL}/categories`, formValue)
+      .pipe(map((category) => category));
+  }
+
+  update(categoryId: string, formValue: UpdateCategory): Observable<CategoryShowcaseItem> {
+    return this.httpClient
+      .post<CategoryShowcaseItem>(`${this.BASE_URL}/categories/${categoryId}`, formValue)
+      .pipe(map((category) => category));
+  }
+
+  delete(categoryId: string): Observable<CategoryShowcaseItem> {
+    return this.httpClient
+      .delete<CategoryShowcaseItem>(`${this.BASE_URL}/categories/${categoryId}`)
+      .pipe(map((categories) => categories));
   }
 }

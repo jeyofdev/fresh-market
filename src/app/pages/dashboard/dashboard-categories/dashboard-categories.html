@@ -1,1 +1,67 @@
-<p>dashboard-categories works!</p>
+<div class="flex flex-col gap-gutter-lg">
+  <app-dashboard-header-section
+    title="Gestion des catégories"
+    description="Ajoutez, renommez ou supprimez les catégories affichées dans les filtres du catalogue."
+    [hasBackToProduct]="true"
+    backToProductLabel="Voir les produits"
+  />
+
+  @if (errorMessage()) {
+    <div
+      role="alert"
+      class="rounded-xl border border-light-error bg-light-error-container/40 px-gutter-lg py-gutter-md font-label text-label-md text-light-error flex items-center justify-between gap-gutter-md"
+    >
+      <span>{{ errorMessage() }}</span>
+      <button
+        type="button"
+        (click)="errorMessage.set(null)"
+        aria-label="Fermer le message d'erreur"
+        class="text-light-error hover:opacity-80"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+  }
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <section
+      aria-labelledby="cat-form-title"
+      class="lg:col-span-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm"
+    >
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2
+          id="cat-form-title"
+          data-design-text-token="title-lg"
+          class="font-headline text-title-lg text-light-on-surface"
+        >
+          {{ formTitle() }}
+        </h2>
+        <span
+          id="cat-mode-pill"
+          class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
+        >
+          {{ modeBadge() }}
+        </span>
+      </div>
+
+      <app-category-form
+        [editingCategory]="editingCategory()"
+        (saveCategory)="onFormSave($event)"
+        (cancelEdit)="onCancelEdit()"
+      />
+    </section>
+
+    <section
+      aria-label="Liste des catégories"
+      class="lg:col-span-8 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm"
+    >
+      <app-category-table
+        [active]="activeTab() === 'categories'"
+        [categories]="displayedCategories()"
+        [products]="displayedProducts()"
+        (editCategory)="onEditCategoryRow($event)"
+        (deleteCategory)="onDeleteCategoryRow($event)"
+      />
+    </section>
+  </div>
+</div>

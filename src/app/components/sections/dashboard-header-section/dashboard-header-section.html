@@ -34,4 +34,14 @@
       }}</span>
     </button>
   }
+
+  @if (hasBackToProduct()) {
+    <a
+      routerLink="/dashboard"
+      class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline self-start"
+    >
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      <span data-design-text-token="label-lg">{{ backToProductLabel() }}</span>
+    </a>
+  }
 </section>
