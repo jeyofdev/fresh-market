@@ -1,6 +1,6 @@
+import { ActiveRouteType, HeaderVariant } from '@app/types/type';
 import { Component, input, output } from '@angular/core';
 
-import { ActiveRouteType } from '@app/types/type';
 import { Logo } from '@app/components/ui/logo/logo';
 import { LucideAngularModule } from 'lucide-angular';
 import { NavLink } from '@app/components/header/nav-link/nav-link';
@@ -13,6 +13,7 @@ import { SearchBar } from '@app/components/header/search-bar/search-bar';
   templateUrl: './navbar.html',
 })
 export class Navbar {
+  variant = input<HeaderVariant>('default');
   searchQuery = input<string>('');
   cartCount = input<number>(2);
   activeRoute = input<ActiveRouteType>('');

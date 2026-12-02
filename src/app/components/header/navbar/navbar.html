@@ -6,36 +6,50 @@
   >
     <app-logo (clicked)="onNavClick($event, '')" />
 
-    <div class="hidden md:block flex-1 max-w-md">
-      <app-search-bar [value]="searchQuery()" (searchChange)="searchChange.emit($event)" />
-    </div>
+    @if (variant() !== 'auth') {
+      <div class="hidden md:block flex-1 max-w-md">
+        <app-search-bar [value]="searchQuery()" (searchChange)="searchChange.emit($event)" />
+      </div>
+    }
 
     <nav aria-label="Navigation principale" class="flex items-center gap-gutter-sm shrink-0">
-      <app-nav-link
-        routerLink="/"
-        icon="storefront"
-        label="Catalogue"
-        variant="nav"
-        [active]="activeRoute() === ''"
-      />
+      @if (variant() !== 'auth') {
+        <app-nav-link
+          routerLink="/"
+          icon="storefront"
+          label="Catalogue"
+          variant="nav"
+          [active]="activeRoute() === ''"
+        />
 
-      <app-nav-link
-        linkId="nav-cart-link"
-        routerLink="/panier"
-        icon="shopping_basket"
-        label="Panier"
-        variant="outline"
-        [badgeCount]="cartCount()"
-        [active]="activeRoute() === 'panier'"
-      />
+        <app-nav-link
+          linkId="nav-cart-link"
+          routerLink="/panier"
+          icon="shopping_basket"
+          label="Panier"
+          variant="outline"
+          [badgeCount]="cartCount()"
+          [active]="activeRoute() === 'panier'"
+        />
 
-      <app-nav-link
-        routerLink="/auth/login"
-        icon="person"
-        label="Connexion"
-        variant="primary"
-        [active]="activeRoute() === 'connexion'"
-      />
+        <app-nav-link
+          routerLink="/auth/login"
+          icon="person"
+          label="Connexion"
+          variant="primary"
+          [active]="activeRoute() === 'connexion'"
+        />
+      }
+
+      @if (variant() === 'auth') {
+        <a
+          routerLink="/"
+          class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Retour au catalogue</span>
+        </a>
+      }
     </nav>
   </div>
 </header>

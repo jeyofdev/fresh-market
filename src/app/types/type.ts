@@ -7,3 +7,8 @@ export type NavLinkVariant = 'nav' | 'outline' | 'primary';
 export type ActiveRouteType = '' | 'panier' | 'connexion';
 
 export type SortOption = 'default' | 'price-asc' | 'price-desc';
+
+export type UserRole = 'client' | 'admin';
+
+export type HeaderVariant = 'default' | 'auth';
+export type FooterVariant = 'default' | 'auth';
