@@ -1,0 +1,99 @@
+<aside aria-label="Aperçu en direct dans le catalogue" class="w-full flex flex-col gap-gutter-md">
+  <div class="flex items-center justify-between">
+    <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+      Aperçu dans le catalogue
+    </h2>
+    <span
+      data-design-text-token="label-md"
+      class="font-label text-label-md text-light-on-surface-variant"
+    >
+      Temps réel
+    </span>
+  </div>
+
+  <article
+    data-component-id="card-action"
+    data-component-type="card"
+    data-component-variant="action"
+    class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between shadow-sm"
+  >
+    <div class="relative w-full aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+      <img
+        id="preview-img"
+        [src]="displayImage()"
+        [alt]="displayName()"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute top-3 right-3">
+        <span
+          id="preview-stock-badge"
+          role="status"
+          class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full shadow-sm"
+          [class]="stockBadge().classes"
+        >
+          <span
+            id="preview-stock-text"
+            data-design-text-token="label-md"
+            class="font-label text-label-md"
+          >
+            {{ stockBadge().text }}
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+      <span
+        id="preview-category"
+        data-design-text-token="label-md"
+        class="font-label text-label-md text-light-primary"
+      >
+        {{ displayCategory() }}
+      </span>
+      <h3
+        id="preview-name"
+        data-design-text-token="title-md"
+        class="font-title text-title-md text-light-on-surface"
+      >
+        {{ displayName() }}
+      </h3>
+      <p
+        id="preview-desc"
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-light-on-surface-variant text-pretty"
+      >
+        {{ displayDescription() }}
+      </p>
+    </div>
+
+    <footer
+      class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-surface-container-low flex items-center justify-between gap-gutter-sm"
+    >
+      <div class="flex flex-col">
+        <span
+          id="preview-price"
+          data-design-text-token="title-md"
+          class="font-title text-title-md text-light-primary tabular-nums"
+        >
+          {{ displayPrice() | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr' }}
+        </span>
+        <span
+          id="preview-unit"
+          data-design-text-token="label-md"
+          class="font-label text-label-md text-light-on-surface-variant"
+        >
+          / {{ displayUnit() }}
+        </span>
+      </div>
+
+      <span
+        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+          >add_shopping_cart</span
+        >
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Ajouter</span>
+      </span>
+    </footer>
+  </article>
+</aside>

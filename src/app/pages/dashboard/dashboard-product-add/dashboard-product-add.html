@@ -13,10 +13,11 @@
     <form
       #productForm="ngForm"
       (ngSubmit)="onSubmit(productForm)"
+      (input)="onFormInput()"
+      (change)="onFormInput()"
       novalidate
       class="flex flex-col gap-gutter-md"
     >
-      <!-- Référence et slug -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-lg text-light-on-surface">Référence</span>
@@ -413,4 +414,6 @@
       </div>
     </form>
   </section>
+
+  <app-product-preview class="lg:col-span-5 block" [product]="previewProduct()" />
 </div>
