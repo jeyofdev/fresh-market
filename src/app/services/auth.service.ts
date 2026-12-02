@@ -1,15 +1,32 @@
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { Observable, catchError, map, of, switchMap, throwError } from 'rxjs';
 
 import { AuthUser } from '@app/model/auth.model';
 import { LocalStorageService } from '@app/services/local-storage.service';
 import { UserRole } from '@app/types/type';
 
 export const STORAGE_KEY = 'freshmarket_user';
+const USERS_API_URL = 'http://localhost:3000/users';
+
+export interface JsonServerUser {
+  id?: string | number;
+  fullName: string;
+  email: string;
+  password: string;
+  role: 'USER' | 'ADMIN';
+}
+
+export interface AuthResult {
+  success: boolean;
+  error?: string;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
+  private readonly http = inject(HttpClient);
   private readonly storageService = inject(LocalStorageService);
   private readonly _currentUser = signal<AuthUser | null>(this.storageService.loadFromStorage());
 
@@ -17,55 +34,172 @@ export class AuthService {
   readonly isAuthenticated = computed(() => this._currentUser() !== null);
   readonly isAdmin = computed(() => this._currentUser()?.role === 'admin');
 
-  login(email: string, password: string): { success: boolean; error?: string } {
-    const normalizedEmail = email.trim();
+  private mapRole(role: JsonServerUser['role']): UserRole {
+    return role === 'ADMIN' ? 'admin' : 'client';
+  }
+
+  private persistSession(email: string, role: UserRole): void {
+    const user: AuthUser = { email, role };
+    this._currentUser.set(user);
+    this.storageService.saveToStorage(user);
+  }
+
+  login(email: string, password: string): Observable<AuthResult> {
+    const normalizedEmail = email.trim().toLowerCase();
 
     if (!normalizedEmail || !normalizedEmail.includes('@')) {
-      return { success: false, error: 'Identifiants invalides.' };
+      return of({ success: false, error: 'Veuillez saisir une adresse e-mail valide.' });
     }
 
     if (!password || password.length < 6) {
-      return { success: false, error: 'Identifiants invalides.' };
+      return of({
+        success: false,
+        error: 'Le mot de passe doit contenir au moins 6 caractères.',
+      });
     }
 
-    const role: UserRole = normalizedEmail.toLowerCase().includes('admin') ? 'admin' : 'client';
-    const user: AuthUser = { email: normalizedEmail, role };
+    const params = new HttpParams().set('email', normalizedEmail);
 
-    this._currentUser.set(user);
-    this.storageService.saveToStorage(user);
+    return this.http.get<JsonServerUser[]>(USERS_API_URL, { params }).pipe(
+      catchError((err: unknown) =>
+        this.handleHttpError(err, 'Impossible de vérifier les identifiants sur le serveur.'),
+      ),
+      map((users): AuthResult => {
+        const matchedUser = users.find(
+          (u) => u.email.trim().toLowerCase() === normalizedEmail && u.password === password,
+        );
 
-    return { success: true };
+        if (!matchedUser) {
+          return { success: false, error: 'Adresse e-mail ou mot de passe incorrect.' };
+        }
+
+        this.persistSession(matchedUser.email, this.mapRole(matchedUser.role));
+        return { success: true };
+      }),
+      catchError((err: unknown): Observable<AuthResult> => {
+        const message =
+          err instanceof Error && err.message
+            ? err.message
+            : 'Une erreur est survenue lors de la connexion.';
+        return of({ success: false, error: message });
+      }),
+    );
   }
 
-  register(
-    fullName: string,
-    email: string,
-    password: string,
-  ): { success: boolean; error?: string } {
-    const normalizedEmail = email.trim();
+  register(fullName: string, email: string, password: string): Observable<AuthResult> {
+    const normalizedEmail = email.trim().toLowerCase();
     const normalizedName = fullName.trim();
 
     if (!normalizedName) {
-      return { success: false, error: 'Veuillez saisir votre nom complet.' };
+      return of({ success: false, error: 'Veuillez saisir votre nom complet.' });
     }
 
     if (!normalizedEmail || !normalizedEmail.includes('@')) {
-      return { success: false, error: 'Veuillez saisir une adresse e-mail valide.' };
+      return of({ success: false, error: 'Veuillez saisir une adresse e-mail valide.' });
     }
 
     if (!password || password.length < 6) {
-      return { success: false, error: 'Le mot de passe doit contenir au moins 6 caractères.' };
+      return of({
+        success: false,
+        error: 'Le mot de passe doit contenir au moins 6 caractères.',
+      });
     }
 
-    const user: AuthUser = {
-      email: normalizedEmail,
-      role: 'client',
-    };
+    const params = new HttpParams().set('email', normalizedEmail);
 
-    this._currentUser.set(user);
-    this.storageService.saveToStorage(user);
+    return this.http.get<JsonServerUser[]>(USERS_API_URL, { params }).pipe(
+      catchError((err: unknown) =>
+        this.handleRegisterError(err, 'Impossible de vérifier l’adresse e-mail.'),
+      ),
+      switchMap((existingUsers): Observable<AuthResult> => {
+        const alreadyExists = existingUsers.some((u) => u.email.toLowerCase() === normalizedEmail);
 
-    return { success: true };
+        if (alreadyExists) {
+          return of({
+            success: false,
+            error: 'Un compte existe déjà avec cette adresse e-mail.',
+          });
+        }
+
+        const newUser: Omit<JsonServerUser, 'id'> = {
+          fullName: normalizedName,
+          email: normalizedEmail,
+          password,
+          role: 'USER',
+        };
+
+        return this.http.post<JsonServerUser>(USERS_API_URL, newUser).pipe(
+          catchError((err: unknown) =>
+            this.handleRegisterError(err, 'Impossible de créer le compte sur le serveur.'),
+          ),
+          map((createdUser): AuthResult => {
+            const role: UserRole = createdUser.role === 'ADMIN' ? 'admin' : 'client';
+            const user: AuthUser = {
+              email: createdUser.email,
+              role,
+            };
+
+            this._currentUser.set(user);
+            this.storageService.saveToStorage(user);
+
+            return { success: true };
+          }),
+        );
+      }),
+      catchError((err: unknown): Observable<AuthResult> => {
+        const message =
+          err instanceof Error && err.message
+            ? err.message
+            : 'Une erreur est survenue lors de l’inscription.';
+        return of({ success: false, error: message });
+      }),
+    );
+  }
+
+  private handleRegisterError(error: unknown, fallbackMessage: string): Observable<never> {
+    if (error instanceof HttpErrorResponse) {
+      if (error.status === 0) {
+        return throwError(
+          () =>
+            new Error(
+              'Serveur inaccessible : vérifiez que json-server est démarré sur le port 3000.',
+            ),
+        );
+      }
+
+      if (error.status === 409) {
+        return throwError(() => new Error('Un compte existe déjà avec cette adresse e-mail.'));
+      }
+
+      if (error.status >= 500) {
+        return throwError(() => new Error('Erreur interne du serveur.'));
+      }
+    }
+
+    return throwError(() => new Error(fallbackMessage));
+  }
+
+  private handleHttpError(error: unknown, fallbackMessage: string): Observable<never> {
+    if (error instanceof HttpErrorResponse) {
+      if (error.status === 0) {
+        return throwError(
+          () =>
+            new Error(
+              'Serveur inaccessible : vérifiez que json-server est démarré sur le port 3000.',
+            ),
+        );
+      }
+
+      if (error.status === 409) {
+        return throwError(() => new Error('Un compte existe déjà avec cette adresse e-mail.'));
+      }
+
+      if (error.status >= 500) {
+        return throwError(() => new Error('Erreur interne du serveur.'));
+      }
+    }
+
+    return throwError(() => new Error(fallbackMessage));
   }
 
   logout(): void {

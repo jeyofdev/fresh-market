@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 
 import { AuthCard } from '@app/components/card/auth-card/auth-card';
@@ -8,20 +8,30 @@ import { AuthService } from '@app/services/auth.service';
 import { AuthSwitch } from '@app/components/content/auth-switch/auth-switch';
 import { FormGlobalError } from '@app/components/error/form-global-error/form-global-error';
 import { FormSubmitButton } from '@app/components/button/form-submit-button/form-submit-button';
-import { RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, RouterLink, AuthSwitch, AuthCard, AuthFormField, FormSubmitButton, AuthConfirmation, FormGlobalError],
+  imports: [
+    FormsModule,
+    AuthSwitch,
+    AuthCard,
+    AuthFormField,
+    FormSubmitButton,
+    AuthConfirmation,
+    FormGlobalError,
+  ],
   templateUrl: './login.html',
 })
 export class Login {
-  readonly authService = inject(AuthService);
+  private readonly authService = inject(AuthService);
+  private readonly destroyRef = inject(DestroyRef);
 
   email = signal<string>('');
   password = signal<string>('');
   showPassword = signal<boolean>(false);
   submitted = signal<boolean>(false);
+  loading = signal<boolean>(false);
   globalError = signal<string | null>(null);
 
   currentUser = this.authService.currentUser;
@@ -39,14 +49,14 @@ export class Login {
   }
 
   fillDemoClient(form?: NgForm): void {
-    this.email.set('client@freshmarket.fr');
-    this.password.set('client123');
+    this.email.set('camille.laurent@freshmarket.fr');
+    this.password.set('Camille123');
     this.resetFormState(form);
   }
 
   fillDemoAdmin(form?: NgForm): void {
-    this.email.set('admin@freshmarket.fr');
-    this.password.set('admin123');
+    this.email.set('alexandre.moreau@freshmarket.fr');
+    this.password.set('Admin123');
     this.resetFormState(form);
   }
 
@@ -59,17 +69,30 @@ export class Login {
       return;
     }
 
-    const result = this.authService.login(this.email(), this.password());
+    this.loading.set(true);
 
-    if (!result.success) {
-      this.globalError.set(result.error ?? 'Identifiants invalides.');
-    }
+    this.authService
+      .login(this.email(), this.password())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (result) => {
+          this.loading.set(false);
+          if (!result.success) {
+            this.globalError.set(result.error ?? 'Identifiants invalides.');
+          }
+        },
+        error: () => {
+          this.loading.set(false);
+          this.globalError.set('Identifiants invalides.');
+        },
+      });
   }
 
   onLogout(form?: NgForm): void {
     this.authService.logout();
     this.email.set('');
     this.password.set('');
+    this.loading.set(false);
     this.resetFormState(form);
   }
 

@@ -13,13 +13,19 @@
       "stock": 24,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900",
-      "images": ["https://images.unsplash.com/photo-1553279768-865429fa0078?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900"
+      ],
       "isOrganic": true,
       "isFeatured": true,
       "origin": "Pérou",
       "conservation": "À température ambiante, 4 à 6 jours.",
       "packaging": "Au kilo, environ 2 fruits.",
-      "tags": ["Bio", "Exotique", "De saison"],
+      "tags": [
+        "Bio",
+        "Exotique",
+        "De saison"
+      ],
       "createdAt": "2026-11-20"
     },
     {
@@ -35,13 +41,18 @@
       "stock": 14,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=900",
-      "images": ["https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": true,
       "origin": "France",
       "conservation": "Au réfrigérateur, 2 à 3 jours.",
       "packaging": "Barquette de 500 g.",
-      "tags": ["Local", "De saison"],
+      "tags": [
+        "Local",
+        "De saison"
+      ],
       "createdAt": "2026-11-21"
     },
     {
@@ -57,13 +68,18 @@
       "stock": 42,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=900",
-      "images": ["https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=900"
+      ],
       "isOrganic": true,
       "isFeatured": false,
       "origin": "France",
       "conservation": "Au frais, jusqu'à 3 semaines.",
       "packaging": "Au kilo.",
-      "tags": ["Bio", "Local"],
+      "tags": [
+        "Bio",
+        "Local"
+      ],
       "createdAt": "2026-11-18"
     },
     {
@@ -79,13 +95,17 @@
       "stock": 3,
       "stockStatus": "low-stock",
       "image": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=900",
-      "images": ["https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": false,
       "origin": "Espagne",
       "conservation": "À température ambiante jusqu'à maturité.",
       "packaging": "À la pièce.",
-      "tags": ["Exotique"],
+      "tags": [
+        "Exotique"
+      ],
       "createdAt": "2026-11-19"
     },
     {
@@ -101,13 +121,17 @@
       "stock": 0,
       "stockStatus": "out-of-stock",
       "image": "https://images.unsplash.com/photo-1547514701-42782101795e?w=900",
-      "images": ["https://images.unsplash.com/photo-1547514701-42782101795e?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1547514701-42782101795e?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": false,
       "origin": "Espagne",
       "conservation": "Dans un endroit frais et sec.",
       "packaging": "Au kilo.",
-      "tags": ["Agrumes"],
+      "tags": [
+        "Agrumes"
+      ],
       "createdAt": "2026-11-17"
     },
     {
@@ -123,13 +147,18 @@
       "stock": 18,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=900",
-      "images": ["https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=900"
+      ],
       "isOrganic": true,
       "isFeatured": true,
       "origin": "France",
       "conservation": "À température ambiante, à consommer rapidement.",
       "packaging": "Au kilo.",
-      "tags": ["Bio", "Variété ancienne"],
+      "tags": [
+        "Bio",
+        "Variété ancienne"
+      ],
       "createdAt": "2026-11-22"
     },
     {
@@ -145,13 +174,18 @@
       "stock": 32,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1563252722-6434563a985d?w=900",
-      "images": ["https://images.unsplash.com/photo-1563252722-6434563a985d?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1563252722-6434563a985d?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": false,
       "origin": "France",
       "conservation": "Au réfrigérateur, 4 à 5 jours.",
       "packaging": "Au kilo.",
-      "tags": ["Local", "De saison"],
+      "tags": [
+        "Local",
+        "De saison"
+      ],
       "createdAt": "2026-11-18"
     },
     {
@@ -167,13 +201,18 @@
       "stock": 28,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=900",
-      "images": ["https://images.unsplash.com/photo-1445282768818-728615cc910a?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=900"
+      ],
       "isOrganic": true,
       "isFeatured": false,
       "origin": "France",
       "conservation": "Au réfrigérateur, 1 à 2 semaines.",
       "packaging": "Au kilo.",
-      "tags": ["Bio", "Local"],
+      "tags": [
+        "Bio",
+        "Local"
+      ],
       "createdAt": "2026-11-20"
     },
     {
@@ -189,13 +228,18 @@
       "stock": 2,
       "stockStatus": "low-stock",
       "image": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=900",
-      "images": ["https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": false,
       "origin": "Espagne",
       "conservation": "Au réfrigérateur, 5 à 7 jours.",
       "packaging": "Au kilo.",
-      "tags": ["Coloré", "Cuisine"],
+      "tags": [
+        "Coloré",
+        "Cuisine"
+      ],
       "createdAt": "2026-11-19"
     },
     {
@@ -211,13 +255,17 @@
       "stock": 0,
       "stockStatus": "out-of-stock",
       "image": "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=900",
-      "images": ["https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": false,
       "origin": "France",
       "conservation": "Au réfrigérateur, 3 à 5 jours.",
       "packaging": "À la pièce.",
-      "tags": ["Frais"],
+      "tags": [
+        "Frais"
+      ],
       "createdAt": "2026-11-16"
     },
     {
@@ -233,13 +281,18 @@
       "stock": 3,
       "stockStatus": "low-stock",
       "image": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=900",
-      "images": ["https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=900"
+      ],
       "isOrganic": true,
       "isFeatured": true,
       "origin": "Madagascar",
       "conservation": "À conserver au sec, à l'abri de la lumière.",
       "packaging": "Pot de 100 g.",
-      "tags": ["Bio", "Épice du monde"],
+      "tags": [
+        "Bio",
+        "Épice du monde"
+      ],
       "createdAt": "2026-11-23"
     },
     {
@@ -255,13 +308,18 @@
       "stock": 16,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=900",
-      "images": ["https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=900"
+      ],
       "isOrganic": true,
       "isFeatured": false,
       "origin": "Sri Lanka",
       "conservation": "À conserver dans un contenant hermétique.",
       "packaging": "Pot de 100 g.",
-      "tags": ["Bio", "Pâtisserie"],
+      "tags": [
+        "Bio",
+        "Pâtisserie"
+      ],
       "createdAt": "2026-11-20"
     },
     {
@@ -277,13 +335,18 @@
       "stock": 21,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1599909533730-f9d4f7c4c6a9?w=900",
-      "images": ["https://images.unsplash.com/photo-1599909533730-f9d4f7c4c6a9?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1599909533730-f9d4f7c4c6a9?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": false,
       "origin": "Inde",
       "conservation": "À conserver au sec.",
       "packaging": "Pot de 100 g.",
-      "tags": ["Épice du monde", "Cuisine"],
+      "tags": [
+        "Épice du monde",
+        "Cuisine"
+      ],
       "createdAt": "2026-11-19"
     },
     {
@@ -299,13 +362,18 @@
       "stock": 11,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900",
-      "images": ["https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": false,
       "origin": "Espagne",
       "conservation": "À conserver à l'abri de la chaleur et de l'humidité.",
       "packaging": "Pot de 100 g.",
-      "tags": ["Fumé", "Cuisine"],
+      "tags": [
+        "Fumé",
+        "Cuisine"
+      ],
       "createdAt": "2026-11-21"
     },
     {
@@ -321,13 +389,18 @@
       "stock": 19,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=900",
-      "images": ["https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": true,
       "origin": "Nouvelle-Aquitaine, France",
       "conservation": "À température ambiante, à l'abri de l'humidité.",
       "packaging": "Pot en verre de 250 g.",
-      "tags": ["Artisanal", "Local"],
+      "tags": [
+        "Artisanal",
+        "Local"
+      ],
       "createdAt": "2026-11-22"
     },
     {
@@ -343,13 +416,18 @@
       "stock": 12,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1590708939147-8c4f7b4e8f9e?w=900",
-      "images": ["https://images.unsplash.com/photo-1590708939147-8c4f7b4e8f9e?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1590708939147-8c4f7b4e8f9e?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": false,
       "origin": "France",
       "conservation": "Après ouverture, conserver au réfrigérateur.",
       "packaging": "Pot en verre de 250 g.",
-      "tags": ["Artisanal", "Tradition"],
+      "tags": [
+        "Artisanal",
+        "Tradition"
+      ],
       "createdAt": "2026-11-18"
     },
     {
@@ -365,13 +443,18 @@
       "stock": 8,
       "stockStatus": "in-stock",
       "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=900",
-      "images": ["https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=900"
+      ],
       "isOrganic": true,
       "isFeatured": true,
       "origin": "Espagne",
       "conservation": "À conserver à l'abri de la lumière et de la chaleur.",
       "packaging": "Bouteille de 500 ml.",
-      "tags": ["Bio", "Artisanal"],
+      "tags": [
+        "Bio",
+        "Artisanal"
+      ],
       "createdAt": "2026-11-20"
     },
     {
@@ -387,13 +470,18 @@
       "stock": 0,
       "stockStatus": "out-of-stock",
       "image": "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=900",
-      "images": ["https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=900"],
+      "images": [
+        "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=900"
+      ],
       "isOrganic": false,
       "isFeatured": false,
       "origin": "Espagne",
       "conservation": "À conserver au sec dans un contenant hermétique.",
       "packaging": "Sachet de 250 g.",
-      "tags": ["Artisanal", "Gourmand"],
+      "tags": [
+        "Artisanal",
+        "Gourmand"
+      ],
       "createdAt": "2026-11-17"
     }
   ],
@@ -430,5 +518,43 @@
       "imageAlt": "Produits artisanaux",
       "stitchSrc": ""
     }
-  ]
+  ],
+  "users": [
+    {
+      "fullName": "Camille Laurent",
+      "email": "camille.laurent@freshmarket.fr",
+      "password": "Camille123",
+      "role": "USER",
+      "id": "y1r8dHYBaL8"
+    },
+    {
+      "fullName": "Thomas Bernard",
+      "email": "thomas.bernard@freshmarket.fr",
+      "password": "Thomas123",
+      "role": "USER",
+      "id": "fqYXNjhd1Rw"
+    },
+    {
+      "fullName": "Sophie Martin",
+      "email": "sophie.martin@freshmarket.fr",
+      "password": "Sophie123",
+      "role": "USER",
+      "id": "wjD6QxpcDFg"
+    },
+    {
+      "fullName": "Alexandre Moreau",
+      "email": "alexandre.moreau@freshmarket.fr",
+      "password": "Admin123",
+      "role": "ADMIN",
+      "id": "sdLS-xNHToQ"
+    },
+    {
+      "fullName": "tototototot",
+      "email": "cccc@test.fr",
+      "password": "123456",
+      "role": "USER",
+      "id": "8t5_4hcSdXo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

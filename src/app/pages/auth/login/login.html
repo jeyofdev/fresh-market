@@ -91,7 +91,7 @@
           [togglePassword]="true"
         />
 
-        <app-form-submit-button label="Se connecter" icon="login"></app-form-submit-button>
+        <app-form-submit-button label="Se connecter" icon="login" [loading]="loading()" />
       </form>
 
       <app-auth-switch variant="to-register"></app-auth-switch>

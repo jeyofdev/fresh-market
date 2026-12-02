@@ -108,7 +108,7 @@
           />
         </div>
 
-        <app-form-submit-button label="Créer mon compte" icon="person_add"></app-form-submit-button>
+        <app-form-submit-button label="Créer mon compte" icon="person_add" [loading]="loading()" />
       </form>
 
       <app-auth-switch variant="to-login"></app-auth-switch>

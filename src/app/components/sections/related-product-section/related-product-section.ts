@@ -1,6 +1,5 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 
-import { CurrencyPipe } from '@angular/common';
 import { Product } from '@app/model/product.model';
 import { ProductCard } from '@app/components/card/product-card/product-card';
 import { RelatedProductBadge } from '@app/model/ralated-product-badhe.model';
