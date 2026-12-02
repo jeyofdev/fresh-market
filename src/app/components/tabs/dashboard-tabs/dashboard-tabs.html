@@ -1,0 +1,21 @@
+<div
+  role="tablist"
+  [attr.aria-label]="ariaLabel()"
+  class="inline-flex items-center gap-gutter-xs self-start p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant"
+>
+  <app-dashboard-tab
+    tabId="tab-products"
+    controls="panel-products"
+    [label]="productsLabel()"
+    [active]="activeTab() === 'products'"
+    (selectTab)="selectTab('products')"
+  />
+
+  <app-dashboard-tab
+    tabId="tab-categories"
+    controls="panel-categories"
+    [label]="categoriesLabel()"
+    [active]="activeTab() === 'categories'"
+    (selectTab)="selectTab('categories')"
+  />
+</div>

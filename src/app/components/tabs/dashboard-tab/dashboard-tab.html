@@ -1,0 +1,12 @@
+<button
+  [id]="tabId() ?? null"
+  role="tab"
+  type="button"
+  [disabled]="disabled()"
+  [attr.aria-selected]="active()"
+  [attr.aria-controls]="controls() ?? null"
+  [class]="buttonClasses()"
+  (click)="onClick()"
+>
+  <ng-content>{{ label() }}</ng-content>
+</button>

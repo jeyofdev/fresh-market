@@ -1,7 +1,11 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
+import { CategoryShowcaseSection } from '../category-showcase-section/category-showcase-section';
+import { CategoryTable } from '@app/components/table/category-table/category-table';
 import { CurrencyPipe } from '@angular/common';
+import { DashboardTabs } from '@app/components/tabs/dashboard-tabs/dashboard-tabs';
 import { FormsModule } from '@angular/forms';
+import { ProductTable } from '@app/components/table/product-table/product-table';
 
 export interface AdminProductRow {
   id: string | number;
@@ -21,7 +25,7 @@ export type AdminTab = 'products' | 'categories';
 
 @Component({
   selector: 'app-dashboard-products-section',
-  imports: [CurrencyPipe, FormsModule],
+  imports: [CurrencyPipe, FormsModule, DashboardTabs, ProductTable, CategoryShowcaseSection, CategoryTable],
   templateUrl: './dashboard-products-section.html',
 })
 export class DashboardProductsSection {
