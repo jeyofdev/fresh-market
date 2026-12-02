@@ -1,0 +1,65 @@
+<div class="flex flex-col gap-gutter-lg">
+  <div class="flex items-center gap-gutter-sm">
+    <span
+      class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center"
+    >
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+    </span>
+    <div class="flex flex-col">
+      <h2
+        data-design-text-token="headline-md"
+        class="font-headline text-headline-md text-light-on-surface"
+      >
+        {{ title() }}
+      </h2>
+      <span
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-light-on-surface-variant"
+      >
+        {{ email() }}
+      </span>
+    </div>
+  </div>
+
+  <div
+    class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm"
+  >
+    <div class="flex items-center justify-between">
+      <span
+        data-design-text-token="label-md"
+        class="font-label text-label-md text-light-on-surface-variant"
+      >
+        {{ roleRowLabel() }}
+      </span>
+      <span
+        class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
+      >
+        {{ roleLabel() }}
+      </span>
+    </div>
+    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+      {{ resolvedDescription() }}
+    </p>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-gutter-sm">
+    <a
+      routerLink="/"
+      class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change"
+    >
+      <span data-design-text-token="label-lg" class="font-label text-label-lg"
+        >Accéder au catalogue</span
+      >
+    </a>
+    <button
+      type="button"
+      (click)="logout.emit()"
+      class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+    >
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg"
+        >Se déconnecter</span
+      >
+    </button>
+  </div>
+</div>

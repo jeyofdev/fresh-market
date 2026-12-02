@@ -11,4 +11,9 @@ export type SortOption = 'default' | 'price-asc' | 'price-desc';
 export type UserRole = 'client' | 'admin';
 
 export type HeaderVariant = 'default' | 'auth';
+
 export type FooterVariant = 'default' | 'auth';
+
+export type AuthSwitchVariant = 'to-register' | 'to-login';
+
+export type AuthConfirmationVariant = 'login' | 'register';

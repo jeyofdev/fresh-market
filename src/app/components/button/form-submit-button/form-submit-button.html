@@ -1,0 +1,23 @@
+<button
+  data-component-id="button-primary"
+  data-component-type="button"
+  data-component-variant="primary"
+  type="submit"
+  [disabled]="disabled() || loading()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  class="mt-gutter-sm w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
+>
+  @if (loading()) {
+    <span class="material-symbols-outlined text-title-md animate-spin" aria-hidden="true">
+      progress_activity
+    </span>
+  } @else {
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+      {{ icon() }}
+    </span>
+  }
+
+  <span data-design-text-token="label-lg" class="font-label text-label-lg">
+    {{ label() }}
+  </span>
+</button>

@@ -1,0 +1,11 @@
+<div class="w-full flex justify-center gap-gutter-xs">
+  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+    {{ config().prompt }}
+    <a
+      [routerLink]="config().route"
+      class="font-label text-label-lg text-light-primary hover:underline"
+    >
+      {{ config().linkLabel }}
+    </a>
+  </p>
+</div>

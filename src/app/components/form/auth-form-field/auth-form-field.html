@@ -1,0 +1,67 @@
+<div
+  data-component-id="input-field-icon"
+  data-component-type="input-field"
+  data-component-variant="with-icon"
+  class="flex flex-col gap-gutter-xs"
+>
+  <label
+    [for]="inputId()"
+    data-design-text-token="label-lg"
+    class="font-label text-label-lg text-light-on-surface"
+  >
+    {{ label() }}
+  </label>
+
+  <div class="relative flex items-center">
+    <span
+      class="material-symbols-outlined text-title-md text-light-outline absolute left-4 pointer-events-none"
+      aria-hidden="true"
+    >
+      {{ icon() }}
+    </span>
+
+    <input
+      [id]="inputId()"
+      [type]="resolvedType()"
+      [value]="value()"
+      [disabled]="isDisabled()"
+      [placeholder]="placeholder()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.aria-describedby]="hasError() ? errorId() : null"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+      [class]="
+        togglePassword()
+          ? 'w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low pl-11 pr-11 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary disabled:opacity-60'
+          : 'w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary disabled:opacity-60'
+      "
+    />
+
+    @if (type() === 'password' && togglePassword()) {
+      <button
+        type="button"
+        (click)="toggleVisibility()"
+        [attr.aria-label]="
+          passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+        "
+        class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface p-1 rounded"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+          {{ passwordVisible() ? 'visibility_off' : 'visibility' }}
+        </span>
+      </button>
+    }
+  </div>
+
+  @if (hasError()) {
+    <span
+      [id]="errorId()"
+      role="alert"
+      data-design-text-token="label-md"
+      class="font-label text-label-md text-light-error"
+    >
+      {{ errorMessage() }}
+    </span>
+  }
+</div>

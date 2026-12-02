@@ -1,12 +1,18 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 
+import { AuthCard } from '@app/components/card/auth-card/auth-card';
+import { AuthConfirmation } from '@app/components/auth/auth-confirmation/auth-confirmation';
+import { AuthFormField } from '@app/components/form/auth-form-field/auth-form-field';
 import { AuthService } from '@app/services/auth.service';
+import { AuthSwitch } from '@app/components/content/auth-switch/auth-switch';
+import { FormGlobalError } from '@app/components/error/form-global-error/form-global-error';
+import { FormSubmitButton } from '@app/components/button/form-submit-button/form-submit-button';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, AuthSwitch, AuthCard, AuthFormField, FormSubmitButton, AuthConfirmation, FormGlobalError],
   templateUrl: './login.html',
 })
 export class Login {
