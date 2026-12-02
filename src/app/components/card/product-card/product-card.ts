@@ -1,7 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 
 import { CurrencyPipe } from '@angular/common';
 import { Product } from '@app/model/product.model';
+import { RelatedProductBadge } from '@app/model/ralated-product-badhe.model';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -11,4 +12,58 @@ import { RouterLink } from '@angular/router';
 })
 export class ProductCard {
   product = input.required<Product>();
+
+  showBadge = input<boolean>(false);
+  badge = input<RelatedProductBadge | null>(null);
+
+  addToCart = output<Product>();
+
+  resolvedBadge = computed<RelatedProductBadge | null>(() => {
+    if (!this.showBadge()) {
+      return null;
+    }
+
+    const customBadge = this.badge();
+    if (customBadge) {
+      return customBadge;
+    }
+
+    const p = this.product();
+    if (p.stock <= 0 || p.stockStatus === 'out-of-stock') {
+      return {
+        text: 'Rupture de stock',
+        classes: 'bg-light-error-container text-light-on-error-container',
+        componentId: 'badge-status-error',
+        variant: 'error',
+      };
+    }
+
+    if (p.stock <= 5 || p.stockStatus === 'low-stock') {
+      return {
+        text: `Stock limité (${p.stock})`,
+        classes: 'bg-warning-container text-on-warning-container',
+        componentId: 'badge-status-warning',
+        variant: 'warning',
+      };
+    }
+
+    return {
+      text: `En stock (${p.stock})`,
+      classes: 'bg-success-container text-on-success-container',
+      componentId: 'badge-status-success',
+      variant: 'success',
+    };
+  });
+
+  onAddClick(event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const p = this.product();
+    if (p.stock <= 0 || p.stockStatus === 'out-of-stock') {
+      return;
+    }
+
+    this.addToCart.emit(p);
+  }
 }

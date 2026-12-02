@@ -22,4 +22,12 @@ export class ProductService {
       .get<Product>(`${this.BASE_URL}/products/${productId}`)
       .pipe(map((product) => product));
   }
+
+  findRelated(currentProductId: string, limit = 3): Observable<Product[]> {
+    return this.findAll().pipe(
+      map((products) =>
+        products.filter((product) => product.id !== currentProductId).slice(0, limit),
+      ),
+    );
+  }
 }

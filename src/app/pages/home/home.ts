@@ -12,7 +12,7 @@ import { SortOption } from '@app/types/type';
 
 @Component({
   selector: 'app-home',
-  imports: [ProductHeroSection, CategoryShowcaseSection, ProductListSection, ProductCard, RouterLink],
+  imports: [ProductHeroSection, CategoryShowcaseSection, ProductListSection, ProductCard],
   templateUrl: './home.html',
 })
 export class Home {

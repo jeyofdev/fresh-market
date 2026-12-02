@@ -1,0 +1,31 @@
+@if (displayedProducts().length > 0) {
+  <section
+    aria-labelledby="related-heading"
+    class="flex flex-col gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant mt-8"
+  >
+    <div class="flex items-center justify-between gap-gutter-md">
+      <h2
+        id="related-heading"
+        data-design-text-token="headline-md"
+        class="font-headline text-headline-md text-light-on-surface"
+      >
+        {{ heading() }}
+      </h2>
+
+      <a
+        [routerLink]="catalogueLink()"
+        class="font-label text-label-lg text-light-primary hover:underline"
+      >
+        <span data-design-text-token="label-lg">Voir tout le catalogue</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+      @for (product of displayedProducts(); track product.id) {
+        @let badge = getStockBadge(product);
+
+        <app-product-card [product]="product" [showBadge]="true"></app-product-card>
+      }
+    </div>
+  </section>
+}

@@ -1,0 +1,211 @@
+<section
+  aria-labelledby="product-title"
+  class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mt-4"
+>
+  <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+    <div
+      class="rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant shadow-sm aspect-[4/3]"
+    >
+      <img [src]="product().image" [alt]="product().name" class="w-full h-full object-cover" />
+    </div>
+
+    <div class="grid grid-cols-3 gap-gutter-sm">
+      @for (item of highlights(); track item.title) {
+        <div
+          class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"
+        >
+          <span
+            class="material-symbols-outlined text-title-md text-light-primary"
+            aria-hidden="true"
+          >
+            {{ item.icon }}
+          </span>
+          <span
+            data-design-text-token="label-md"
+            class="font-label text-label-md text-light-on-surface"
+          >
+            {{ item.title }}
+          </span>
+          <span
+            data-design-text-token="body-md"
+            class="font-body text-body-md text-light-on-surface-variant"
+          >
+            {{ item.subtitle }}
+          </span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div
+    class="lg:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-sm"
+  >
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <span
+        data-component-id="chip-category"
+        data-component-type="chip"
+        data-component-variant="action"
+        class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container"
+      >
+        <span data-design-text-token="label-md" class="font-label text-label-md">
+          {{ formattedCategory() }}
+        </span>
+      </span>
+
+      <span
+        [attr.data-component-id]="stockBadge().componentId"
+        data-component-type="badge"
+        [attr.data-component-variant]="stockBadge().variant"
+        role="status"
+        [class]="
+          'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full ' +
+          stockBadge().classes
+        "
+      >
+        <span data-design-text-token="label-md" class="font-label text-label-md">
+          {{ stockBadge().label }}
+        </span>
+      </span>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm">
+      <h1
+        id="product-title"
+        data-design-text-token="headline-lg"
+        class="font-headline text-headline-lg text-light-on-surface text-balance"
+      >
+        {{ product().name }}
+      </h1>
+      <div class="flex items-baseline gap-gutter-xs">
+        <span
+          data-design-text-token="headline-md"
+          class="font-headline text-headline-md text-light-primary tabular-nums"
+        >
+          {{ product().price | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
+        </span>
+        <span
+          data-design-text-token="body-lg"
+          class="font-body text-body-lg text-light-on-surface-variant"
+        >
+          / {{ product().unit }}
+        </span>
+      </div>
+    </div>
+
+    <p
+      data-design-text-token="body-lg"
+      class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose"
+    >
+      {{ product().description }}
+    </p>
+
+    <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span
+            data-design-text-token="label-lg"
+            class="font-label text-label-lg text-light-on-surface"
+          >
+            Quantité
+          </span>
+          <div
+            class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low p-gutter-xs gap-gutter-sm"
+          >
+            <button
+              id="qty-minus"
+              type="button"
+              aria-label="Diminuer la quantité"
+              [disabled]="quantity() <= 1 || maxSelectable() === 0"
+              (click)="decrementQty()"
+              class="w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container disabled:opacity-40 flex items-center justify-center transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+            </button>
+            <span
+              id="qty-value"
+              data-design-text-token="title-md"
+              class="font-title text-title-md text-light-on-surface min-w-[24px] text-center tabular-nums"
+            >
+              {{ quantity() }}
+            </span>
+            <button
+              id="qty-plus"
+              type="button"
+              aria-label="Augmenter la quantité"
+              [disabled]="quantity() >= maxSelectable() || maxSelectable() === 0"
+              (click)="incrementQty()"
+              class="w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container disabled:opacity-40 flex items-center justify-center transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-baseline gap-gutter-xs">
+          <span
+            data-design-text-token="body-md"
+            class="font-body text-body-md text-light-on-surface-variant"
+          >
+            Sous-total :
+          </span>
+          <span
+            id="subtotal-price"
+            data-design-text-token="title-lg"
+            class="font-headline text-title-lg text-light-primary tabular-nums"
+          >
+            {{ subtotal() | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
+          </span>
+        </div>
+      </div>
+
+      <button
+        id="add-detail-btn"
+        data-component-id="button-with-icon-lg"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        [disabled]="maxSelectable() === 0"
+        (click)="onAddToCart()"
+        class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
+          >add_shopping_cart</span
+        >
+        <span
+          id="add-detail-label"
+          data-design-text-token="label-lg"
+          class="font-label text-label-lg"
+        >
+          {{ maxSelectable() === 0 ? 'Indisponible' : 'Ajouter au panier' }}
+        </span>
+      </button>
+    </div>
+
+    <dl
+      class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
+    >
+      <div class="flex flex-col gap-gutter-xs">
+        <dt
+          data-design-text-token="label-md"
+          class="font-label text-label-md text-light-on-surface-variant"
+        >
+          Conservation
+        </dt>
+        <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+          {{ product().conservation }}
+        </dd>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <dt
+          data-design-text-token="label-md"
+          class="font-label text-label-md text-light-on-surface-variant"
+        >
+          Conditionnement
+        </dt>
+        <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+          {{ product().packaging }}
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>

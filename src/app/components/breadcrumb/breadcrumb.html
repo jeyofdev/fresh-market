@@ -1,7 +1,7 @@
 <nav [attr.aria-label]="ariaLabel()" class="flex items-center justify-between gap-gutter-md">
   <ol class="flex items-center gap-gutter-xs flex-wrap">
     @for (item of items(); track item.label) {
-      <li class="mt-1">
+      <li>
         <a
           [routerLink]="item.routerLink"
           [queryParams]="item.queryParams ?? null"
@@ -16,7 +16,7 @@
               {{ item.icon }}
             </span>
           }
-          <span [attr.data-design-text-token]="item.icon ? 'label-lg' : 'body-md'">
+          <span [attr.data-design-text-token]="item.icon ? 'label-lg' : 'body-md'" class="mt-1.25">
             {{ item.label }}
           </span>
         </a>

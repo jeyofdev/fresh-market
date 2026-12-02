@@ -3,3 +3,13 @@
   [currentLabel]="isLoading() ? 'Chargement...' : (product()?.name ?? 'Produit introuvable')"
   [reference]="product()?.reference ?? null"
 ></app-breadcrumb>
+
+@if (product(); as currentProduct) {
+  <app-product-details-section [product]="currentProduct" [categoryLabel]="categoryLabel()" />
+}
+
+<app-related-product-section
+  [products]="relatedProducts()"
+  [currentProductId]="product()?.id ?? null"
+  [showBadge]="true"
+/>

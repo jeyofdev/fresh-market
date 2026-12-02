@@ -22,7 +22,7 @@ export const routes: Routes = [
     component: Register,
   },
   {
-    path: 'product/details/:id',
+    path: 'product/details/:productId',
     component: ProductDetails,
   },
   {
