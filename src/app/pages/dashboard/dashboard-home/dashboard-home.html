@@ -1,1 +1,7 @@
 <app-dashboard-header-section (actionClick)="openAddProductModal()" />
+
+<app-dashboard-product-stats-section
+  [totalProducts]="products().length"
+  [activeCategories]="categories().length"
+  [stockAlerts]="alertCount()"
+/>

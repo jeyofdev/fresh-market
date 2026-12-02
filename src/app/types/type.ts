@@ -17,3 +17,5 @@ export type FooterVariant = 'default' | 'auth';
 export type AuthSwitchVariant = 'to-register' | 'to-login';
 
 export type AuthConfirmationVariant = 'login' | 'register';
+
+export type ProductStatVariant = 'default' | 'warning';

@@ -1,0 +1,26 @@
+<section
+  aria-label="Synthèse du catalogue"
+  class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg mt-6"
+>
+  <app-product-stat-card
+    label="Produits au catalogue"
+    [value]="totalProducts()"
+    icon="inventory_2"
+    valueId="kpi-products"
+  />
+
+  <app-product-stat-card
+    label="Catégories actives"
+    [value]="activeCategories()"
+    icon="category"
+    valueId="kpi-categories"
+  />
+
+  <app-product-stat-card
+    label="Alertes de stock (≤ 5 ou rupture)"
+    [value]="stockAlerts()"
+    icon="warning"
+    valueId="kpi-alerts"
+    variant="warning"
+  />
+</section>

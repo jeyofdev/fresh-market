@@ -1,0 +1,28 @@
+<article
+  class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md shadow-sm"
+>
+  <div class="flex flex-col gap-gutter-xs">
+    <span
+      data-design-text-token="label-md"
+      class="font-label text-label-md text-light-on-surface-variant"
+      >{{ label() }}</span
+    >
+    <span
+      [id]="valueId()"
+      data-design-text-token="headline-md"
+      class="font-headline text-headline-md tabular-nums"
+      [class.text-light-on-surface]="variant() === 'default'"
+      [class.text-accent]="variant() === 'warning'"
+      >{{ value() }}</span
+    >
+  </div>
+  <span
+    class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+    [class.bg-light-secondary-container]="variant() === 'default'"
+    [class.text-light-on-secondary-container]="variant() === 'default'"
+    [class.bg-warning-container]="variant() === 'warning'"
+    [class.text-on-warning-container]="variant() === 'warning'"
+  >
+    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">{{ icon() }}</span>
+  </span>
+</article>
