@@ -5,3 +5,12 @@
   [activeCategories]="categories().length"
   [stockAlerts]="alertCount()"
 />
+
+<app-dashboard-products-section
+  [products]="adminProductRows()"
+  [categories]="adminCategoryRows()"
+  (editProduct)="onEditProduct($event)"
+  (deleteProduct)="onDeleteProduct($event)"
+  (saveCategory)="onSaveCategory($event)"
+  (deleteCategory)="onDeleteCategory($event)"
+/>

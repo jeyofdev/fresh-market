@@ -1,4 +1,9 @@
-import { Component, WritableSignal, computed, inject, signal } from '@angular/core';
+import {
+  AdminCategoryRow,
+  AdminProductRow,
+  DashboardProductsSection,
+} from '@app/components/sections/dashboard-products-section/dashboard-products-section';
+import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
 
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
@@ -6,37 +11,141 @@ import { DashboardHeader } from '@app/components/sections/dashboard-header-secti
 import { DashboardProductStatsSection } from '@app/components/sections/dashboard-product-stats-section/dashboard-product-stats-section';
 import { Product } from '@app/model/product.model';
 import { ProductService } from '@app/services/product.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-home',
-  imports: [DashboardHeader, DashboardProductStatsSection],
+  imports: [DashboardHeader, DashboardProductStatsSection, DashboardProductsSection],
   templateUrl: './dashboard-home.html',
 })
 export class DashboardHome {
-  private productService = inject(ProductService);
-  private categoryService = inject(CategoryService);
+  private readonly productService = inject(ProductService);
+  private readonly categoryService = inject(CategoryService);
+  private readonly destroyRef = inject(DestroyRef);
 
   categories: WritableSignal<CategoryShowcaseItem[]> = signal([]);
   products: WritableSignal<Product[]> = signal<Product[]>([]);
 
   readonly totalProducts = computed(() => this.products().length);
 
+  readonly activeCategories = computed(() => this.categories().length);
+
   readonly alertCount = computed(() => this.products().filter((p) => p.stock <= 5).length);
 
-  ngOnInit() {
+  readonly adminProductRows = computed<AdminProductRow[]>(() => {
+    const categoryTitleById = new Map<string, string>();
+
+    for (const cat of this.categories()) {
+      if (cat.id !== undefined) {
+        categoryTitleById.set(String(cat.id).trim().toLowerCase(), cat.title);
+      }
+    }
+
+    return this.products().map((product) => {
+      const catIdKey = (product.category ?? '').trim().toLowerCase();
+      return {
+        id: product.id,
+        title: product.name,
+        category: categoryTitleById.get(catIdKey) ?? product.category,
+        price: product.price,
+        stock: product.stock,
+        unit: product.unit,
+      };
+    });
+  });
+
+  readonly adminCategoryRows = computed<AdminCategoryRow[]>(() =>
+    this.categories().map((item, index) => ({
+      id: item.id ?? index,
+      title: item.title,
+    })),
+  );
+
+  ngOnInit(): void {
+    this.loadCatalog();
+  }
+
+  loadCatalog(): void {
     this.productService
       .findAll()
-      .pipe(tap((products) => this.products.set(products)))
+      .pipe(
+        tap((products) => this.products.set(products)),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe();
 
     this.categoryService
       .findAll()
-      .pipe(tap((categories) => this.categories.set(categories)))
+      .pipe(
+        tap((categories) => this.categories.set(categories)),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe();
   }
 
   openAddProductModal(): void {
     console.log('open');
+  }
+
+  onEditProduct(row: AdminProductRow): void {
+    const target = this.products().find((p) => p.id === row.id);
+    console.log('Édition produit :', target ?? row);
+  }
+
+  onDeleteProduct(row: AdminProductRow): void {
+    this.products.update((list) => list.filter((p) => p.id !== row.id));
+  }
+
+  onSaveCategory(event: { name: string; editingId?: string | number }): void {
+    if (event.editingId !== undefined) {
+      this.categories.update((list) =>
+        list.map((cat) =>
+          cat.id === event.editingId ? { ...cat, title: event.name, imageAlt: event.name } : cat,
+        ),
+      );
+      return;
+    }
+
+    const slug = event.name
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
+    const newCategory: CategoryShowcaseItem = {
+      id: slug || crypto.randomUUID(),
+      title: event.name,
+      subtitle: '',
+      imageSrc: '',
+      imageAlt: event.name,
+      stitchSrc: '',
+    };
+
+    this.categories.update((list) => [...list, newCategory]);
+  }
+
+  onDeleteCategory(row: AdminCategoryRow): void {
+    const catId = row.id !== undefined ? String(row.id).trim().toLowerCase() : '';
+    const hasProducts =
+      catId !== '' &&
+      this.products().some((p) => (p.category ?? '').trim().toLowerCase() === catId);
+
+    if (hasProducts) {
+      console.warn(
+        `Impossible de supprimer la catégorie "${row.title}" : des produits y sont associés.`,
+      );
+      return;
+    }
+
+    this.categories.update((list) =>
+      list.filter(
+        (cat) =>
+          String(cat.id ?? '')
+            .trim()
+            .toLowerCase() !== catId,
+      ),
+    );
   }
 }
