@@ -1,1 +1,5 @@
-<p>product-details works!</p>
+<app-breadcrumb
+  [items]="breadcrumbItems()"
+  [currentLabel]="isLoading() ? 'Chargement...' : (product()?.name ?? 'Produit introuvable')"
+  [reference]="product()?.reference ?? null"
+></app-breadcrumb>

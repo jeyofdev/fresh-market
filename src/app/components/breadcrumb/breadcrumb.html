@@ -1,0 +1,45 @@
+<nav [attr.aria-label]="ariaLabel()" class="flex items-center justify-between gap-gutter-md">
+  <ol class="flex items-center gap-gutter-xs flex-wrap">
+    @for (item of items(); track item.label) {
+      <li class="mt-1">
+        <a
+          [routerLink]="item.routerLink"
+          [queryParams]="item.queryParams ?? null"
+          [class]="
+            item.icon
+              ? 'inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline'
+              : 'font-body text-body-md text-light-on-surface-variant hover:text-light-primary'
+          "
+        >
+          @if (item.icon) {
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+              {{ item.icon }}
+            </span>
+          }
+          <span [attr.data-design-text-token]="item.icon ? 'label-lg' : 'body-md'">
+            {{ item.label }}
+          </span>
+        </a>
+      </li>
+      <li aria-hidden="true" class="text-light-outline px-gutter-xs">/</li>
+    }
+
+    <li aria-current="page">
+      <span
+        data-design-text-token="label-lg"
+        class="font-label text-label-lg text-light-on-surface"
+      >
+        {{ currentLabel() }}
+      </span>
+    </li>
+  </ol>
+
+  @if (reference()) {
+    <span
+      data-design-text-token="mono-sm"
+      class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+    >
+      Réf. {{ reference() }}
+    </span>
+  }
+</nav>

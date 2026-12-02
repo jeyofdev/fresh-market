@@ -14,6 +14,12 @@ export class CategoryService {
   findAll(): Observable<CategoryShowcaseItem[]> {
     return this.httpClient
       .get<CategoryShowcaseItem[]>(`${this.BASE_URL}/categories`)
-      .pipe(map((students) => students));
+      .pipe(map((categories) => categories));
+  }
+
+  findById(categoryId: string): Observable<CategoryShowcaseItem> {
+    return this.httpClient
+      .get<CategoryShowcaseItem>(`${this.BASE_URL}/categories/${categoryId}`)
+      .pipe(map((category) => category));
   }
 }

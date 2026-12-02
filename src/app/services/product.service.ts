@@ -14,6 +14,12 @@ export class ProductService {
   findAll(): Observable<Product[]> {
     return this.httpClient
       .get<Product[]>(`${this.BASE_URL}/products`)
-      .pipe(map((students) => students));
+      .pipe(map((products) => products));
+  }
+
+  findById(productId: string): Observable<Product> {
+    return this.httpClient
+      .get<Product>(`${this.BASE_URL}/products/${productId}`)
+      .pipe(map((product) => product));
   }
 }
