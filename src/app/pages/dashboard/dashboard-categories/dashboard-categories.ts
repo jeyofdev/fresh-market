@@ -9,17 +9,18 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { finalize, tap } from 'rxjs';
 
 import { CategoryForm } from '@app/components/form/category-form/category-form';
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { CategoryTable } from '@app/components/table/category-table/category-table';
 import { DashboardHeader } from '@app/components/sections/dashboard-header-section/dashboard-header-section';
+import { DeleteCategoryModal } from '@app/components/modal/delete-category-modal/delete-category-modal';
 import { Product } from '@app/model/product.model';
 import { ProductService } from '@app/services/product.service';
 import { SaveCategory } from '@app/model/save-category';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { tap } from 'rxjs';
 
 export interface LegacyCategoryFormEvent {
   name: string;
@@ -38,7 +39,7 @@ export interface CategoryRowLike {
 
 @Component({
   selector: 'app-dashboard-categories',
-  imports: [DashboardHeader, CategoryForm, CategoryTable],
+  imports: [DashboardHeader, CategoryForm, CategoryTable, DeleteCategoryModal],
   templateUrl: './dashboard-categories.html',
 })
 export class DashboardCategories {
@@ -57,6 +58,8 @@ export class DashboardCategories {
   readonly categoriesState: WritableSignal<CategoryShowcaseItem[]> = signal([]);
   readonly productsState: WritableSignal<Product[]> = signal([]);
   readonly editingCategory: WritableSignal<CategoryShowcaseItem | null> = signal(null);
+  readonly categoryToDelete: WritableSignal<CategoryShowcaseItem | null> = signal(null);
+  readonly isDeletingCategory: WritableSignal<boolean> = signal(false);
   readonly errorMessage: WritableSignal<string | null> = signal(null);
 
   readonly displayedCategories = computed(() => {
@@ -189,6 +192,21 @@ export class DashboardCategories {
       imageAlt: fallbackTitle,
     };
 
+    if (!category.id) {
+      return;
+    }
+
+    this.categoryToDelete.set(category);
+  }
+
+  cancelDeleteCategory(): void {
+    if (this.isDeletingCategory()) {
+      return;
+    }
+    this.categoryToDelete.set(null);
+  }
+
+  getAssociatedProductCount(category: CategoryShowcaseItem): number {
     const catId = String(category.id ?? '')
       .trim()
       .toLowerCase();
@@ -196,30 +214,43 @@ export class DashboardCategories {
       .trim()
       .toLowerCase();
 
-    const hasProducts = this.displayedProducts().some((product) => {
+    return this.displayedProducts().filter((product) => {
       const prodCat = String(product.category ?? '')
         .trim()
         .toLowerCase();
       return (catId !== '' && prodCat === catId) || (catTitle !== '' && prodCat === catTitle);
-    });
+    }).length;
+  }
+
+  confirmDeleteCategory(category?: CategoryShowcaseItem | null): void {
+    const target = category ?? this.categoryToDelete();
+    if (!target?.id || this.isDeletingCategory()) {
+      return;
+    }
+
+    this.errorMessage.set(null);
+    const catId = String(target.id).trim().toLowerCase();
+    const hasProducts = this.getAssociatedProductCount(target) > 0;
 
     if (hasProducts) {
+      this.categoryToDelete.set(null);
       this.errorMessage.set(
-        `Impossible de supprimer la catégorie "${category.title}" : des produits y sont associés.`,
+        `Impossible de supprimer la catégorie "${target.title}" : des produits y sont associés.`,
       );
       return;
     }
 
-    if (!category.id) {
-      return;
-    }
+    this.isDeletingCategory.set(true);
 
     this.categoryService
-      .delete(category.id)
-      .pipe(takeUntilDestroyed(this.destroyRef))
+      .delete(target.id)
+      .pipe(
+        finalize(() => this.isDeletingCategory.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
         next: () => {
-          if (this.editingCategory()?.id === category.id) {
+          if (this.editingCategory()?.id === target.id) {
             this.editingCategory.set(null);
           }
           const nextList = this.displayedCategories().filter(
@@ -230,7 +261,8 @@ export class DashboardCategories {
           );
           this.categoriesState.set(nextList);
           this.categoriesChange.emit(nextList);
-          this.deleteCategory.emit(category);
+          this.categoryToDelete.set(null);
+          this.deleteCategory.emit(target);
         },
         error: (error) => {
           console.error('Erreur lors de la suppression de la catégorie :', error);

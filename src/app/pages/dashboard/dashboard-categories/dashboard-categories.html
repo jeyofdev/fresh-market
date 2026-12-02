@@ -65,3 +65,13 @@
     </section>
   </div>
 </div>
+
+@if (categoryToDelete(); as targetCategory) {
+  <app-delete-category-modal
+    [category]="targetCategory"
+    [productCount]="getAssociatedProductCount(targetCategory)"
+    [submitting]="isDeletingCategory()"
+    (confirmDelete)="confirmDeleteCategory($event)"
+    (cancel)="cancelDeleteCategory()"
+  />
+}
