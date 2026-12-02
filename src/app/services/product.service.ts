@@ -43,4 +43,10 @@ export class ProductService {
       .put<Product>(`${this.BASE_URL}/products`, formValue)
       .pipe(map((product) => product));
   }
+
+  delete(productId: string): Observable<Product> {
+    return this.httpClient
+      .delete<Product>(`${this.BASE_URL}/products/${productId}`)
+      .pipe(map((product) => product));
+  }
 }

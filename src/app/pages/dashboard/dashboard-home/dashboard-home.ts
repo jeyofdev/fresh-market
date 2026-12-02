@@ -4,7 +4,9 @@ import {
   DashboardProductsSection,
 } from '@app/components/sections/dashboard-products-section/dashboard-products-section';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
+import { DeleteModal, DeleteProductModalItem } from '@app/components/modal/delete-modal/delete-modal';
 import { Router, RouterLink } from '@angular/router';
+import { finalize, tap } from 'rxjs';
 
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
@@ -13,11 +15,16 @@ import { DashboardProductStatsSection } from '@app/components/sections/dashboard
 import { Product } from '@app/model/product.model';
 import { ProductService } from '@app/services/product.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { tap } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-home',
-  imports: [DashboardHeader, DashboardProductStatsSection, DashboardProductsSection, RouterLink],
+  imports: [
+    DashboardHeader,
+    DashboardProductStatsSection,
+    DashboardProductsSection,
+    RouterLink,
+    DeleteModal,
+  ],
   templateUrl: './dashboard-home.html',
 })
 export class DashboardHome {
@@ -28,6 +35,9 @@ export class DashboardHome {
 
   categories: WritableSignal<CategoryShowcaseItem[]> = signal([]);
   products: WritableSignal<Product[]> = signal<Product[]>([]);
+
+  readonly productToDelete = signal<Product | null>(null);
+  readonly isDeleting = signal<boolean>(false);
 
   readonly totalProducts = computed(() => this.products().length);
 
@@ -92,7 +102,44 @@ export class DashboardHome {
   }
 
   onDeleteProduct(row: AdminProductRow): void {
-    this.products.update((list) => list.filter((p) => p.id !== row.id));
+    const target = this.products().find((p) => String(p.id) === String(row.id));
+    if (target) {
+      this.productToDelete.set(target);
+    }
+  }
+
+  cancelDeleteProduct(): void {
+    if (this.isDeleting()) {
+      return;
+    }
+    this.productToDelete.set(null);
+  }
+
+  confirmDeleteProduct(item?: DeleteProductModalItem | Product | null): void {
+    const target = item ?? this.productToDelete();
+    const id = target?.id ?? this.productToDelete()?.id;
+
+    if (id === undefined || id === null || id === '') {
+      return;
+    }
+
+    this.isDeleting.set(true);
+
+    this.productService
+      .delete(String(id))
+      .pipe(
+        finalize(() => this.isDeleting.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: () => {
+          this.products.update((list) => list.filter((p) => String(p.id) !== String(id)));
+          this.productToDelete.set(null);
+        },
+        error: (error) => {
+          console.error('Erreur lors de la suppression du produit :', error);
+        },
+      });
   }
 
   onSaveCategory(event: { name: string; editingId?: string | number }): void {

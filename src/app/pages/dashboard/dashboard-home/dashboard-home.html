@@ -19,3 +19,12 @@
   (saveCategory)="onSaveCategory($event)"
   (deleteCategory)="onDeleteCategory($event)"
 />
+
+@if (productToDelete()) {
+  <app-delete-modal
+    [product]="productToDelete()"
+    [submitting]="isDeleting()"
+    (confirmDelete)="confirmDeleteProduct($event)"
+    (cancel)="cancelDeleteProduct()"
+  />
+}

@@ -94,6 +94,6 @@ export class DashboardProductAdd {
   }
 
   onCancel(): void {
-    this.router.navigate(['/dashboard/products']);
+    this.router.navigate(['/dashboard']);
   }
 }
