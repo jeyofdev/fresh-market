@@ -1,9 +1,9 @@
 <section [attr.aria-label]="ariaLabel()" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg mt-8">
-  @for (item of categories(); track item.category) {
+  @for (item of categories(); track item.id) {
     <button
       type="button"
-      [attr.data-cat-card]="item.category"
-      (click)="onSelect(item.category)"
+      [attr.data-cat-card]="item.id"
+      (click)="onSelect(item.id)"
       class="cat-showcase-btn group text-left rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md hover:border-light-primary hover:shadow-sm transition-colors duration-state-change"
     >
       <img

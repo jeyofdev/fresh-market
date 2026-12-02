@@ -35,7 +35,7 @@
           [class]="
             page === currentPage()
               ? 'inline-flex items-center justify-center min-w-8 h-8 px-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change'
-              : 'inline-flex items-center justify-center min-w-8 h-8 px-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change'
+              : 'inline-flex items-center justify-center min-w-8 h-8 px-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change cursor-pointer'
           "
         >
           {{ page }}
@@ -51,7 +51,7 @@
       type="button"
       [disabled]="currentPage() >= totalPages()"
       (click)="nextPage()"
-      class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low disabled:text-light-on-surface-variant disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change"
+      class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low disabled:text-light-on-surface-variant disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change cursor-pointer"
     >
       <span data-design-text-token="label-lg" class="font-label text-label-lg">Suivant</span>
       <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>

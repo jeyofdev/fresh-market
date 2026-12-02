@@ -18,7 +18,7 @@ export class CategoryShowcaseSection {
 
   ngOnInit(): void {
     this.categoryService.findAll().subscribe({
-      next: (students: CategoryShowcaseItem[]) => this.categories.set(students),
+      next: (categories: CategoryShowcaseItem[]) => this.categories.set(categories),
       error: (error) => console.error('Erreur de récupération :', error),
     });
   }

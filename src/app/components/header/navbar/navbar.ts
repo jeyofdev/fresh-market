@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 import { ActiveRouteType } from '@app/types/type';
 import { Logo } from '@app/components/ui/logo/logo';

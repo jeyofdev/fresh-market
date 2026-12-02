@@ -1,14 +1,19 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 
+import { CategoryService } from '@app/services/category.service';
 import { PriceRange } from '@app/model/price-range.model';
+import { tap } from 'rxjs';
 
 @Component({
-  selector: 'app-product-filters',
+  selector: 'app-product-filters-section',
   imports: [],
   templateUrl: './product-filters-section.html',
 })
 export class ProductFilters {
-  categories = input<string[]>(['Fruits', 'Légumes', 'Épices']);
+  private categoryService = inject(CategoryService);
+
+  categories = signal<string[]>([]);
+
   selectedCategory = input<string>('all');
   priceMin = input<number | null>(null);
   priceMax = input<number | null>(null);
@@ -17,7 +22,19 @@ export class ProductFilters {
   priceRangeChange = output<PriceRange>();
   resetFilters = output<void>();
 
+  ngOnInit(): void {
+    this.categoryService
+      .findAll()
+      .pipe(
+        tap((categories) => {
+          this.categories.set(categories.map((cat) => cat.id));
+        }),
+      )
+      .subscribe();
+  }
+
   onSelectCategory(category: string): void {
+    console.log('Selected category:', category);
     this.categoryChange.emit(category);
   }
 

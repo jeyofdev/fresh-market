@@ -1,5 +1,5 @@
 export interface CategoryShowcaseItem {
-  category: string;
+  id: string;
   title: string;
   subtitle: string;
   imageSrc: string;

@@ -44,7 +44,6 @@
     </div>
   </div>
 
-  <!-- Recherche mobile -->
   <div class="md:hidden">
     <label class="relative flex items-center w-full">
       <span class="sr-only">Rechercher par mot-clé</span>
@@ -66,9 +65,9 @@
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-    <app-product-filters
+    <app-product-filters-section
       class="contents"
-      [categories]="categories()"
+      [attr.categories]="categories()"
       [selectedCategory]="selectedCategory()"
       [priceMin]="priceMin()"
       [priceMax]="priceMax()"

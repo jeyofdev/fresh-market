@@ -1,8 +1,9 @@
-import { ActiveRouteType, Navbar } from './components/header/navbar/navbar';
 import { Component, signal } from '@angular/core';
 
+import { ActiveRouteType } from '@app/types/type';
 import { Footer } from './components/footer/footer';
 import { HlmButtonImports } from '@app/components/ui/button/src';
+import { Navbar } from './components/header/navbar/navbar';
 import { RouterOutlet } from '@angular/router';
 
 @Component({

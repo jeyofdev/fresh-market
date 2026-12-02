@@ -1,4 +1,5 @@
-<article
+<a
+  [routerLink]="['/product/details/', product().id]"
   class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col shadow-sm hover:border-light-primary transition-colors duration-state-change"
 >
   <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container-low">
@@ -52,11 +53,11 @@
         type="button"
         class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change"
       >
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-          >add_shopping_cart</span
-        >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+          add_shopping_cart
+        </span>
         <span>Ajouter</span>
       </button>
     </div>
   </div>
-</article>
+</a>

@@ -402,24 +402,32 @@
       "id": "fruits",
       "title": "Fruits de saison",
       "subtitle": "Mangues, fraises & vergers",
-      "imageSrc": "",
+      "imageSrc": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=900&auto=format&fit=crop&q=85",
       "imageAlt": "Fruits de saison",
       "stitchSrc": ""
     },
     {
-      "id": "légumes",
+      "id": "legumes",
       "title": "Légumes du terroir",
       "subtitle": "Tomates anciennes & avocats",
-      "imageSrc": "",
+      "imageSrc": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=900&auto=format&fit=crop&q=85",
       "imageAlt": "Légumes du terroir",
       "stitchSrc": ""
     },
     {
-      "id": "épices",
+      "id": "epices",
       "title": "Épices du monde",
       "subtitle": "Curcuma & poivre de Kampot",
-      "imageSrc": "",
+      "imageSrc": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=900&auto=format&fit=crop&q=85",
       "imageAlt": "Épices du monde",
+      "stitchSrc": ""
+    },
+    {
+      "id": "produits-artisanaux",
+      "title": "produits-artisanaux",
+      "subtitle": "Miel, confitures & huiles",
+      "imageSrc": "https://images.unsplash.com/photo-1471943311424-646960669fbc?w=900&auto=format&fit=crop&q=85",
+      "imageAlt": "Produits artisanaux",
       "stitchSrc": ""
     }
   ]

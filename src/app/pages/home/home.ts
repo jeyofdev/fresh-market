@@ -7,11 +7,12 @@ import { ProductCard } from '@app/components/card/product-card/product-card';
 import { ProductHeroSection } from '@app/components/sections/hero/product-hero-section/product-hero-section';
 import { ProductListSection } from '@app/components/sections/product-list-section/product-list-section';
 import { ProductService } from '@app/services/product.service';
+import { RouterLink } from '@angular/router';
 import { SortOption } from '@app/types/type';
 
 @Component({
   selector: 'app-home',
-  imports: [ProductHeroSection, CategoryShowcaseSection, ProductListSection, ProductCard],
+  imports: [ProductHeroSection, CategoryShowcaseSection, ProductListSection, ProductCard, RouterLink],
   templateUrl: './home.html',
 })
 export class Home {
@@ -36,7 +37,9 @@ export class Home {
     const sort = this.sortBy();
 
     const list = this.products().filter((item) => {
-      if (category !== 'all' && item.category !== category) {
+      console.log(item.category, category);
+
+      if (category !== 'all' && item.category.toLowerCase() !== category.toLowerCase()) {
         return false;
       }
       if (
