@@ -1,1 +1,24 @@
-<p>dashboard-product-edit works!</p>
+<app-dashboard-breadcrumb mode="edit" reference="FM-101"></app-dashboard-breadcrumb>
+
+<app-dashboard-header-section
+  [title]="'Modifier le produit:' + product()?.name"
+  description="Mettez à jour les informations, le prix ou la quantité disponible en stock."
+></app-dashboard-header-section>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mt-8">
+  <section
+    aria-labelledby="page-title"
+    class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-lg"
+  >
+    <app-product-form
+      mode="edit"
+      [categories]="categories()"
+      [initialProduct]="product()"
+      (valuesChange)="formValues.set($event)"
+      (save)="onSave($event)"
+      (cancel)="onCancel()"
+    />
+  </section>
+
+  <app-product-preview class="lg:col-span-5 block" [product]="previewProduct()" />
+</div>

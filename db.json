@@ -571,6 +571,210 @@
       "isFeatured": "",
       "createdAt": "2026-12-25T18:23",
       "id": "o5VXqF9-Edg"
+    },
+    {
+      "reference": "yghèyuh",
+      "slug": "tgèhuyhj",
+      "name": "tgyh",
+      "category": "legumes",
+      "description": "ghbujyhn!uijkyhnuij",
+      "shortDescription": "gyughjb",
+      "price": 0.3,
+      "unit": "tgè",
+      "stock": 45,
+      "stockStatus": "LOW_STOCK",
+      "image": "hujh",
+      "images": [],
+      "isOrganic": false,
+      "isFeatured": true,
+      "origin": "tgèu",
+      "conservation": "tyghèu",
+      "packaging": "tgubj",
+      "tags": [
+        "hujhnuj"
+      ],
+      "createdAt": "2026-12-23T20:58",
+      "id": "1WD5M_FeXpc"
+    },
+    {
+      "reference": "gbvyhgbh",
+      "slug": "yrfyhgbn",
+      "name": "gbvyhn",
+      "category": "legumes",
+      "description": "fvyhgbujghbuj,ghbu j",
+      "shortDescription": "vb yhgbu",
+      "price": 0.4,
+      "unit": "rftyg",
+      "stock": 9,
+      "stockStatus": "LOW_STOCK",
+      "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900",
+      "images": [],
+      "isOrganic": true,
+      "isFeatured": true,
+      "origin": "bujghbn",
+      "conservation": "ujhuj",
+      "packaging": "ghbuj",
+      "tags": [
+        "gbuhjgbu j"
+      ],
+      "createdAt": "2026-12-24T21:51",
+      "id": "oZOITKvdOXg"
+    },
+    {
+      "reference": "FM-101",
+      "slug": "mangues-kent-biofdcrfgc",
+      "name": "Mangues Kent Bio",
+      "category": "fruits",
+      "description": "Cultivées en verger biologique et cueillies à pleine maturité, nos mangues Kent offrent une chair dorée, fondante et intensément parfumée. Idéales nature, en salade exotique ou en dessert frais.",
+      "shortDescription": "Chair fondante et parfumée, récoltée à maturité.",
+      "price": 4.9,
+      "unit": "kg",
+      "stock": 30,
+      "stockStatus": "in-stock",
+      "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900",
+      "images": [
+        "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900"
+      ],
+      "isOrganic": true,
+      "isFeatured": true,
+      "origin": "Pérou",
+      "conservation": "À température ambiante, 4 à 6 jours.",
+      "packaging": "Au kilo, environ 2 fruits.",
+      "tags": [
+        "Bio",
+        "Exotique",
+        "De saison"
+      ],
+      "createdAt": "2026-11-20",
+      "id": "fHKvjLD9gA0"
+    },
+    {
+      "reference": "FM-101",
+      "slug": "mangues-kent-bio",
+      "name": "Mangues Kent Bio",
+      "category": "fruits",
+      "description": "Cultivées en verger biologique et cueillies à pleine maturité, nos mangues Kent offrent une chair dorée, fondante et intensément parfumée. Idéales nature, en salade exotique ou en dessert frais.",
+      "shortDescription": "Chair fondante et parfumée, récoltée à maturité.",
+      "price": 4.9,
+      "unit": "kg",
+      "stock": 28,
+      "stockStatus": "in-stock",
+      "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900",
+      "images": [
+        "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900"
+      ],
+      "isOrganic": true,
+      "isFeatured": true,
+      "origin": "Pérou",
+      "conservation": "À température ambiante, 4 à 6 jours.",
+      "packaging": "Au kilo, environ 2 fruits.",
+      "tags": [
+        "Bio",
+        "Exotique",
+        "De saison"
+      ],
+      "createdAt": "2026-11-20",
+      "id": "THd9WUkOO6w"
+    },
+    {
+      "reference": "FM-101",
+      "slug": "mangues-kent-bio",
+      "name": "Mangues Kent Bio",
+      "category": "fruits",
+      "description": "Cultivées en verger biologique et cueillies à pleine maturité, nos mangues Kent offrent une chair dorée, fondante et intensément parfumée. Idéales nature, en salade exotique ou en dessert frais.",
+      "shortDescription": "Chair fondante et parfumée, récoltée à maturité.",
+      "price": 5.3,
+      "unit": "kg",
+      "stock": 24,
+      "stockStatus": "in-stock",
+      "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900",
+      "images": [
+        "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900"
+      ],
+      "isOrganic": true,
+      "isFeatured": true,
+      "origin": "Pérou",
+      "conservation": "À température ambiante, 4 à 6 jours.",
+      "packaging": "Au kilo, environ 2 fruits.",
+      "tags": [
+        "Bio",
+        "Exotique",
+        "De saison"
+      ],
+      "createdAt": "2026-11-20",
+      "id": "IV5lqje75t4"
+    },
+    {
+      "reference": "vtghfv",
+      "slug": "ghfgvyh",
+      "name": "gyvhgv",
+      "category": "legumes",
+      "description": "fyvhngbyuhjfvuyghfvytgh",
+      "shortDescription": "fviyuhkjfviyukhfvuyhkjfvuykhjfvyu",
+      "price": 34,
+      "unit": "fvyh",
+      "stock": 5,
+      "stockStatus": "IN_STOCK",
+      "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900",
+      "images": [],
+      "isOrganic": true,
+      "isFeatured": false,
+      "origin": "fvygv",
+      "conservation": "fv",
+      "packaging": "tgfvtg",
+      "tags": [
+        "fvuyhkfgvy"
+      ],
+      "createdAt": "2027-01-01T22:59",
+      "id": "T5JZu_hHYCg"
+    },
+    {
+      "reference": "vtghfv",
+      "slug": "ghfgvyh",
+      "name": "gyvhgv",
+      "category": "legumes",
+      "description": "fyvhngbyuhjfvuyghfvytgh",
+      "shortDescription": "fviyuhkjfviyukhfvuyhkjfvuykhjfvyu",
+      "price": 34,
+      "unit": "fvyh",
+      "stock": 6,
+      "stockStatus": "IN_STOCK",
+      "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900",
+      "images": [],
+      "isOrganic": true,
+      "isFeatured": false,
+      "origin": "fvygv",
+      "conservation": "fv",
+      "packaging": "tgfvtg",
+      "tags": [
+        "fvuyhkfgvy"
+      ],
+      "createdAt": "2027-01-01T22:59",
+      "id": "Bl_WXpMXRhk"
+    },
+    {
+      "reference": "TGY",
+      "slug": "ghfgvyh",
+      "name": "gyvhgv",
+      "category": "legumes",
+      "description": "fyvhngbyuhjfvuyghfvytgh",
+      "shortDescription": "fviyuhkjfviyukhfvuyhkjfvuykhjfvyu",
+      "price": 33.1,
+      "unit": "fvyh",
+      "stock": 11,
+      "stockStatus": "OUT_OF_STOCK",
+      "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900",
+      "images": [],
+      "isOrganic": true,
+      "isFeatured": false,
+      "origin": "fvygv",
+      "conservation": "fv",
+      "packaging": "tgfvtg",
+      "tags": [
+        "fvuyhkfgvy"
+      ],
+      "createdAt": "2027-01-01T22:59",
+      "id": "gjUcmlMgexA"
     }
   ],
   "categories": [

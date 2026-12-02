@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 
 import { CurrencyPipe } from '@angular/common';
 
@@ -82,4 +82,15 @@ export class ProductPreview {
       classes: 'bg-success-container text-on-success-container',
     };
   });
+
+  readonly imageLoadFailed = signal(false);
+
+  readonly activeImage = computed(() => {
+    const src = this.displayImage();
+    return this.imageLoadFailed() ? DEFAULT_PREVIEW_IMAGE : src;
+  });
+
+  onImageError(): void {
+    this.imageLoadFailed.set(true);
+  }
 }

@@ -1,17 +1,17 @@
 import { Component, computed, input, output } from '@angular/core';
 
 import { ProductFormMode } from '@app/types/type';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-dashboard-breadcrump',
-  imports: [],
-  templateUrl: './dashboard-breadcrump.html',
+  selector: 'app-dashboard-breadcrumb',
+  imports: [RouterLink],
+  templateUrl: './dashboard-breadcrumb.html',
 })
-export class DashbordBreadcrump {
+export class DashboardBreadcrumb {
   mode = input<ProductFormMode>('edit');
   reference = input<string | undefined>(undefined);
   backLabel = input<string>('Retour à la liste des produits');
-  backHref = input<string>('#admin');
 
   back = output<void>();
 

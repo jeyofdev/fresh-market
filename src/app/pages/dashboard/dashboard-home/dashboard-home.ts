@@ -4,6 +4,7 @@ import {
   DashboardProductsSection,
 } from '@app/components/sections/dashboard-products-section/dashboard-products-section';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
@@ -11,7 +12,6 @@ import { DashboardHeader } from '@app/components/sections/dashboard-header-secti
 import { DashboardProductStatsSection } from '@app/components/sections/dashboard-product-stats-section/dashboard-product-stats-section';
 import { Product } from '@app/model/product.model';
 import { ProductService } from '@app/services/product.service';
-import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs';
 
@@ -24,6 +24,7 @@ export class DashboardHome {
   private readonly productService = inject(ProductService);
   private readonly categoryService = inject(CategoryService);
   private readonly destroyRef = inject(DestroyRef);
+  router: Router = inject(Router);
 
   categories: WritableSignal<CategoryShowcaseItem[]> = signal([]);
   products: WritableSignal<Product[]> = signal<Product[]>([]);
@@ -87,7 +88,7 @@ export class DashboardHome {
 
   onEditProduct(row: AdminProductRow): void {
     const target = this.products().find((p) => p.id === row.id);
-    console.log('Édition produit :', target ?? row);
+    this.router.navigateByUrl(`/dashboard/product/edit/${target?.id}`);
   }
 
   onDeleteProduct(row: AdminProductRow): void {

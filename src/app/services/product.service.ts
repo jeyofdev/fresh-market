@@ -37,4 +37,10 @@ export class ProductService {
       .post<Product>(`${this.BASE_URL}/products`, formValue)
       .pipe(map((product) => product));
   }
+
+  update(productId: string, formValue: SaveProduct): Observable<Product> {
+    return this.httpClient
+      .put<Product>(`${this.BASE_URL}/products`, formValue)
+      .pipe(map((product) => product));
+  }
 }

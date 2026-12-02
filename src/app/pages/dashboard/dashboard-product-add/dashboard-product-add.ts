@@ -1,19 +1,24 @@
-import { Component, DestroyRef, WritableSignal, computed, inject, signal, viewChild } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
-import { ProductPreview, ProductPreviewData } from '@app/components/card/product-preview/product-preview';
+import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
+import {
+  ProductPreview,
+  ProductPreviewData,
+} from '@app/components/card/product-preview/product-preview';
 
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
+import { DashboardBreadcrumb } from '@app/components/breadcrumb/dashboard-breadcrumb/dashboard-breadcrumb';
 import { DashboardHeader } from '@app/components/sections/dashboard-header-section/dashboard-header-section';
-import { DashbordBreadcrump } from '@app/components/breadcrumb/dashboard-breadcrump/dashboard-breadcrump';
+import { FormsModule } from '@angular/forms';
+import { ProductForm } from '@app/components/form/product-form/product-form';
 import { ProductService } from '@app/services/product.service';
 import { Router } from '@angular/router';
+import { SaveProduct } from '@app/model/save-product.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-product-add',
-  imports: [DashboardHeader, DashbordBreadcrump, FormsModule, ProductPreview],
+  imports: [DashboardHeader, DashboardBreadcrumb, FormsModule, ProductPreview, ProductForm],
   templateUrl: './dashboard-product-add.html',
 })
 export class DashboardProductAdd {
@@ -21,8 +26,6 @@ export class DashboardProductAdd {
   private readonly categoryService = inject(CategoryService);
   private readonly destroyRef = inject(DestroyRef);
   readonly router = inject(Router);
-
-  readonly formRef = viewChild<NgForm>('productForm');
 
   categories: WritableSignal<CategoryShowcaseItem[]> = signal([]);
   formValues = signal<Record<string, unknown>>({});
@@ -42,6 +45,17 @@ export class DashboardProductAdd {
     const rawPrice = Number(v['price']);
     const rawStock = Number(v['stock']);
 
+    const hasPrice =
+      v['price'] !== '' &&
+      v['price'] !== null &&
+      v['price'] !== undefined &&
+      !Number.isNaN(rawPrice);
+    const hasStock =
+      v['stock'] !== '' &&
+      v['stock'] !== null &&
+      v['stock'] !== undefined &&
+      !Number.isNaN(rawStock);
+
     return {
       name: typeof v['name'] === 'string' ? v['name'] : undefined,
       category:
@@ -49,21 +63,9 @@ export class DashboardProductAdd {
       shortDescription:
         typeof v['shortDescription'] === 'string' ? v['shortDescription'] : undefined,
       description: typeof v['description'] === 'string' ? v['description'] : undefined,
-      price:
-        v['price'] !== '' &&
-        v['price'] !== null &&
-        v['price'] !== undefined &&
-        !Number.isNaN(rawPrice)
-          ? rawPrice
-          : undefined,
+      price: hasPrice ? rawPrice : undefined,
       unit: typeof v['unit'] === 'string' ? v['unit'] : undefined,
-      stock:
-        v['stock'] !== '' &&
-        v['stock'] !== null &&
-        v['stock'] !== undefined &&
-        !Number.isNaN(rawStock)
-          ? rawStock
-          : undefined,
+      stock: hasStock ? rawStock : undefined,
       image: typeof v['image'] === 'string' ? v['image'] : undefined,
     };
   });
@@ -78,25 +80,15 @@ export class DashboardProductAdd {
       .subscribe();
   }
 
-  onFormInput(): void {
-    const form = this.formRef();
-    if (form) {
-      this.formValues.set({ ...form.value });
-    }
-  }
+  onSave(payload: SaveProduct): void {
+    this.formValues.set({ ...payload });
 
-  onSubmit(form: NgForm): void {
-    if (form.invalid) {
-      form.control.markAllAsTouched();
-      return;
-    }
-
-    this.productService.save(form.value).subscribe({
+    this.productService.save(payload).subscribe({
       next: () => {
         this.router.navigateByUrl('/dashboard');
       },
       error: (error) => {
-        console.error('Erreur lors de la création du produit :', error);
+        console.error('Erreur lors de la sauvegarde du produit :', error);
       },
     });
   }

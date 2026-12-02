@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DashbordBreadcrump } from './dashboard-breadcrump';
+import { DashbordBreadcrump } from './dashboard-breadcrumb';
 
 describe('DashboardBreadcrump', () => {
   let component: DashbordBreadcrump;

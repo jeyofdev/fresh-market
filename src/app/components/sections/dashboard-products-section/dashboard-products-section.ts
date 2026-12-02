@@ -25,7 +25,7 @@ export type AdminTab = 'products' | 'categories';
 
 @Component({
   selector: 'app-dashboard-products-section',
-  imports: [CurrencyPipe, FormsModule, DashboardTabs, ProductTable, CategoryShowcaseSection, CategoryTable],
+  imports: [FormsModule, DashboardTabs, ProductTable, CategoryTable],
   templateUrl: './dashboard-products-section.html',
 })
 export class DashboardProductsSection {
