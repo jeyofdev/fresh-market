@@ -1,5 +1,6 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
+import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { CategoryShowcaseSection } from '../category-showcase-section/category-showcase-section';
 import { CategoryTable } from '@app/components/table/category-table/category-table';
 import { CurrencyPipe } from '@angular/common';
@@ -49,6 +50,19 @@ export class DashboardProductsSection {
       this.activeTab.set(this.initialTab());
     });
   }
+
+  readonly productShowcaseCategories = computed<CategoryShowcaseItem[]>(() =>
+    this.categories().map((cat, index) => ({
+      id:
+        cat.id !== undefined && String(cat.id).trim() !== ''
+          ? String(cat.id)
+          : cat.title || `cat-${index}`,
+      title: cat.title,
+      subtitle: '',
+      imageSrc: '',
+      imageAlt: cat.title,
+    })),
+  );
 
   readonly isEditingCategory = computed(() => this.editingCategoryId() !== undefined);
 
@@ -104,6 +118,13 @@ export class DashboardProductsSection {
 
   onCategoryFilterChange(value: string): void {
     this.selectedCategoryFilter.set(value);
+  }
+
+  onDeleteCategoryFromTable(cat: CategoryShowcaseItem): void {
+    this.deleteCategory.emit({
+      id: cat.id,
+      title: cat.title,
+    });
   }
 
   startEditCategory(cat: AdminCategoryRow): void {

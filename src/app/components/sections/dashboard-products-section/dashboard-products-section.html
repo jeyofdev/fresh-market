@@ -4,16 +4,16 @@
   <app-product-table
     [active]="activeTab() === 'products'"
     [products]="products()"
-    [categories]="categories()"
+    [categories]="productShowcaseCategories()"
     (editProduct)="editProduct.emit($event)"
     (deleteProduct)="deleteProduct.emit($event)"
   ></app-product-table>
 
   <app-category-table
     [active]="activeTab() === 'categories'"
-    [categories]="categories()"
+    [categories]="productShowcaseCategories()"
     [products]="products()"
     (saveCategory)="saveCategory.emit($event)"
-    (deleteCategory)="deleteCategory.emit($event)"
+    (deleteCategory)="onDeleteCategoryFromTable($event)"
   />
 </div>
