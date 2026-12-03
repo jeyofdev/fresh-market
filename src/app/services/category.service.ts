@@ -32,7 +32,7 @@ export class CategoryService {
 
   update(categoryId: string, formValue: UpdateCategory): Observable<CategoryShowcaseItem> {
     return this.httpClient
-      .post<CategoryShowcaseItem>(`${this.BASE_URL}/categories/${categoryId}`, formValue)
+      .put<CategoryShowcaseItem>(`${this.BASE_URL}/categories/${categoryId}`, formValue)
       .pipe(map((category) => category));
   }
 

@@ -13,32 +13,110 @@
         data-design-text-token="title-lg"
         class="font-headline text-title-lg text-light-on-surface"
       >
-        Ajouter ou modifier une catégorie
+        {{ isEditingCategory() ? 'Modifier la catégorie' : 'Ajouter une catégorie' }}
       </h2>
+
       <form
         id="category-form"
         (ngSubmit)="onCategoryFormSubmit()"
-        class="flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-md"
+        class="flex flex-col gap-gutter-md"
       >
-        <label class="flex-1 flex flex-col gap-gutter-xs">
-          <span
-            data-design-text-token="label-md"
-            class="font-label text-label-md text-light-on-surface"
-          >
-            Nom de la catégorie
-          </span>
-          <input
-            id="cat-name-input"
-            name="categoryName"
-            type="text"
-            [ngModel]="categoryTitleInput()"
-            (ngModelChange)="categoryTitleInput.set($event)"
-            placeholder="Ex. Herbes aromatiques"
-            required
-            class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
-          />
-        </label>
-        <div class="flex items-center gap-gutter-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span
+              data-design-text-token="label-md"
+              class="font-label text-label-md text-light-on-surface"
+            >
+              Nom de la catégorie
+            </span>
+            <input
+              id="cat-name-input"
+              name="categoryName"
+              type="text"
+              [ngModel]="categoryTitleInput()"
+              (ngModelChange)="categoryTitleInput.set($event)"
+              placeholder="Ex. Herbes aromatiques"
+              required
+              class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span
+              data-design-text-token="label-md"
+              class="font-label text-label-md text-light-on-surface"
+            >
+              Description courte
+            </span>
+            <input
+              id="cat-subtitle-input"
+              name="categorySubtitle"
+              type="text"
+              [ngModel]="categorySubtitleInput()"
+              (ngModelChange)="categorySubtitleInput.set($event)"
+              placeholder="Ex. Basilic, coriandre, menthe fraîche..."
+              class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span
+              data-design-text-token="label-md"
+              class="font-label text-label-md text-light-on-surface"
+            >
+              Visuel (URL)
+            </span>
+            <input
+              id="cat-image-src-input"
+              name="categoryImageSrc"
+              type="url"
+              [ngModel]="categoryImageSrcInput()"
+              (ngModelChange)="categoryImageSrcInput.set($event)"
+              placeholder="https://example.com/category.jpg"
+              class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span
+              data-design-text-token="label-md"
+              class="font-label text-label-md text-light-on-surface"
+            >
+              Texte alternatif
+            </span>
+            <input
+              id="cat-image-alt-input"
+              name="categoryImageAlt"
+              type="text"
+              [ngModel]="categoryImageAltInput()"
+              (ngModelChange)="categoryImageAltInput.set($event)"
+              placeholder="Ex. Herbes fraîches"
+              class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span
+              data-design-text-token="label-md"
+              class="font-label text-label-md text-light-on-surface"
+            >
+              Source Stitch (optionnel)
+            </span>
+            <input
+              id="cat-stitch-src-input"
+              name="categoryStitchSrc"
+              type="text"
+              [ngModel]="categoryStitchSrcInput()"
+              (ngModelChange)="categoryStitchSrcInput.set($event)"
+              placeholder="Référence ou URL Stitch"
+              class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            />
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm">
           @if (isEditingCategory()) {
             <button
               id="cat-cancel-btn"

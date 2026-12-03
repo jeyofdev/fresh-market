@@ -1,5 +1,6 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, effect, input, output, signal } from '@angular/core';
 
+import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { FormsModule } from '@angular/forms';
 
 export interface AdminCategoryRow {
@@ -17,24 +18,63 @@ export interface CategoryProductLink {
   templateUrl: './category-table.html',
 })
 export class CategoryTable {
-  categories = input<AdminCategoryRow[]>([]);
+  categories = input<CategoryShowcaseItem[]>([]);
   products = input<CategoryProductLink[]>([]);
   active = input<boolean>(false);
   showForm = input<boolean>(true);
+  showHeader = input<boolean>(true);
+  editingCategory = input<CategoryShowcaseItem | null | undefined>(undefined);
 
   saveCategory = output<{ name: string; editingId?: string | number }>();
-  deleteCategory = output<AdminCategoryRow>();
+  editCategory = output<CategoryShowcaseItem>();
+  deleteCategory = output<CategoryShowcaseItem>();
+  cancelEdit = output<void>();
 
   categoryTitleInput = signal<string>('');
-  editingCategoryId = signal<string | number | undefined>(undefined);
+  categorySubtitleInput = signal<string>('');
+  categoryImageSrcInput = signal<string>('');
+  categoryImageAltInput = signal<string>('');
+  categoryStitchSrcInput = signal<string>('');
+  editingCategoryId = signal<string | undefined>(undefined);
 
-  readonly isEditingCategory = computed(() => this.editingCategoryId() !== undefined);
+  private lastSyncedId: string | null = null;
+
+  constructor() {
+    effect(() => {
+      const target = this.editingCategory();
+      const targetId = target?.id ?? null;
+
+      if (targetId !== this.lastSyncedId) {
+        this.lastSyncedId = targetId;
+        if (target) {
+          this.editingCategoryId.set(target.id);
+          this.categoryTitleInput.set(target.title ?? '');
+          this.categorySubtitleInput.set(target.subtitle ?? '');
+          this.categoryImageSrcInput.set(target.imageSrc ?? '');
+          this.categoryImageAltInput.set(target.imageAlt ?? '');
+          this.categoryStitchSrcInput.set(target.stitchSrc ?? '');
+        } else {
+          this.resetLocalForm();
+        }
+      }
+    });
+  }
+
+  readonly isEditingCategory = computed(() => {
+    const id = this.editingCategoryId();
+    return id !== undefined && id.trim().length > 0;
+  });
+
+  readonly countLabel = computed(() => {
+    const count = this.categoryRowsWithCount().length;
+    return count <= 1 ? `${count} catégorie` : `${count} catégories`;
+  });
 
   readonly categoryRowsWithCount = computed(() => {
     const allProducts = this.products();
 
     return this.categories().map((cat) => {
-      const catId = cat.id !== undefined ? String(cat.id).trim().toLowerCase() : '';
+      const catId = cat.id ? String(cat.id).trim().toLowerCase() : '';
       const catTitle = (cat.title ?? '').trim().toLowerCase();
 
       const count = allProducts.filter((p) => {
@@ -48,21 +88,21 @@ export class CategoryTable {
     });
   });
 
-  showHeader = input<boolean>(true);
-
-  readonly countLabel = computed(() => {
-    const count = this.categoryRowsWithCount().length;
-    return count <= 1 ? `${count} catégorie` : `${count} catégories`;
-  });
-
-  startEditCategory(cat: AdminCategoryRow): void {
-    this.editingCategoryId.set(cat.id ?? cat.title);
-    this.categoryTitleInput.set(cat.title);
+  startEditCategory(cat: CategoryShowcaseItem): void {
+    this.lastSyncedId = cat.id;
+    this.editingCategoryId.set(cat.id);
+    this.categoryTitleInput.set(cat.title ?? '');
+    this.categorySubtitleInput.set(cat.subtitle ?? '');
+    this.categoryImageSrcInput.set(cat.imageSrc ?? '');
+    this.categoryImageAltInput.set(cat.imageAlt ?? '');
+    this.categoryStitchSrcInput.set(cat.stitchSrc ?? '');
+    this.editCategory.emit(cat);
   }
 
   cancelEditCategory(): void {
-    this.editingCategoryId.set(undefined);
-    this.categoryTitleInput.set('');
+    this.lastSyncedId = null;
+    this.resetLocalForm();
+    this.cancelEdit.emit();
   }
 
   onCategoryFormSubmit(): void {
@@ -74,6 +114,16 @@ export class CategoryTable {
       editingId: this.editingCategoryId(),
     });
 
-    this.cancelEditCategory();
+    this.lastSyncedId = null;
+    this.resetLocalForm();
+  }
+
+  private resetLocalForm(): void {
+    this.editingCategoryId.set(undefined);
+    this.categoryTitleInput.set('');
+    this.categorySubtitleInput.set('');
+    this.categoryImageSrcInput.set('');
+    this.categoryImageAltInput.set('');
+    this.categoryStitchSrcInput.set('');
   }
 }
