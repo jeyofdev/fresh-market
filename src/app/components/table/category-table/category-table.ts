@@ -20,6 +20,7 @@ export class CategoryTable {
   categories = input<AdminCategoryRow[]>([]);
   products = input<CategoryProductLink[]>([]);
   active = input<boolean>(false);
+  showForm = input<boolean>(true);
 
   saveCategory = output<{ name: string; editingId?: string | number }>();
   deleteCategory = output<AdminCategoryRow>();
@@ -45,6 +46,13 @@ export class CategoryTable {
 
       return { category: cat, count };
     });
+  });
+
+  showHeader = input<boolean>(true);
+
+  readonly countLabel = computed(() => {
+    const count = this.categoryRowsWithCount().length;
+    return count <= 1 ? `${count} catégorie` : `${count} catégories`;
   });
 
   startEditCategory(cat: AdminCategoryRow): void {
