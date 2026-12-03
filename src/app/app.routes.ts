@@ -1,13 +1,3 @@
-import { Cart } from '@app/pages/cart/cart';
-import { DashboardCategories } from '@app/pages/dashboard/dashboard-categories/dashboard-categories';
-import { DashboardCategoryEdit } from '@app/pages/dashboard/dashboard-category-edit/dashboard-category-edit';
-import { DashboardHome } from '@app/pages/dashboard/dashboard-home/dashboard-home';
-import { DashboardProductAdd } from '@app/pages/dashboard/dashboard-product-add/dashboard-product-add';
-import { DashboardProductEdit } from '@app/pages/dashboard/dashboard-product-edit/dashboard-product-edit';
-import { Home } from '@app/pages/home/home';
-import { Login } from '@app/pages/auth/login/login';
-import { ProductDetails } from '@app/pages/product/product-details/product-details';
-import { Register } from '@app/pages/auth/register/register';
 import { Routes } from '@angular/router';
 import { authGuard } from '@app/guards/auth-guard';
 import { guestGuard } from '@app/guards/guest-guard';
@@ -15,49 +5,63 @@ import { guestGuard } from '@app/guards/guest-guard';
 export const routes: Routes = [
   {
     path: '',
-    component: Home,
+    loadComponent: () => import('@app/pages/home/home').then((m) => m.Home),
   },
   {
     path: 'auth/login',
-    component: Login,
+    loadComponent: () => import('@app/pages/auth/login/login').then((m) => m.Login),
     canActivate: [guestGuard],
   },
   {
     path: 'auth/register',
-    component: Register,
+    loadComponent: () => import('@app/pages/auth/register/register').then((m) => m.Register),
     canActivate: [guestGuard],
   },
   {
     path: 'product/details/:productId',
-    component: ProductDetails,
+    loadComponent: () =>
+      import('@app/pages/product/product-details/product-details').then((m) => m.ProductDetails),
   },
   {
     path: 'cart',
-    component: Cart,
+    loadComponent: () => import('@app/pages/cart/cart').then((m) => m.Cart),
   },
   {
     path: 'dashboard',
-    component: DashboardHome,
+    loadComponent: () =>
+      import('@app/pages/dashboard/dashboard-home/dashboard-home').then((m) => m.DashboardHome),
     canActivate: [authGuard],
   },
   {
     path: 'dashboard/product/add',
-    component: DashboardProductAdd,
+    loadComponent: () =>
+      import('@app/pages/dashboard/dashboard-product-add/dashboard-product-add').then(
+        (m) => m.DashboardProductAdd,
+      ),
     canActivate: [authGuard],
   },
   {
     path: 'dashboard/product/edit/:id',
-    component: DashboardProductEdit,
+    loadComponent: () =>
+      import('@app/pages/dashboard/dashboard-product-edit/dashboard-product-edit').then(
+        (m) => m.DashboardProductEdit,
+      ),
     canActivate: [authGuard],
   },
   {
     path: 'dashboard/categories',
-    component: DashboardCategories,
+    loadComponent: () =>
+      import('@app/pages/dashboard/dashboard-categories/dashboard-categories').then(
+        (m) => m.DashboardCategories,
+      ),
     canActivate: [authGuard],
   },
   {
     path: 'dashboard/categories/edit/:id',
-    component: DashboardCategoryEdit,
+    loadComponent: () =>
+      import('@app/pages/dashboard/dashboard-category-edit/dashboard-category-edit').then(
+        (m) => m.DashboardCategoryEdit,
+      ),
     canActivate: [authGuard],
   },
 ];
