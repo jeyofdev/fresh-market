@@ -12,8 +12,8 @@
       </div>
     }
 
-    <nav aria-label="Navigation principale" class="flex items-center gap-gutter-sm shrink-0">
-      @if (variant() !== 'auth') {
+    @if (variant() === 'admin') {
+      <nav aria-label="Navigation administrateur" class="flex items-center gap-gutter-sm shrink-0">
         <app-nav-link
           routerLink="/"
           icon="storefront"
@@ -23,33 +23,135 @@
         />
 
         <app-nav-link
-          linkId="nav-cart-link"
-          routerLink="/panier"
-          icon="shopping_basket"
-          label="Panier"
-          variant="outline"
-          [badgeCount]="cartCount()"
-          [active]="activeRoute() === 'panier'"
-        />
-
-        <app-nav-link
-          routerLink="/auth/login"
-          icon="person"
-          label="Connexion"
+          [routerLink]="adminRoute()"
+          icon="admin_panel_settings"
+          label="Espace Admin"
           variant="primary"
-          [active]="activeRoute() === 'connexion'"
+          [active]="activeRoute() === 'admin'"
         />
-      }
 
-      @if (variant() === 'auth') {
-        <a
-          routerLink="/"
-          class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline"
+        <div
+          class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-accent-container text-on-accent-container"
         >
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-          <span data-design-text-token="label-lg">Retour au catalogue</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+            >shield_person</span
+          >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">{{
+            adminLabel()
+          }}</span>
+        </div>
+
+        <button
+          type="button"
+          (click)="onLogoutClick()"
+          aria-label="Se déconnecter"
+          class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-error hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg"
+            >Déconnexion</span
+          >
+        </button>
+      </nav>
+    } @else if (variant() === 'client') {
+      <nav aria-label="Navigation client connecté" class="flex items-center gap-gutter-sm shrink-0">
+        <app-nav-link
+          routerLink="/"
+          icon="storefront"
+          label="Catalogue"
+          variant="nav"
+          [active]="activeRoute() === ''"
+        />
+
+        <a
+          routerLink="/panier"
+          [attr.aria-label]="'Panier (' + cartCount() + ' articles)'"
+          class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+        >
+          <span
+            class="material-symbols-outlined text-title-md text-light-primary"
+            aria-hidden="true"
+            >shopping_basket</span
+          >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Panier</span>
+          <span
+            role="status"
+            aria-hidden="true"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-accent text-on-accent tabular-nums"
+          >
+            <span data-design-text-token="label-md" class="font-label text-label-md">{{
+              cartCount()
+            }}</span>
+          </span>
         </a>
-      }
-    </nav>
+
+        <div
+          class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface"
+        >
+          <span
+            class="material-symbols-outlined text-title-md text-light-primary"
+            aria-hidden="true"
+            >account_circle</span
+          >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">{{
+            connectedUser()?.fullName
+          }}</span>
+        </div>
+
+        <button
+          type="button"
+          (click)="onLogoutClick()"
+          aria-label="Se déconnecter"
+          class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-error hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg"
+            >Déconnexion</span
+          >
+        </button>
+      </nav>
+    } @else {
+      <nav aria-label="Navigation principale" class="flex items-center gap-gutter-sm shrink-0">
+        @if (variant() !== 'auth') {
+          <app-nav-link
+            routerLink="/"
+            icon="storefront"
+            label="Catalogue"
+            variant="nav"
+            [active]="activeRoute() === ''"
+          />
+
+          <app-nav-link
+            linkId="nav-cart-link"
+            routerLink="/panier"
+            icon="shopping_basket"
+            label="Panier"
+            variant="outline"
+            [badgeCount]="cartCount()"
+            [active]="activeRoute() === 'panier'"
+          />
+
+          <app-nav-link
+            routerLink="/auth/login"
+            icon="person"
+            label="Connexion"
+            variant="primary"
+            [active]="activeRoute() === 'connexion'"
+          />
+        }
+
+        @if (variant() === 'auth') {
+          <a
+            routerLink="/"
+            class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+              >arrow_back</span
+            >
+            <span data-design-text-token="label-lg">Retour au catalogue</span>
+          </a>
+        }
+      </nav>
+    }
   </div>
 </header>

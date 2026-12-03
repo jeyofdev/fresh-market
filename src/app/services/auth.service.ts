@@ -38,8 +38,8 @@ export class AuthService {
     return role === 'ADMIN' ? 'admin' : 'client';
   }
 
-  private persistSession(email: string, role: UserRole): void {
-    const user: AuthUser = { email, role };
+  private persistSession(fullName: string, email: string, role: UserRole): void {
+    const user: AuthUser = { fullName, email, role };
     this._currentUser.set(user);
     this.storageService.saveToStorage(user);
   }
@@ -73,7 +73,11 @@ export class AuthService {
           return { success: false, error: 'Adresse e-mail ou mot de passe incorrect.' };
         }
 
-        this.persistSession(matchedUser.email, this.mapRole(matchedUser.role));
+        this.persistSession(
+          matchedUser.fullName,
+          matchedUser.email,
+          this.mapRole(matchedUser.role),
+        );
         return { success: true };
       }),
       catchError((err: unknown): Observable<AuthResult> => {
@@ -135,6 +139,7 @@ export class AuthService {
           map((createdUser): AuthResult => {
             const role: UserRole = createdUser.role === 'ADMIN' ? 'admin' : 'client';
             const user: AuthUser = {
+              fullName: createdUser.fullName,
               email: createdUser.email,
               role,
             };

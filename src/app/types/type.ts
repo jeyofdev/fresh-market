@@ -4,13 +4,13 @@ export type StockStatus = 'in-stock' | 'low-stock' | 'out-of-stock';
 
 export type NavLinkVariant = 'nav' | 'outline' | 'primary';
 
-export type ActiveRouteType = '' | 'panier' | 'connexion';
+export type ActiveRouteType = '' | 'panier' | 'connexion' | 'admin';
 
 export type SortOption = 'default' | 'price-asc' | 'price-desc';
 
 export type UserRole = 'client' | 'admin';
 
-export type HeaderVariant = 'default' | 'auth';
+export type HeaderVariant = 'default' | 'auth' | 'admin' | 'client';
 
 export type FooterVariant = 'default' | 'auth';
 

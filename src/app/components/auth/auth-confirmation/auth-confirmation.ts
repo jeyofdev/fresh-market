@@ -1,10 +1,11 @@
 import { Component, computed, input, output } from '@angular/core';
 
 import { AuthConfirmationVariant } from '@app/types/type';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-auth-confirmation',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './auth-confirmation.html',
 })
 export class AuthConfirmation {

@@ -1,14 +1,16 @@
 @let isAuth = currentUrl().startsWith('auth');
+@let variant = navbarVariant();
 
 <div class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-dvh flex flex-col">
     <app-navbar
-      [variant]="isAuth ? 'auth' : 'default'"
+      [variant]="variant"
       [searchQuery]="searchTerm()"
       [cartCount]="itemsCount()"
       [activeRoute]="currentRoute()"
       (searchChange)="searchTerm.set($event)"
       (navigate)="onNavigate($event)"
+      (logout)="onLogout()"
     />
 
     <main
