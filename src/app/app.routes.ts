@@ -8,6 +8,8 @@ import { Login } from '@app/pages/auth/login/login';
 import { ProductDetails } from '@app/pages/product/product-details/product-details';
 import { Register } from '@app/pages/auth/register/register';
 import { Routes } from '@angular/router';
+import { authGuard } from '@app/guards/auth-guard';
+import { guestGuard } from '@app/guards/guest-guard';
 
 export const routes: Routes = [
   {
@@ -17,10 +19,12 @@ export const routes: Routes = [
   {
     path: 'auth/login',
     component: Login,
+    canActivate: [guestGuard],
   },
   {
     path: 'auth/register',
     component: Register,
+    canActivate: [guestGuard],
   },
   {
     path: 'product/details/:productId',
@@ -29,21 +33,26 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     component: DashboardHome,
+    canActivate: [authGuard],
   },
   {
     path: 'dashboard/product/add',
     component: DashboardProductAdd,
+    canActivate: [authGuard],
   },
   {
     path: 'dashboard/product/edit/:id',
     component: DashboardProductEdit,
+    canActivate: [authGuard],
   },
   {
     path: 'dashboard/categories',
     component: DashboardCategories,
+    canActivate: [authGuard],
   },
   {
     path: 'dashboard/categories/edit/:id',
     component: DashboardCategoryEdit,
+    canActivate: [authGuard],
   },
 ];

@@ -22,7 +22,7 @@ export class Navbar {
   activeRoute = input<ActiveRouteType>('');
   clientLabel = input<string>();
   adminLabel = input<string>('Admin');
-  adminRoute = input<string>('/admin');
+  adminRoute = input<string>('/dashboard');
 
   searchChange = output<string>();
   navigate = output<ActiveRouteType>();
