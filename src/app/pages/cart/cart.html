@@ -1,0 +1,274 @@
+<section class="flex flex-col gap-gutter-lg">
+  <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs">
+      <h1
+        data-design-text-token="headline-md"
+        class="font-headline text-headline-md text-light-on-surface"
+      >
+        Mon panier
+      </h1>
+      <p
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-light-on-surface-variant"
+      >
+        @if (!isAuthenticated()) {
+          Connectez-vous pour accéder à votre panier personnel.
+        } @else if (isLoading()) {
+          Chargement des produits de votre panier...
+        } @else if (isEmpty()) {
+          Votre panier ({{ currentUser()?.email }}) est actuellement vide.
+        } @else {
+          {{ totalItemsCount() }} article(s) pour {{ currentUser()?.email }}
+        }
+      </p>
+    </div>
+
+    @if (isAuthenticated() && !isEmpty()) {
+      <button
+        type="button"
+        (click)="clearCart()"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-error hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-lg transition-colors"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+        <span>Vider le panier</span>
+      </button>
+    }
+  </header>
+
+  @if (!isAuthenticated()) {
+    <div
+      class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md shadow-sm"
+    >
+      <span
+        class="w-14 h-14 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+      </span>
+      <h2 class="font-headline text-title-lg text-light-on-surface">Connexion requise</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+        Veuillez vous connecter pour consulter les produits de votre panier.
+      </p>
+      <a
+        routerLink="/auth/login"
+        class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+        <span>Se connecter</span>
+      </a>
+    </div>
+  } @else if (orderConfirmed()) {
+    <div
+      role="status"
+      class="rounded-xl border border-light-primary bg-light-primary-container/30 p-gutter-xl flex flex-col items-center text-center gap-gutter-md"
+    >
+      <span
+        class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+      >
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true"
+          >check_circle</span
+        >
+      </span>
+      <h2 class="font-headline text-title-lg text-light-on-surface">Commande confirmée !</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+        Merci pour votre commande. Vos produits frais sont en cours de préparation.
+      </p>
+      <a
+        routerLink="/"
+        class="mt-2 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        <span>Retourner au catalogue</span>
+      </a>
+    </div>
+  } @else if (isLoading()) {
+    <div
+      class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant"
+    >
+      Chargement du panier...
+    </div>
+  } @else if (isEmpty()) {
+    <div
+      class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md shadow-sm"
+    >
+      <span
+        class="w-14 h-14 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true"
+          >shopping_basket</span
+        >
+      </span>
+      <h2 class="font-headline text-title-lg text-light-on-surface">
+        Aucun produit dans votre panier
+      </h2>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+        Découvrez nos fruits, légumes de saison et produits frais.
+      </p>
+      <a
+        routerLink="/"
+        class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        <span>Parcourir le catalogue</span>
+      </a>
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+      <div class="lg:col-span-2 flex flex-col gap-gutter-md">
+        @for (product of cartProducts(); track product.productId) {
+          <article
+            class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md shadow-sm"
+          >
+            <div class="flex items-center gap-gutter-md">
+              @if (product.imageSrc) {
+                <img
+                  [src]="product.imageSrc"
+                  [alt]="product.title"
+                  class="w-16 h-16 rounded-lg object-cover bg-light-surface-container-low shrink-0"
+                />
+              } @else {
+                <div
+                  class="w-16 h-16 rounded-lg bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0"
+                >
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
+                    >eco</span
+                  >
+                </div>
+              }
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary uppercase tracking-wide">
+                  {{ product.category }}
+                </span>
+                <h2 class="font-headline text-title-md text-light-on-surface">
+                  {{ product.title }}
+                </h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  {{ product.unitPrice | currency: 'EUR' : 'symbol' : '1.2-2' }}
+                  @if (product.unit) {
+                    <span>/ {{ product.unit }}</span>
+                  }
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+              <div
+                class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low p-1"
+              >
+                <button
+                  type="button"
+                  (click)="decrement(product.productId)"
+                  [attr.aria-label]="'Diminuer la quantité de ' + product.title"
+                  class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-lowest transition-colors"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true"
+                    >remove</span
+                  >
+                </button>
+                <span
+                  class="min-w-[32px] text-center font-label text-label-lg text-light-on-surface tabular-nums"
+                >
+                  {{ product.quantity }}
+                </span>
+                <button
+                  type="button"
+                  (click)="increment(product.productId)"
+                  [attr.aria-label]="'Augmenter la quantité de ' + product.title"
+                  class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-lowest transition-colors"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <span
+                class="min-w-[80px] text-right font-headline text-title-md text-light-on-surface tabular-nums"
+              >
+                {{ product.unitPrice * product.quantity | currency: 'EUR' : 'symbol' : '1.2-2' }}
+              </span>
+
+              <button
+                type="button"
+                (click)="removeProduct(product.productId)"
+                [attr.aria-label]="'Retirer ' + product.title + ' du panier'"
+                class="p-2 rounded-full text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container transition-colors"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+                  >delete</span
+                >
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+
+      <aside
+        class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm"
+      >
+        <h2 class="font-headline text-title-lg text-light-on-surface">Récapitulatif</h2>
+
+        @if (missingForFreeDelivery() > 0) {
+          <p
+            class="rounded-lg bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"
+          >
+            Ajoutez encore
+            <strong class="text-light-primary tabular-nums">
+              {{ missingForFreeDelivery() | currency: 'EUR' : 'symbol' : '1.2-2' }}
+            </strong>
+            pour bénéficier de la livraison offerte.
+          </p>
+        } @else {
+          <p
+            class="rounded-lg bg-light-secondary-container/50 px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-secondary-container"
+          >
+            Livraison offerte débloquée !
+          </p>
+        }
+
+        <dl class="flex flex-col gap-gutter-sm border-y border-light-outline-variant py-gutter-md">
+          <div class="flex items-center justify-between font-body text-body-md">
+            <dt class="text-light-on-surface-variant">Sous-total</dt>
+            <dd class="text-light-on-surface tabular-nums">
+              {{ subtotal() | currency: 'EUR' : 'symbol' : '1.2-2' }}
+            </dd>
+          </div>
+
+          <div class="flex items-center justify-between font-body text-body-md">
+            <dt class="text-light-on-surface-variant">Livraison</dt>
+            <dd class="text-light-on-surface tabular-nums">
+              @if (deliveryFee() === 0) {
+                Gratuite
+              } @else {
+                {{ deliveryFee() | currency: 'EUR' : 'symbol' : '1.2-2' }}
+              }
+            </dd>
+          </div>
+        </dl>
+
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-title-md text-light-on-surface">Total TTC</span>
+          <span class="font-headline text-title-lg text-light-primary tabular-nums">
+            {{ total() | currency: 'EUR' : 'symbol' : '1.2-2' }}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          (click)="onCheckout()"
+          class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+            >shopping_cart_checkout</span
+          >
+          <span>Valider la commande</span>
+        </button>
+
+        <a
+          routerLink="/"
+          class="text-center font-label text-label-md text-light-primary hover:underline"
+        >
+          Continuer mes achats
+        </a>
+      </aside>
+    </div>
+  }
+</section>

@@ -4,7 +4,7 @@ export type StockStatus = 'in-stock' | 'low-stock' | 'out-of-stock';
 
 export type NavLinkVariant = 'nav' | 'outline' | 'primary';
 
-export type ActiveRouteType = '' | 'panier' | 'connexion' | 'admin';
+export type ActiveRouteType = '' | 'cart' | 'connexion' | 'admin';
 
 export type SortOption = 'default' | 'price-asc' | 'price-desc';
 

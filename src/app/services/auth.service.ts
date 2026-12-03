@@ -38,8 +38,8 @@ export class AuthService {
     return role === 'ADMIN' ? 'admin' : 'client';
   }
 
-  private persistSession(fullName: string, email: string, role: UserRole): void {
-    const user: AuthUser = { fullName, email, role };
+  private persistSession(id: string, fullName: string, email: string, role: UserRole): void {
+    const user: AuthUser = { id, fullName, email, role };
     this._currentUser.set(user);
     this.storageService.saveToStorage(user);
   }
@@ -74,6 +74,7 @@ export class AuthService {
         }
 
         this.persistSession(
+          matchedUser.id as string,
           matchedUser.fullName,
           matchedUser.email,
           this.mapRole(matchedUser.role),
@@ -139,6 +140,7 @@ export class AuthService {
           map((createdUser): AuthResult => {
             const role: UserRole = createdUser.role === 'ADMIN' ? 'admin' : 'client';
             const user: AuthUser = {
+              id: createdUser.id as string,
               fullName: createdUser.fullName,
               email: createdUser.email,
               role,

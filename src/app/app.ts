@@ -46,7 +46,7 @@ export class App {
   readonly currentRoute = computed<ActiveRouteType>(() => {
     const clean = this.currentUrl();
     if (clean === '' || clean.startsWith('catalogue')) return '';
-    if (clean.startsWith('panier')) return 'panier' as ActiveRouteType;
+    if (clean.startsWith('cart')) return 'cart' as ActiveRouteType;
     if (clean.startsWith('connexion') || clean.startsWith('auth/login')) {
       return 'connexion' as ActiveRouteType;
     }

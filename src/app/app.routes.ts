@@ -1,3 +1,4 @@
+import { Cart } from '@app/pages/cart/cart';
 import { DashboardCategories } from '@app/pages/dashboard/dashboard-categories/dashboard-categories';
 import { DashboardCategoryEdit } from '@app/pages/dashboard/dashboard-category-edit/dashboard-category-edit';
 import { DashboardHome } from '@app/pages/dashboard/dashboard-home/dashboard-home';
@@ -29,6 +30,10 @@ export const routes: Routes = [
   {
     path: 'product/details/:productId',
     component: ProductDetails,
+  },
+  {
+    path: 'cart',
+    component: Cart,
   },
   {
     path: 'dashboard',

@@ -64,7 +64,7 @@
         />
 
         <a
-          routerLink="/panier"
+          routerLink="/cart"
           [attr.aria-label]="'Panier (' + cartCount() + ' articles)'"
           class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
         >
@@ -123,12 +123,12 @@
 
           <app-nav-link
             linkId="nav-cart-link"
-            routerLink="/panier"
+            routerLink="/cart"
             icon="shopping_basket"
             label="Panier"
             variant="outline"
             [badgeCount]="cartCount()"
-            [active]="activeRoute() === 'panier'"
+            [active]="activeRoute() === 'cart'"
           />
 
           <app-nav-link
