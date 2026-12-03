@@ -70,14 +70,32 @@
 
       <button
         type="button"
-        [disabled]="product().stock <= 0 || product().stockStatus === 'out-of-stock'"
-        (click)="onAddClick($event)"
-        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 font-label text-label-md transition-colors duration-state-change"
+        [disabled]="(!isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')) || isSubmitting()"
+        (click)="onCartClick($event)"
+        [class]="
+          isInCart()
+            ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container hover:opacity-90 disabled:opacity-50 font-label text-label-md transition-colors duration-state-change'
+            : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 font-label text-label-md transition-colors duration-state-change'
+        "
       >
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">
-          add_shopping_cart
+          @if (isInCart()) {
+            remove_shopping_cart
+          } @else {
+            add_shopping_cart
+          }
         </span>
-        <span>Ajouter</span>
+        <span>
+          @if (!isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')) {
+            Indisponible
+          } @else if (isSubmitting()) {
+            {{ isInCart() ? 'Retrait...' : 'Ajout...' }}
+          } @else if (isInCart()) {
+            Retirer
+          } @else {
+            Ajouter
+          }
+        </span>
       </button>
     </div>
   </div>

@@ -15,8 +15,11 @@ export class ProductCard {
 
   showBadge = input<boolean>(false);
   badge = input<RelatedProductBadge | null>(null);
+  isInCart = input<boolean>(false);
+  isSubmitting = input<boolean>(false);
 
   addToCart = output<Product>();
+  removeFromCart = output<Product>();
 
   resolvedBadge = computed<RelatedProductBadge | null>(() => {
     if (!this.showBadge()) {
@@ -55,11 +58,20 @@ export class ProductCard {
     };
   });
 
-  onAddClick(event: Event): void {
+  onCartClick(event: Event): void {
     event.preventDefault();
     event.stopPropagation();
 
+    if (this.isSubmitting()) {
+      return;
+    }
+
     const p = this.product();
+    if (this.isInCart()) {
+      this.removeFromCart.emit(p);
+      return;
+    }
+
     if (p.stock <= 0 || p.stockStatus === 'out-of-stock') {
       return;
     }

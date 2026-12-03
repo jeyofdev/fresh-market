@@ -1,5 +1,17 @@
-import { Component, WritableSignal, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  WritableSignal,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { catchError, of } from 'rxjs';
 
+import { AuthService } from '@app/services/auth.service';
+import { CartService } from '@app/services/cart.service';
 import { CategoryShowcaseSection } from '@app/components/sections/category-showcase-section/category-showcase-section';
 import { PriceRange } from '@app/model/price-range.model';
 import { Product } from '@app/model/product.model';
@@ -7,8 +19,8 @@ import { ProductCard } from '@app/components/card/product-card/product-card';
 import { ProductHeroSection } from '@app/components/sections/hero/product-hero-section/product-hero-section';
 import { ProductListSection } from '@app/components/sections/product-list-section/product-list-section';
 import { ProductService } from '@app/services/product.service';
-import { RouterLink } from '@angular/router';
 import { SortOption } from '@app/types/type';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-home',
@@ -16,7 +28,11 @@ import { SortOption } from '@app/types/type';
   templateUrl: './home.html',
 })
 export class Home {
-  private productService = inject(ProductService);
+  private readonly productService = inject(ProductService);
+  private readonly cartService = inject(CartService);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly pageSize = 6;
 
@@ -28,6 +44,9 @@ export class Home {
   sortBy = signal<SortOption>('default');
   currentPage = signal<number>(1);
   cartItemAdded = signal<Product | null>(null);
+  readonly submittingProductId = signal<string | null>(null);
+
+  readonly cartProductIds = this.cartService.cartProductIds;
 
   filteredProducts = computed(() => {
     const query = this.searchQuery().trim().toLowerCase();
@@ -37,8 +56,6 @@ export class Home {
     const sort = this.sortBy();
 
     const list = this.products().filter((item) => {
-      console.log(item.category, category);
-
       if (category !== 'all' && item.category.toLowerCase() !== category.toLowerCase()) {
         return false;
       }
@@ -90,10 +107,30 @@ export class Home {
   }
 
   ngOnInit(): void {
+    const userId = this.authService.currentUser()?.id;
+    if (
+      userId !== undefined &&
+      userId !== null &&
+      String(userId).trim() !== '' &&
+      !this.cartService.activeCart()
+    ) {
+      this.cartService
+        .findById(String(userId))
+        .pipe(
+          catchError(() => of(undefined)),
+          takeUntilDestroyed(this.destroyRef),
+        )
+        .subscribe();
+    }
+
     this.productService.findAll().subscribe({
       next: (students: Product[]) => this.products.set(students),
       error: (error) => console.error('Erreur de récupération :', error),
     });
+  }
+
+  isProductInCart(productId: string | number): boolean {
+    return this.cartProductIds().includes(String(productId).trim());
   }
 
   onCategorySelected(category: string): void {
@@ -116,6 +153,47 @@ export class Home {
   }
 
   onAddToCart(product: Product): void {
+    if (!this.authService.isAuthenticated()) {
+      void this.router.navigate(['/auth/login']);
+      return;
+    }
+
+    const id = String(product.id).trim();
+    if (this.submittingProductId() === id) return;
+
+    this.submittingProductId.set(id);
     this.cartItemAdded.set(product);
+
+    this.cartService.addProductIdToCart(id).subscribe({
+      next: () => {
+        this.submittingProductId.set(null);
+      },
+      error: (err) => {
+        console.error('[Home] Erreur ajout au panier :', err);
+        this.submittingProductId.set(null);
+      },
+    });
+  }
+
+  onRemoveFromCart(product: Product): void {
+    if (!this.authService.isAuthenticated()) {
+      void this.router.navigate(['/auth/login']);
+      return;
+    }
+
+    const id = String(product.id).trim();
+    if (this.submittingProductId() === id) return;
+
+    this.submittingProductId.set(id);
+
+    this.cartService.removeProductIdFromCart(id).subscribe({
+      next: () => {
+        this.submittingProductId.set(null);
+      },
+      error: (err) => {
+        console.error('[Home] Erreur retrait du panier :', err);
+        this.submittingProductId.set(null);
+      },
+    });
   }
 }

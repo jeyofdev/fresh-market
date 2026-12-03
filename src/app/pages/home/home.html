@@ -22,6 +22,12 @@
   (pageChange)="currentPage.set($event)"
 >
   @for (product of paginatedProducts(); track product.id) {
-    <app-product-card [product]="product"></app-product-card>
+    <app-product-card
+      [product]="product"
+      [isInCart]="isProductInCart(product.id)"
+      [isSubmitting]="submittingProductId() === product.id"
+      (addToCart)="onAddToCart($event)"
+      (removeFromCart)="onRemoveFromCart($event)"
+    ></app-product-card>
   }
 </app-product-list-section>
