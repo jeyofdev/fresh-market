@@ -28,20 +28,32 @@
       aria-labelledby="cat-form-title"
       class="lg:col-span-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm"
     >
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <h2
-          id="cat-form-title"
-          data-design-text-token="title-lg"
-          class="font-headline text-title-lg text-light-on-surface"
+      <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+        <div class="flex items-center gap-gutter-xs">
+          <h2
+            id="cat-form-title"
+            data-design-text-token="title-lg"
+            class="font-headline text-title-lg text-light-on-surface"
+          >
+            {{ formTitle() }}
+          </h2>
+          <span
+            id="cat-mode-pill"
+            class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
+          >
+            {{ modeBadge() }}
+          </span>
+        </div>
+
+        <button
+          id="prefill-category-btn"
+          type="button"
+          (click)="onPrefillCategory()"
+          class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md transition-colors cursor-pointer"
         >
-          {{ formTitle() }}
-        </h2>
-        <span
-          id="cat-mode-pill"
-          class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
-        >
-          {{ modeBadge() }}
-        </span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_fix_high</span>
+          <span>Préremplir</span>
+        </button>
       </div>
 
       <app-category-form

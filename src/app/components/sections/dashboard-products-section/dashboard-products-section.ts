@@ -1,10 +1,7 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
-import { CategoryShowcaseSection } from '../category-showcase-section/category-showcase-section';
 import { CategoryTable } from '@app/components/table/category-table/category-table';
-import { CurrencyPipe } from '@angular/common';
-import { DashboardTabs } from '@app/components/tabs/dashboard-tabs/dashboard-tabs';
 import { FormsModule } from '@angular/forms';
 import { ProductTable } from '@app/components/table/product-table/product-table';
 import { RouterLink } from '@angular/router';
@@ -27,7 +24,7 @@ export type AdminTab = 'products' | 'categories';
 
 @Component({
   selector: 'app-dashboard-products-section',
-  imports: [FormsModule, DashboardTabs, ProductTable, CategoryTable, RouterLink],
+  imports: [FormsModule, ProductTable, RouterLink],
   templateUrl: './dashboard-products-section.html',
 })
 export class DashboardProductsSection {

@@ -9,6 +9,7 @@ import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { DashboardBreadcrumb } from '@app/components/breadcrumb/dashboard-breadcrumb/dashboard-breadcrumb';
 import { DashboardHeader } from '@app/components/sections/dashboard-header-section/dashboard-header-section';
 import { FormsModule } from '@angular/forms';
+import { Product } from '@app/model/product.model';
 import { ProductForm } from '@app/components/form/product-form/product-form';
 import { ProductService } from '@app/services/product.service';
 import { Router } from '@angular/router';
@@ -29,6 +30,7 @@ export class DashboardProductAdd {
 
   categories: WritableSignal<CategoryShowcaseItem[]> = signal([]);
   formValues = signal<Record<string, unknown>>({});
+  readonly prefillProduct = signal<Partial<Product> | null | undefined>(undefined);
 
   readonly previewProduct = computed<ProductPreviewData>(() => {
     const v = this.formValues();
@@ -78,6 +80,37 @@ export class DashboardProductAdd {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe();
+  }
+
+  onPrefillSample(): void {
+    const defaultCategory = String(this.categories()[0]?.id ?? 'fruits');
+
+    this.prefillProduct.set({
+      id: `prefill-${Date.now()}`,
+      reference: 'FM-204',
+      slug: 'tomates-anciennes-de-plein-champ',
+      name: 'Tomates anciennes de plein champ',
+      category: defaultCategory as Product['category'],
+      shortDescription: 'Tomates savoureuses cueillies à maturité.',
+      description:
+        'Variétés anciennes cultivées sans pesticides de synthèse, idéales en salade ou en coulis maison.',
+      price: 4.5,
+      unit: 'kg',
+      stock: 25,
+      stockStatus: 'IN_STOCK' as Product['stockStatus'],
+      image:
+        'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80',
+      images: [
+        'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80',
+      ],
+      origin: 'Nouvelle-Aquitaine, France',
+      conservation: 'À conserver à température ambiante, hors réfrigérateur.',
+      packaging: 'Barquette kraft 1 kg',
+      tags: ['bio', 'saison', 'local'],
+      isOrganic: true,
+      isFeatured: false,
+      createdAt: new Date().toISOString().slice(0, 16),
+    });
   }
 
   onSave(payload: SaveProduct): void {

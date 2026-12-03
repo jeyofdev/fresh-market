@@ -567,6 +567,34 @@
       ],
       "createdAt": "2026-11-20",
       "id": "IV5lqje75t4"
+    },
+    {
+      "reference": "FM-204",
+      "slug": "tomates-anciennes-de-plein-champ",
+      "name": "Tomates anciennes de plein champ",
+      "category": "fruits",
+      "description": "Variétés anciennes cultivées sans pesticides de synthèse, idéales en salade ou en coulis maison.",
+      "shortDescription": "Tomates savoureuses cueillies à maturité.",
+      "price": 4.5,
+      "unit": "kg",
+      "stock": 25,
+      "stockStatus": "IN_STOCK",
+      "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80"
+      ],
+      "isOrganic": true,
+      "isFeatured": false,
+      "origin": "Nouvelle-Aquitaine, France",
+      "conservation": "À conserver à température ambiante, hors réfrigérateur.",
+      "packaging": "Barquette kraft 1 kg",
+      "tags": [
+        "bio",
+        "saison",
+        "local"
+      ],
+      "createdAt": "2026-12-03T15:26",
+      "id": "mQGbpyGZ-o8"
     }
   ],
   "categories": [
@@ -644,12 +672,10 @@
     {
       "id": "cart-001",
       "userId": "y1r8dHYBaL8",
-      "items": [
-        "prod-002"
-      ],
+      "items": [],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-03T15:15:57"
+      "updatedAt": "2026-12-03T15:31:31"
     },
     {
       "id": "cart-002",
@@ -722,6 +748,30 @@
       },
       "createdAt": "2026-12-03T14:17:32.806Z",
       "id": "87FGMDASBDo"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-003",
+          "title": "Pommes Gala",
+          "quantity": 3,
+          "unitPrice": 2.8
+        }
+      ],
+      "subtotal": 8.399999999999999,
+      "deliveryFee": 4.9,
+      "total": 13.299999999999999,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1Uibyp9XEmYHzXn3G9fYUCPu",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-03T15:31:31.768Z",
+      "id": "31_YXWLIVFI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

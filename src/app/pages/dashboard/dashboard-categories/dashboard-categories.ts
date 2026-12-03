@@ -62,6 +62,8 @@ export class DashboardCategories {
   readonly isDeletingCategory: WritableSignal<boolean> = signal(false);
   readonly errorMessage: WritableSignal<string | null> = signal(null);
 
+  private prefillCounter = 0;
+
   readonly displayedCategories = computed(() => {
     const external = this.categories();
     return external.length > 0 ? external : this.categoriesState();
@@ -72,7 +74,10 @@ export class DashboardCategories {
     return external.length > 0 ? external : this.productsState();
   });
 
-  readonly isEditing = computed(() => Boolean(this.editingCategory()?.id));
+  readonly isEditing = computed(() => {
+    const id = String(this.editingCategory()?.id ?? '');
+    return Boolean(id) && !id.startsWith('prefill-cat-');
+  });
 
   readonly formTitle = computed(() =>
     this.isEditing() ? 'Modifier la catégorie' : 'Nouvelle catégorie',
@@ -130,6 +135,35 @@ export class DashboardCategories {
           console.error('Erreur lors du chargement des produits :', error);
         },
       });
+  }
+
+  onPrefillCategory(): void {
+    this.errorMessage.set(null);
+    this.prefillCounter += 1;
+
+    const samples: Array<Omit<CategoryShowcaseItem, 'id'>> = [
+      {
+        title: 'Légumes du potager',
+        subtitle: 'Légumes frais cueillis en circuit court.',
+        imageSrc:
+          'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+        imageAlt: 'Panier de légumes frais du potager',
+      },
+      {
+        title: 'Produits du terroir',
+        subtitle: 'Spécialités artisanales et récoltes locales.',
+        imageSrc:
+          'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80',
+        imageAlt: 'Étal de produits frais du terroir',
+      },
+    ];
+
+    const base = samples[(this.prefillCounter - 1) % samples.length];
+
+    this.editingCategory.set({
+      ...base,
+      id: `prefill-cat-${Date.now()}-${this.prefillCounter}`,
+    });
   }
 
   onEditCategoryRow(row: unknown): void {
@@ -272,7 +306,12 @@ export class DashboardCategories {
   }
 
   private persistSaveCategory(payload: SaveCategory, editingId?: string): void {
-    if (editingId) {
+    const isExisting =
+      Boolean(editingId) &&
+      !String(editingId).startsWith('prefill-cat-') &&
+      this.displayedCategories().some((cat) => String(cat.id) === String(editingId));
+
+    if (isExisting && editingId) {
       const currentEditing = this.displayedCategories().find(
         (cat) => String(cat.id) === String(editingId),
       );
@@ -320,7 +359,10 @@ export class DashboardCategories {
 
     this.categoryService
       .save(itemToCreate)
-      .pipe(takeUntilDestroyed(this.destroyRef))
+      .pipe(
+        tap(() => this.editingCategory.set(null)),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
         next: (created) => {
           const finalItem = created ?? itemToCreate;
