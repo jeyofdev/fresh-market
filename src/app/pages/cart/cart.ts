@@ -1,19 +1,25 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { map, tap } from 'rxjs';
+import {
+  SimulatedCardPayment,
+  SimulatedPaymentResult,
+} from '@app/components/simulated-card-payment/simulated-card-payment';
+import { map, switchMap, tap } from 'rxjs';
 
 import { AuthService } from '@app/services/auth.service';
 import { CartItemView } from '@app/model/cartItem';
 import { CartService } from '@app/services/cart.service';
 import { CurrencyPipe } from '@angular/common';
+import { OrderService } from '@app/services/orders.service';
 
 @Component({
   selector: 'app-cart',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, SimulatedCardPayment],
   templateUrl: './cart.html',
 })
 export class Cart {
   private readonly cartService = inject(CartService);
+  private readonly orderService = inject(OrderService);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
@@ -23,7 +29,10 @@ export class Cart {
   readonly cartProducts = signal<CartItemView[]>([]);
   readonly isLoading = signal(false);
   readonly isSaving = signal(false);
+  readonly showPaymentForm = signal(false);
   readonly orderConfirmed = signal(false);
+  readonly paymentSummary = signal<{ brand: string; last4: string } | null>(null);
+  readonly checkoutError = signal<string | null>(null);
 
   readonly isEmpty = computed(() => this.cartProducts().length === 0);
 
@@ -123,6 +132,8 @@ export class Cart {
 
   clearCart(): void {
     if (this.isSaving()) return;
+    this.showPaymentForm.set(false);
+    this.checkoutError.set(null);
     this.persistProducts([]);
   }
 
@@ -134,17 +145,55 @@ export class Cart {
       return;
     }
 
+    this.checkoutError.set(null);
+    this.showPaymentForm.set(true);
+  }
+
+  onPaymentCompleted(result: SimulatedPaymentResult): void {
+    if (!result.success || this.isSaving()) return;
+
+    const user = this.currentUser();
+    if (!user) return;
+
+    this.checkoutError.set(null);
     this.isSaving.set(true);
-    this.cartService.updateCartItems([]).subscribe({
-      next: () => {
-        this.cartProducts.set([]);
-        this.isSaving.set(false);
-        this.orderConfirmed.set(true);
-      },
-      error: (err) => {
-        console.error('[Cart] Erreur validation commande :', err);
-        this.isSaving.set(false);
-      },
-    });
+
+    this.orderService
+      .createOrder({
+        userId: user.id,
+        userEmail: user.email,
+        items: this.cartProducts().map((item) => ({
+          productId: item.productId,
+          title: item.title,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice,
+        })),
+        subtotal: this.subtotal(),
+        deliveryFee: this.deliveryFee(),
+        total: this.total(),
+        payment: {
+          provider: 'stripe-simulated',
+          paymentMethodId: result.paymentMethodId ?? null,
+          brand: result.brand,
+          last4: result.last4,
+          status: 'SUCCEEDED_TEST',
+        },
+        createdAt: new Date().toISOString(),
+      })
+      .pipe(switchMap(() => this.cartService.updateCartItems([])))
+      .subscribe({
+        next: () => {
+          this.cartProducts.set([]);
+          this.showPaymentForm.set(false);
+          this.paymentSummary.set({ brand: result.brand, last4: result.last4 });
+          this.isSaving.set(false);
+          this.orderConfirmed.set(true);
+        },
+        error: (err) => {
+          console.error('[Cart] Erreur finalisation commande :', err);
+          this.checkoutError.set('Impossible de finaliser la commande. Veuillez réessayer.');
+          this.isSaving.set(false);
+        },
+      });
   }
 }

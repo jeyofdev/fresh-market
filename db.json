@@ -804,12 +804,10 @@
     {
       "id": "cart-001",
       "userId": "y1r8dHYBaL8",
-      "items": [
-        "prod-006"
-      ],
+      "items": [],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-03T12:59:28"
+      "updatedAt": "2026-12-03T14:17:32"
     },
     {
       "id": "cart-002",
@@ -832,6 +830,56 @@
       "status": "ACTIVE",
       "createdAt": "2026-12-03T08:45:00",
       "updatedAt": "2026-12-03T08:45:00"
+    }
+  ],
+  "orders": [
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-002",
+          "title": "Fraises Gariguette",
+          "quantity": 1,
+          "unitPrice": 5.2
+        }
+      ],
+      "subtotal": 5.2,
+      "deliveryFee": 4.9,
+      "total": 10.100000000000001,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1Uiagl9XEmYHzXn3fsFdkQEc",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-03T14:08:48.545Z",
+      "id": "jXGTyR-zAoc"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-003",
+          "title": "Pommes Gala",
+          "quantity": 6,
+          "unitPrice": 2.8
+        }
+      ],
+      "subtotal": 16.799999999999997,
+      "deliveryFee": 4.9,
+      "total": 21.699999999999996,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UiapE9XEmYHzXn3Ik2LaBVt",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-03T14:17:32.806Z",
+      "id": "87FGMDASBDo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,0 +1,68 @@
+<div
+  class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm"
+>
+  <div class="flex items-center justify-between gap-gutter-sm">
+    <div class="flex items-center gap-gutter-xs">
+      <span class="material-symbols-outlined text-light-primary" aria-hidden="true">
+        credit_card
+      </span>
+      <h3 class="font-headline text-title-md text-light-on-surface">Paiement par carte</h3>
+    </div>
+    <span class="font-headline text-title-md text-light-primary tabular-nums">
+      {{ amount() | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
+    </span>
+  </div>
+
+  <form (ngSubmit)="submitPayment()" class="flex flex-col gap-gutter-sm">
+    <label class="flex flex-col gap-1">
+      <span class="font-label text-sm text-light-on-surface-variant">Titulaire de la carte</span>
+      <input
+        type="text"
+        name="holderName"
+        [(ngModel)]="holderName"
+        placeholder="Prénom Nom"
+        required
+        class="rounded-lg border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface"
+      />
+    </label>
+
+    <div class="flex flex-col gap-1">
+       <span class="font-label text-sm text-light-on-surface-variant">
+        Numéro de carte, expiration et CVC
+      </span>
+      <div
+        #cardElementContainer
+        class="rounded-lg border border-light-outline-variant bg-light-surface px-3 py-3"
+      ></div>
+    </div>
+
+    @if (errorMessage()) {
+      <p
+        role="alert"
+        class="rounded-lg bg-light-error-container px-3 py-2 font-body text-body-sm text-light-on-error-container"
+      >
+        {{ errorMessage() }}
+      </p>
+    }
+
+    <div class="flex items-center justify-end gap-gutter-sm pt-2">
+      <button
+        type="button"
+        [disabled]="isProcessing() || disabled()"
+        (click)="cancel.emit()"
+        class="px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface disabled:opacity-50"
+      >
+        Annuler
+      </button>
+
+      <button
+        type="submit"
+        [disabled]="isProcessing() || disabled() || !isReady()"
+        class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg disabled:opacity-50"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+        <span>{{ isProcessing() ? 'Validation Stripe...' : 'Payer la commande' }}</span>
+      </button>
+    </div>
+  </form>
+</div>
