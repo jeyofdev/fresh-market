@@ -22,6 +22,7 @@ export class Cart {
 
   readonly cartProducts = signal<CartItemView[]>([]);
   readonly isLoading = signal(false);
+  readonly isSaving = signal(false);
   readonly orderConfirmed = signal(false);
 
   readonly isEmpty = computed(() => this.cartProducts().length === 0);
@@ -68,41 +69,82 @@ export class Cart {
     });
   }
 
+  private buildItemsFromProducts(products: CartItemView[]): string[] {
+    const result: string[] = [];
+    for (const item of products) {
+      const qty = Math.max(0, Math.floor(item.quantity));
+      for (let i = 0; i < qty; i++) {
+        result.push(String(item.productId));
+      }
+    }
+    return result;
+  }
+
+  private persistProducts(nextProducts: CartItemView[]): void {
+    const previousProducts = this.cartProducts();
+    this.cartProducts.set(nextProducts);
+    this.isSaving.set(true);
+
+    this.cartService.updateCartItems(this.buildItemsFromProducts(nextProducts)).subscribe({
+      next: () => {
+        this.isSaving.set(false);
+      },
+      error: (err) => {
+        console.error('[Cart] Erreur sauvegarde panier :', err);
+        this.cartProducts.set(previousProducts);
+        this.isSaving.set(false);
+      },
+    });
+  }
+
   increment(productId: string): void {
-    this.cartProducts.update((list) =>
-      list.map((item) =>
-        item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
-      ),
+    if (this.isSaving()) return;
+    const next = this.cartProducts().map((item) =>
+      item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
     );
+    this.persistProducts(next);
   }
 
   decrement(productId: string): void {
-    this.cartProducts.update((list) =>
-      list
-        .map((item) =>
-          item.productId === productId ? { ...item, quantity: item.quantity - 1 } : item,
-        )
-        .filter((item) => item.quantity > 0),
-    );
+    if (this.isSaving()) return;
+    const next = this.cartProducts()
+      .map((item) =>
+        item.productId === productId ? { ...item, quantity: item.quantity - 1 } : item,
+      )
+      .filter((item) => item.quantity > 0);
+    this.persistProducts(next);
   }
 
   removeProduct(productId: string): void {
-    this.cartProducts.update((list) => list.filter((item) => item.productId !== productId));
+    if (this.isSaving()) return;
+    const next = this.cartProducts().filter((item) => item.productId !== productId);
+    this.persistProducts(next);
   }
 
   clearCart(): void {
-    this.cartProducts.set([]);
+    if (this.isSaving()) return;
+    this.persistProducts([]);
   }
 
   onCheckout(): void {
-    if (this.isEmpty()) return;
+    if (this.isEmpty() || this.isSaving()) return;
 
     if (!this.isAuthenticated()) {
       void this.router.navigate(['/auth/login']);
       return;
     }
 
-    this.cartProducts.set([]);
-    this.orderConfirmed.set(true);
+    this.isSaving.set(true);
+    this.cartService.updateCartItems([]).subscribe({
+      next: () => {
+        this.cartProducts.set([]);
+        this.isSaving.set(false);
+        this.orderConfirmed.set(true);
+      },
+      error: (err) => {
+        console.error('[Cart] Erreur validation commande :', err);
+        this.isSaving.set(false);
+      },
+    });
   }
 }

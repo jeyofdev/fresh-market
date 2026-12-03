@@ -804,16 +804,10 @@
     {
       "id": "cart-001",
       "userId": "y1r8dHYBaL8",
-      "items": [
-        "prod-001",
-        "prod-006",
-        "prod-011",
-        "prod-004",
-        "prod-002"
-      ],
+      "items": [],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-03T12:39:53"
+      "updatedAt": "2026-12-03T12:52:52"
     },
     {
       "id": "cart-002",

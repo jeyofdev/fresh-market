@@ -12,12 +12,10 @@ const PRODUCTS_API_URL = 'http://localhost:3000/products';
   providedIn: 'root',
 })
 export class CartService {
-  private httpClient: HttpClient = inject(HttpClient);
+  private readonly httpClient = inject(HttpClient);
   private readonly authService = inject(AuthService);
+  private readonly BASE_URL = 'http://localhost:3000';
 
-  private BASE_URL = 'http://localhost:3000';
-
-  /** Garde en mémoire le dernier panier actif chargé pour l'utilisateur connecté */
   readonly activeCart = signal<CartDocument | null>(null);
 
   readonly cartProductIds = computed<string[]>(() => {
@@ -40,22 +38,18 @@ export class CartService {
   });
 
   findAll(): Observable<CartDocument[]> {
-    return this.httpClient
-      .get<CartDocument[]>(`${this.BASE_URL}/carts`)
-      .pipe(map((categories) => categories));
+    return this.httpClient.get<CartDocument[]>(`${this.BASE_URL}/carts`);
   }
 
   findById(userId: string): Observable<CartDocument | undefined> {
     return this.findAll().pipe(
-      map((carts) => {
-        const found = carts.find(
+      map((carts) =>
+        carts.find(
           (cart) =>
             String(cart.userId) === String(userId) &&
             String(cart.status ?? '').toUpperCase() === 'ACTIVE',
-        );
-        console.log('[CartService] findById au chargement ->', { userId, found });
-        return found;
-      }),
+        ),
+      ),
       tap((cart) => this.activeCart.set(cart ?? null)),
     );
   }
@@ -88,7 +82,8 @@ export class CartService {
           }
         }
 
-        return cart.items.map((rawItem, index) => {
+        const groupedCounts = new Map<string, number>();
+        for (const rawItem of cart.items) {
           const isStringId = typeof rawItem === 'string' || typeof rawItem === 'number';
           const itemObj = !isStringId ? (rawItem as unknown as Record<string, unknown>) : null;
 
@@ -98,13 +93,19 @@ export class CartService {
               : (itemObj?.['productId'] ?? itemObj?.['product_id'] ?? itemObj?.['id'] ?? ''),
           ).trim();
 
-          const matched = productKey ? productMap.get(productKey) : undefined;
-          const unitPrice = Number(itemObj?.['unitPrice'] ?? matched?.['price'] ?? 0);
-          const quantity = Number(itemObj?.['quantity'] ?? 1);
+          if (!productKey) continue;
+
+          const qty = isStringId ? 1 : Number(itemObj?.['quantity'] ?? 1);
+          groupedCounts.set(productKey, (groupedCounts.get(productKey) ?? 0) + qty);
+        }
+
+        return Array.from(groupedCounts.entries()).map(([productKey, quantity], index) => {
+          const matched = productMap.get(productKey);
+          const unitPrice = Number(matched?.['price'] ?? 0);
           const title = String(matched?.['name'] ?? matched?.['title'] ?? 'Produit indisponible');
 
           return {
-            id: String(itemObj?.['id'] ?? `${productKey}-${index}`),
+            id: `${productKey}-${index}`,
             productId: productKey,
             title,
             name: title,
@@ -124,6 +125,21 @@ export class CartService {
     );
   }
 
+  private resolveTargetCart(userId: string | number): Observable<CartDocument> {
+    const current = this.activeCart();
+    if (current && String(current.userId) === String(userId)) {
+      return of(current);
+    }
+
+    return this.findById(String(userId)).pipe(
+      switchMap((cart) =>
+        cart
+          ? of(cart)
+          : throwError(() => new Error('Aucun panier actif trouvé pour cet utilisateur.')),
+      ),
+    );
+  }
+
   addProductIdToCart(productId: string | number): Observable<CartDocument> {
     const cleanProductId = String(productId).trim();
     const userId = this.authService.currentUser()?.id;
@@ -136,20 +152,10 @@ export class CartService {
       return throwError(() => new Error('Utilisateur non connecté.'));
     }
 
-    const cart = this.activeCart()
-      ? of(this.activeCart()!)
-      : this.findById(String(userId)).pipe(
-          switchMap((cart) =>
-            cart
-              ? of(cart)
-              : throwError(() => new Error('Aucun panier actif trouvé pour cet utilisateur.')),
-          ),
-        );
-
-    return cart.pipe(
+    return this.resolveTargetCart(userId).pipe(
       switchMap((cart) => {
         const currentItems = Array.isArray(cart.items)
-          ? cart.items.map((item) => String(item))
+          ? cart.items.map((item) => String(item).trim())
           : [];
 
         const nextItems = currentItems.includes(cleanProductId)
@@ -180,27 +186,41 @@ export class CartService {
       return throwError(() => new Error('Utilisateur non connecté.'));
     }
 
-    const cart = this.activeCart()
-      ? of(this.activeCart()!)
-      : this.findById(String(userId)).pipe(
-          switchMap((cart) =>
-            cart
-              ? of(cart)
-              : throwError(() => new Error('Aucun panier actif trouvé pour cet utilisateur.')),
-          ),
-        );
-
-    return cart.pipe(
+    return this.resolveTargetCart(userId).pipe(
       switchMap((cart) => {
         const currentItems = Array.isArray(cart.items)
           ? cart.items.map((item) => String(item).trim())
           : [];
+
         const nextItems = currentItems.filter((id) => id !== cleanProductId);
         const updatedAt = new Date().toISOString().slice(0, 19);
 
         return this.httpClient
           .patch<CartDocument>(`${this.BASE_URL}/carts/${cart.id}`, {
             items: nextItems,
+            updatedAt,
+          })
+          .pipe(tap((updatedCart) => this.activeCart.set(updatedCart)));
+      }),
+    );
+  }
+
+  updateCartItems(nextItems: string[]): Observable<CartDocument> {
+    const userId = this.authService.currentUser()?.id;
+
+    if (userId === undefined || userId === null || String(userId).trim() === '') {
+      return throwError(() => new Error('Utilisateur non connecté.'));
+    }
+
+    const cleanItems = nextItems.map((id) => String(id).trim()).filter(Boolean);
+
+    return this.resolveTargetCart(userId).pipe(
+      switchMap((cart) => {
+        const updatedAt = new Date().toISOString().slice(0, 19);
+
+        return this.httpClient
+          .patch<CartDocument>(`${this.BASE_URL}/carts/${cart.id}`, {
+            items: cleanItems,
             updatedAt,
           })
           .pipe(tap((updatedCart) => this.activeCart.set(updatedCart)));
