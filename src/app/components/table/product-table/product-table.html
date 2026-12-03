@@ -61,7 +61,7 @@
         </tr>
       </thead>
       <tbody id="admin-products-tbody" class="divide-y divide-light-outline-variant">
-        @for (product of filteredProducts(); track product.id) {
+        @for (product of paginatedProducts(); track product.id) {
           <tr class="hover:bg-light-surface-container-low/60 transition-colors">
             <td
               class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface font-medium"
@@ -140,4 +140,14 @@
       </tbody>
     </table>
   </div>
+
+  @if (filteredProducts().length > 0) {
+    <div class="px-gutter-lg pb-gutter-lg">
+      <app-product-pagination
+        [currentPage]="currentPage()"
+        [totalPages]="totalPages()"
+        (pageChange)="onPageChange($event)"
+      />
+    </div>
+  }
 </section>

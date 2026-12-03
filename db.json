@@ -644,10 +644,12 @@
     {
       "id": "cart-001",
       "userId": "y1r8dHYBaL8",
-      "items": [],
+      "items": [
+        "prod-002"
+      ],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-03T14:17:32"
+      "updatedAt": "2026-12-03T15:15:57"
     },
     {
       "id": "cart-002",
