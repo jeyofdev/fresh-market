@@ -67,10 +67,12 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
     <app-product-filters-section
       class="contents"
+      [searchQuery]="searchQuery()"
       [attr.categories]="categories()"
       [selectedCategory]="selectedCategory()"
       [priceMin]="priceMin()"
       [priceMax]="priceMax()"
+      (searchChange)="searchChange.emit($event)"
       (categoryChange)="categoryChange.emit($event)"
       (priceRangeChange)="priceRangeChange.emit($event)"
       (resetFilters)="resetFilters.emit()"

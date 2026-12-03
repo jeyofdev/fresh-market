@@ -7,6 +7,7 @@ import { CurrencyPipe } from '@angular/common';
 import { DashboardTabs } from '@app/components/tabs/dashboard-tabs/dashboard-tabs';
 import { FormsModule } from '@angular/forms';
 import { ProductTable } from '@app/components/table/product-table/product-table';
+import { RouterLink } from '@angular/router';
 
 export interface AdminProductRow {
   id: string | number;
@@ -26,7 +27,7 @@ export type AdminTab = 'products' | 'categories';
 
 @Component({
   selector: 'app-dashboard-products-section',
-  imports: [FormsModule, DashboardTabs, ProductTable, CategoryTable],
+  imports: [FormsModule, DashboardTabs, ProductTable, CategoryTable, RouterLink],
   templateUrl: './dashboard-products-section.html',
 })
 export class DashboardProductsSection {

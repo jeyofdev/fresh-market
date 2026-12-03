@@ -16,8 +16,35 @@
     </button>
   </div>
 
-  <!-- Filtre Catégorie -->
+  <!-- Filtre Recherche par nom -->
   <div class="flex flex-col gap-gutter-sm">
+    <label
+      for="filter-search-name"
+      data-design-text-token="label-lg"
+      class="font-label text-label-lg text-light-on-surface"
+    >
+      Nom du produit
+    </label>
+    <div class="relative flex items-center">
+      <span
+        class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none"
+        aria-hidden="true"
+      >
+        search
+      </span>
+      <input
+        id="filter-search-name"
+        type="search"
+        placeholder="Ex. Tomate, Pomme... (Entrée)"
+        [value]="draftSearch()"
+        (input)="onSearchDraftInput($event)"
+        (keydown.enter)="onSearchEnter($event)"
+        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low pl-10 pr-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+      />
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
     <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
       Catégorie
     </span>

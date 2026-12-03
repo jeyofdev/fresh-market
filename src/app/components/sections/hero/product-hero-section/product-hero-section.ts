@@ -17,7 +17,7 @@ export class ProductHeroSection {
   ctaHref = input<string>('#catalogue');
   ctaIcon = input<string>('arrow_downward');
   imageSrc = input<string>(
-    'https://lh3.googleusercontent.com/aida/ALJJyrAjryu-bAdboK5lUrvtQWNqZCOeoPrHc_6ueoN-_zYJ_L9OlQX3VOKZ8RWWoUK4lGOCCzyA2KI3WbqEuCWalxYcKPOkpw16jqJiY0x4PVAK5iT7dXbkas_3hAQmE1ye-HiDNTGCxUbHm_K81ci-JNUZGuUw4Mp8BBdUzchGr-pR99rbxcS7QfijnWQeNbNmi3-t7JvjVEADSfO3YF-sKag6rJmh8CdxUKqKmsgl3sciVwlv0k4xzx75kddG9g',
+    'https://images.unsplash.com/photo-1583743089659-861602b970d3?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   );
   imageAlt = input<string>(
     'Étal coloré de fruits frais, tomates anciennes et épices dorées au soleil',

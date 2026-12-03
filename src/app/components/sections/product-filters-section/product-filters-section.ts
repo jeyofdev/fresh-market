@@ -1,4 +1,4 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 
 import { CategoryService } from '@app/services/category.service';
 import { PriceRange } from '@app/model/price-range.model';
@@ -14,13 +14,23 @@ export class ProductFilters {
 
   categories = signal<string[]>([]);
 
+  searchQuery = input<string>('');
   selectedCategory = input<string>('all');
   priceMin = input<number | null>(null);
   priceMax = input<number | null>(null);
 
+  draftSearch = signal<string>('');
+
+  searchChange = output<string>();
   categoryChange = output<string>();
   priceRangeChange = output<PriceRange>();
   resetFilters = output<void>();
+
+  constructor() {
+    effect(() => {
+      this.draftSearch.set(this.searchQuery());
+    });
+  }
 
   ngOnInit(): void {
     this.categoryService
@@ -33,8 +43,21 @@ export class ProductFilters {
       .subscribe();
   }
 
+  onSearchDraftInput(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.draftSearch.set(value);
+
+    if (value === '' && this.searchQuery() !== '') {
+      this.searchChange.emit('');
+    }
+  }
+
+  onSearchEnter(event: Event): void {
+    event.preventDefault();
+    this.searchChange.emit(this.draftSearch().trim());
+  }
+
   onSelectCategory(category: string): void {
-    console.log('Selected category:', category);
     this.categoryChange.emit(category);
   }
 
@@ -51,6 +74,7 @@ export class ProductFilters {
   }
 
   onReset(): void {
+    this.draftSearch.set('');
     this.resetFilters.emit();
   }
 }
