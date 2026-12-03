@@ -5,7 +5,15 @@
 ></app-breadcrumb>
 
 @if (product(); as currentProduct) {
-  <app-product-details-section [product]="currentProduct" [categoryLabel]="categoryLabel()" />
+ <app-product-details-section
+    [product]="currentProduct"
+    [categoryLabel]="categoryLabel()"
+    [isInCart]="isInCart()"
+    [isSubmitting]="isAddingToCart()"
+    [addedSuccess]="addedToCart()"
+    (addToCart)="onAddToCart($event)"
+    (removeFromCart)="onRemoveFromCart($event)"
+  />
 }
 
 <app-related-product-section

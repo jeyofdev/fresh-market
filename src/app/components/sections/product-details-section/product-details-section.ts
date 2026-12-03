@@ -29,14 +29,17 @@ export class ProductDetailsSection {
   product = input.required<Product>();
   categoryLabel = input<string | null>(null);
   highlights = input<ProductHighlight[]>(DEFAULT_HIGHLIGHTS);
+  isInCart = input<boolean>(false);
+  isSubmitting = input<boolean>(false);
+  addedSuccess = input<boolean>(false);
 
   addToCart = output<AddToCartEvent>();
+  removeFromCart = output<Product>();
 
   quantity = signal<number>(1);
 
   constructor() {
     effect(() => {
-      // Réinitialise la quantité à 1 lorsqu'on change de produit
       this.product();
       this.quantity.set(1);
     });
@@ -98,8 +101,15 @@ export class ProductDetailsSection {
     this.quantity.update((q) => Math.min(max, q + 1));
   }
 
-  onAddToCart(): void {
+  onCartAction(): void {
     const currentProduct = this.product();
+    if (this.isSubmitting()) return;
+
+    if (this.isInCart()) {
+      this.removeFromCart.emit(currentProduct);
+      return;
+    }
+
     const qty = this.quantity();
     if (this.maxSelectable() === 0 || qty < 1) return;
 

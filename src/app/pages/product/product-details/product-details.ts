@@ -1,13 +1,18 @@
+import { ActivatedRoute, Router } from '@angular/router';
+import {
+  AddToCartEvent,
+  ProductDetailsSection,
+} from '@app/components/sections/product-details-section/product-details-section';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
 import { catchError, forkJoin, of, switchMap, tap } from 'rxjs';
 
-import { ActivatedRoute } from '@angular/router';
+import { AuthService } from '@app/services/auth.service';
 import { Breadcrumb } from '@app/components/breadcrumb/breadcrumb';
 import { Breadcrumb as BreadcrumbItem } from '@app/model/breadcrumb.model';
+import { CartService } from '@app/services/cart.service';
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { Product } from '@app/model/product.model';
-import { ProductDetailsSection } from '@app/components/sections/product-details-section/product-details-section';
 import { ProductService } from '@app/services/product.service';
 import { RelatedProductSection } from '@app/components/sections/related-product-section/related-product-section';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -19,9 +24,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 export class ProductDetails {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private productService = inject(ProductService);
   private categoryService = inject(CategoryService);
   private destroyRef = inject(DestroyRef);
+  private authService = inject(AuthService);
+  private cartService = inject(CartService);
 
   product: WritableSignal<Product | null> = signal<Product | null>(null);
   relatedProducts = signal<Product[]>([]);
@@ -30,7 +38,32 @@ export class ProductDetails {
   isLoading: WritableSignal<boolean> = signal<boolean>(true);
   notFound: WritableSignal<boolean> = signal<boolean>(false);
 
+  readonly isAddingToCart = signal(false);
+  readonly addedToCart = signal(false);
+
+  readonly isInCart = computed(() => {
+    const currentId = this.product()?.id;
+    if (currentId === undefined || currentId === null) return false;
+    return this.cartService.cartProductIds().includes(String(currentId).trim());
+  });
+
   ngOnInit(): void {
+    const userId = this.authService.currentUser()?.id;
+    if (
+      userId !== undefined &&
+      userId !== null &&
+      String(userId).trim() !== '' &&
+      !this.cartService.activeCart()
+    ) {
+      this.cartService
+        .findById(String(userId))
+        .pipe(
+          catchError(() => of(undefined)),
+          takeUntilDestroyed(this.destroyRef),
+        )
+        .subscribe();
+    }
+
     this.route.paramMap
       .pipe(
         tap((params) =>
@@ -118,4 +151,50 @@ export class ProductDetails {
 
     return items;
   });
+
+  onAddToCart(event: AddToCartEvent): void {
+    if (!this.authService.isAuthenticated()) {
+      void this.router.navigate(['/auth/login']);
+      return;
+    }
+
+    if (this.isAddingToCart()) return;
+
+    this.isAddingToCart.set(true);
+    this.addedToCart.set(false);
+
+    this.cartService.addProductIdToCart(String(event.product.id)).subscribe({
+      next: () => {
+        this.isAddingToCart.set(false);
+        this.addedToCart.set(true);
+        setTimeout(() => this.addedToCart.set(false), 1800);
+      },
+      error: (err) => {
+        console.error('[ProductDetail] Erreur lors de l’ajout au panier :', err);
+        this.isAddingToCart.set(false);
+      },
+    });
+  }
+
+  onRemoveFromCart(product: Product): void {
+    if (!this.authService.isAuthenticated()) {
+      void this.router.navigate(['/auth/login']);
+      return;
+    }
+
+    if (this.isAddingToCart()) return;
+
+    this.isAddingToCart.set(true);
+    this.addedToCart.set(false);
+
+    this.cartService.removeProductIdFromCart(String(product.id)).subscribe({
+      next: () => {
+        this.isAddingToCart.set(false);
+      },
+      error: (err) => {
+        console.error('[ProductDetail] Erreur lors du retrait du panier :', err);
+        this.isAddingToCart.set(false);
+      },
+    });
+  }
 }

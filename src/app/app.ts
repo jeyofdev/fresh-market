@@ -1,10 +1,11 @@
 import { ActiveRouteType, HeaderVariant } from '@app/types/type';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { filter, map, startWith } from 'rxjs';
+import { catchError, filter, map, of, startWith } from 'rxjs';
 
 import { AuthService } from '@app/services/auth.service';
 import { AuthUser } from '@app/model/auth.model';
+import { CartService } from '@app/services/cart.service';
 import { Footer } from './components/footer/footer';
 import { HlmButtonImports } from '@app/components/ui/button/src';
 import { Navbar } from './components/header/navbar/navbar';
@@ -17,6 +18,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 export class App {
   private readonly authService = inject(AuthService);
+  private readonly cartService = inject(CartService);
   private readonly router = inject(Router);
 
   protected readonly title = signal('fresh-market');
@@ -26,7 +28,6 @@ export class App {
   readonly showFooter = computed(() => !this.isLoginPage());
 
   searchTerm = signal('');
-  itemsCount = signal(2);
 
   private readonly rawUrl = toSignal(
     this.router.events.pipe(
@@ -71,6 +72,30 @@ export class App {
 
     return 'default';
   });
+
+  readonly itemsCount = computed(() => {
+    if (!this.authService.isAuthenticated()) {
+      return 0;
+    }
+    return this.cartService.cartCount();
+  });
+
+  constructor() {
+    effect(() => {
+      const user = this.authService.currentUser();
+      const userId = user?.id;
+
+      if (!user || userId === undefined || userId === null || String(userId).trim() === '') {
+        this.cartService.activeCart.set(null);
+        return;
+      }
+
+      this.cartService
+        .findById(String(userId))
+        .pipe(catchError(() => of(undefined)))
+        .subscribe();
+    });
+  }
 
   onNavigate(route: ActiveRouteType): void {
     void this.router.navigate([route ? `/${route}` : '/']);

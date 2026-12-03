@@ -115,7 +115,7 @@
               id="qty-minus"
               type="button"
               aria-label="Diminuer la quantité"
-              [disabled]="quantity() <= 1 || maxSelectable() === 0"
+              [disabled]="quantity() <= 1 || maxSelectable() === 0 || isSubmitting()"
               (click)="decrementQty()"
               class="w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container disabled:opacity-40 flex items-center justify-center transition-colors duration-state-change"
             >
@@ -132,7 +132,7 @@
               id="qty-plus"
               type="button"
               aria-label="Augmenter la quantité"
-              [disabled]="quantity() >= maxSelectable() || maxSelectable() === 0"
+              [disabled]="quantity() >= maxSelectable() || maxSelectable() === 0 || isSubmitting()"
               (click)="incrementQty()"
               class="w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container disabled:opacity-40 flex items-center justify-center transition-colors duration-state-change"
             >
@@ -164,19 +164,39 @@
         data-component-type="button"
         data-component-variant="with-icon"
         type="button"
-        [disabled]="maxSelectable() === 0"
-        (click)="onAddToCart()"
-        class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 transition-colors duration-state-change ease-state-change"
+        [disabled]="(!isInCart() && maxSelectable() === 0) || isSubmitting()"
+        (click)="onCartAction()"
+        [class]="
+          isInCart()
+            ? 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border border-light-error bg-light-error-container text-light-on-error-container hover:opacity-90 disabled:opacity-50 transition-colors duration-state-change ease-state-change'
+            : 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 transition-colors duration-state-change ease-state-change'
+        "
       >
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
-          >add_shopping_cart</span
-        >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">
+          @if (isInCart()) {
+            remove_shopping_cart
+          } @else if (addedSuccess()) {
+            check
+          } @else {
+            add_shopping_cart
+          }
+        </span>
         <span
           id="add-detail-label"
           data-design-text-token="label-lg"
           class="font-label text-label-lg"
         >
-          {{ maxSelectable() === 0 ? 'Indisponible' : 'Ajouter au panier' }}
+          @if (!isInCart() && maxSelectable() === 0) {
+            Indisponible
+          } @else if (isSubmitting()) {
+            {{ isInCart() ? 'Retrait en cours...' : 'Ajout en cours...' }}
+          } @else if (isInCart()) {
+            Retirer du panier
+          } @else if (addedSuccess()) {
+            Ajouté au panier
+          } @else {
+            Ajouter au panier
+          }
         </span>
       </button>
     </div>

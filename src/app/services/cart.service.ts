@@ -1,8 +1,8 @@
 import { CartDocument, CartItem, CartItemView, CartServerItem } from '@app/model/cartItem';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
-import { Observable, forkJoin, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { Observable, forkJoin, of, throwError } from 'rxjs';
+import { catchError, map, switchMap, tap } from 'rxjs/operators';
 
 import { AuthService } from '@app/services/auth.service';
 
@@ -13,7 +13,31 @@ const PRODUCTS_API_URL = 'http://localhost:3000/products';
 })
 export class CartService {
   private httpClient: HttpClient = inject(HttpClient);
+  private readonly authService = inject(AuthService);
+
   private BASE_URL = 'http://localhost:3000';
+
+  /** Garde en mémoire le dernier panier actif chargé pour l'utilisateur connecté */
+  readonly activeCart = signal<CartDocument | null>(null);
+
+  readonly cartProductIds = computed<string[]>(() => {
+    const items = this.activeCart()?.items;
+    if (!Array.isArray(items)) return [];
+    return items.map((item) => String(item).trim()).filter(Boolean);
+  });
+
+  readonly cartCount = computed<number>(() => {
+    const items = this.activeCart()?.items;
+    if (!Array.isArray(items)) return 0;
+
+    return items.reduce((sum, rawItem) => {
+      if (typeof rawItem === 'string' || typeof rawItem === 'number') {
+        return sum + (String(rawItem).trim() ? 1 : 0);
+      }
+      const obj = rawItem as { quantity?: number };
+      return sum + Number(obj?.quantity ?? 1);
+    }, 0);
+  });
 
   findAll(): Observable<CartDocument[]> {
     return this.httpClient
@@ -23,7 +47,16 @@ export class CartService {
 
   findById(userId: string): Observable<CartDocument | undefined> {
     return this.findAll().pipe(
-      map((carts) => carts.find((cart) => String(cart.userId) === String(userId))),
+      map((carts) => {
+        const found = carts.find(
+          (cart) =>
+            String(cart.userId) === String(userId) &&
+            String(cart.status ?? '').toUpperCase() === 'ACTIVE',
+        );
+        console.log('[CartService] findById au chargement ->', { userId, found });
+        return found;
+      }),
+      tap((cart) => this.activeCart.set(cart ?? null)),
     );
   }
 
@@ -87,6 +120,90 @@ export class CartService {
                 : undefined,
           };
         });
+      }),
+    );
+  }
+
+  addProductIdToCart(productId: string | number): Observable<CartDocument> {
+    const cleanProductId = String(productId).trim();
+    const userId = this.authService.currentUser()?.id;
+
+    if (!cleanProductId) {
+      return throwError(() => new Error('Identifiant produit manquant.'));
+    }
+
+    if (userId === undefined || userId === null || String(userId).trim() === '') {
+      return throwError(() => new Error('Utilisateur non connecté.'));
+    }
+
+    const cart = this.activeCart()
+      ? of(this.activeCart()!)
+      : this.findById(String(userId)).pipe(
+          switchMap((cart) =>
+            cart
+              ? of(cart)
+              : throwError(() => new Error('Aucun panier actif trouvé pour cet utilisateur.')),
+          ),
+        );
+
+    return cart.pipe(
+      switchMap((cart) => {
+        const currentItems = Array.isArray(cart.items)
+          ? cart.items.map((item) => String(item))
+          : [];
+
+        const nextItems = currentItems.includes(cleanProductId)
+          ? currentItems
+          : [...currentItems, cleanProductId];
+
+        const updatedAt = new Date().toISOString().slice(0, 19);
+
+        return this.httpClient
+          .patch<CartDocument>(`${this.BASE_URL}/carts/${cart.id}`, {
+            items: nextItems,
+            updatedAt,
+          })
+          .pipe(tap((updatedCart) => this.activeCart.set(updatedCart)));
+      }),
+    );
+  }
+
+  removeProductIdFromCart(productId: string | number): Observable<CartDocument> {
+    const cleanProductId = String(productId).trim();
+    const userId = this.authService.currentUser()?.id;
+
+    if (!cleanProductId) {
+      return throwError(() => new Error('Identifiant produit manquant.'));
+    }
+
+    if (userId === undefined || userId === null || String(userId).trim() === '') {
+      return throwError(() => new Error('Utilisateur non connecté.'));
+    }
+
+    const cart = this.activeCart()
+      ? of(this.activeCart()!)
+      : this.findById(String(userId)).pipe(
+          switchMap((cart) =>
+            cart
+              ? of(cart)
+              : throwError(() => new Error('Aucun panier actif trouvé pour cet utilisateur.')),
+          ),
+        );
+
+    return cart.pipe(
+      switchMap((cart) => {
+        const currentItems = Array.isArray(cart.items)
+          ? cart.items.map((item) => String(item).trim())
+          : [];
+        const nextItems = currentItems.filter((id) => id !== cleanProductId);
+        const updatedAt = new Date().toISOString().slice(0, 19);
+
+        return this.httpClient
+          .patch<CartDocument>(`${this.BASE_URL}/carts/${cart.id}`, {
+            items: nextItems,
+            updatedAt,
+          })
+          .pipe(tap((updatedCart) => this.activeCart.set(updatedCart)));
       }),
     );
   }
