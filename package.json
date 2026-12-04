@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "server": "json-server db.json --host 0.0.0.0 --port 3000"
+    "server": "json-server --host 0.0.0.0 --port $PORT db.json"
   },
   "private": true,
   "packageManager": "bun@1.1.41",
