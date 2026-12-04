@@ -6,7 +6,7 @@
   imageSrc="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600&auto=format&fit=crop&q=85"
   imageAlt="Étal FreshMarket de fruits, légumes et épices"
 >
-  @if (!currentUser(); as user) {
+  @if (!currentUser()) {
     <div class="flex flex-col gap-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
         <h2
@@ -15,103 +15,21 @@
         >
           Créer un compte
         </h2>
-        <p
-          data-design-text-token="body-md"
-          class="font-body text-body-md text-light-on-surface-variant"
-        >
-          Déjà inscrit ?
-          <a
-            routerLink="/auth/login"
-            class="font-label text-label-lg text-light-primary hover:underline"
-          >
-            Se connecter
-          </a>
-        </p>
       </div>
 
-      @if (globalError(); as errorMessage) {
-        <app-form-global-error [message]="errorMessage"></app-form-global-error>
-      }
+      <app-register-form
+        [(fullName)]="fullName"
+        [(email)]="email"
+        [(password)]="password"
+        [(confirmPassword)]="confirmPassword"
+        [loading]="loading()"
+        [globalError]="globalError()"
+        [resetTrigger]="resetTrigger()"
+        (clearError)="globalError.set(null)"
+        (submitRegister)="onSubmit($event)"
+      />
 
-      <form
-        #registerForm="ngForm"
-        (ngSubmit)="onSubmit(registerForm)"
-        novalidate
-        class="flex flex-col gap-gutter-md"
-      >
-        <app-auth-form-field
-          label="Nom complet"
-          icon="badge"
-          type="text"
-          name="fullName"
-          required
-          [ngModel]="fullName()"
-          (ngModelChange)="fullName.set($event)"
-          #fullNameCtrl="ngModel"
-          autocomplete="name"
-          placeholder="Camille Laurent"
-          errorMessage="Veuillez saisir votre nom complet."
-          [showError]="fullNameCtrl.invalid === true && (fullNameCtrl.touched || submitted())"
-        />
-
-        <app-auth-form-field
-          label="Adresse e-mail"
-          icon="mail"
-          type="email"
-          name="email"
-          required
-          email
-          [ngModel]="email()"
-          (ngModelChange)="email.set($event)"
-          #emailCtrl="ngModel"
-          autocomplete="email"
-          placeholder="camille@freshmarket.fr"
-          errorMessage="Veuillez saisir une adresse e-mail valide."
-          [showError]="emailCtrl.invalid === true && (emailCtrl.touched || submitted())"
-        />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-          <app-auth-form-field
-            label="Mot de passe"
-            icon="key"
-            type="password"
-            name="password"
-            required
-            minlength="6"
-            [ngModel]="password()"
-            (ngModelChange)="password.set($event)"
-            #passwordCtrl="ngModel"
-            autocomplete="new-password"
-            placeholder="Minimum 6 caractères"
-            errorMessage="Le mot de passe doit contenir au moins 6 caractères."
-            [showError]="passwordCtrl.invalid === true && (passwordCtrl.touched || submitted())"
-            [togglePassword]="true"
-          />
-
-          <app-auth-form-field
-            label="Confirmation"
-            icon="lock_reset"
-            type="password"
-            name="confirmPassword"
-            required
-            minlength="6"
-            [ngModel]="confirmPassword()"
-            (ngModelChange)="confirmPassword.set($event)"
-            #confirmPasswordCtrl="ngModel"
-            autocomplete="new-password"
-            placeholder="Répéter le mot de passe"
-            errorMessage="Veuillez confirmer le mot de passe."
-            [showError]="
-              confirmPasswordCtrl.invalid === true && (confirmPasswordCtrl.touched || submitted())
-            "
-            [togglePassword]="true"
-          />
-        </div>
-
-        <app-form-submit-button label="Créer mon compte" icon="person_add" [loading]="loading()" />
-      </form>
-
-      <app-auth-switch variant="to-login"></app-auth-switch>
+      <app-auth-switch variant="to-login" />
     </div>
   } @else {
     <app-auth-confirmation

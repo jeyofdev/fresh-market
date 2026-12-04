@@ -1,0 +1,10 @@
+@if (activeMessage(); as message) {
+  <span
+    [attr.id]="id() || null"
+    role="alert"
+    aria-live="polite"
+    class="font-label text-label-md text-light-error"
+  >
+    {{ message }}
+  </span>
+}

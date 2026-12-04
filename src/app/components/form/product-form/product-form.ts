@@ -1,10 +1,20 @@
 import { Component, computed, effect, input, output, signal, viewChild } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
-import { ProductCategory, ProductFormMode, StockStatus } from '@app/types/type';
+import { FormsModule, NgForm, ValidationErrors } from '@angular/forms';
+import {
+  PRODUCT_FORM_VALIDATIONS,
+  getProductFieldErrorMessage,
+} from '@app/validations/product-form.validation';
+import { ProductCategory, ProductFormField, ProductFormMode, StockStatus } from '@app/types/type';
+import { SelectField, SelectOption } from '../../ui/form/select-field/select-field';
 
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
+import { CheckboxField } from '@app/components/ui/form/checkbox-field/checkbox-field';
+import { FormResetButton } from '@app/components/button/form-reset-button/form-reset-button';
+import { FormSubmitButton } from '@app/components/button/form-submit-button/form-submit-button';
 import { Product } from '@app/model/product.model';
 import { SaveProduct } from '@app/model/save-product.model';
+import { TextField } from '../../ui/form/text-field/text-field';
+import { TextareaField } from '@app/components/ui/form/textarea-field/textarea-field';
 
 export interface ProductFormValues {
   reference: string;
@@ -30,7 +40,15 @@ export interface ProductFormValues {
 
 @Component({
   selector: 'app-product-form',
-  imports: [FormsModule],
+  imports: [
+    FormsModule,
+    TextField,
+    TextareaField,
+    SelectField,
+    CheckboxField,
+    FormResetButton,
+    FormSubmitButton,
+  ],
   templateUrl: './product-form.html',
 })
 export class ProductForm {
@@ -44,8 +62,16 @@ export class ProductForm {
 
   readonly formRef = viewChild<NgForm>('productForm');
   readonly formValues = signal<Record<string, unknown>>({});
+  readonly submitted = signal<boolean>(false);
 
   private lastHydratedKey: string | number | symbol | null | undefined = undefined;
+
+  readonly categoryOptions = computed<SelectOption[]>(() =>
+    this.categories().map((item) => ({
+      value: item.id,
+      label: item.title,
+    })),
+  );
 
   constructor() {
     effect(() => {
@@ -55,6 +81,7 @@ export class ProductForm {
       if (!product) {
         if (this.lastHydratedKey !== null) {
           this.lastHydratedKey = null;
+          this.submitted.set(false);
           this.emitValues({});
           form?.resetForm({});
         }
@@ -64,6 +91,7 @@ export class ProductForm {
       const key = product.id ?? product.slug ?? product.reference ?? product.name;
       if (form && this.lastHydratedKey !== key) {
         this.lastHydratedKey = key;
+        this.submitted.set(false);
         const values = this.toFormValues(product);
         this.emitValues({ ...values });
         queueMicrotask(() => {
@@ -76,6 +104,16 @@ export class ProductForm {
   readonly submitLabel = computed(() =>
     this.mode() === 'edit' ? 'Enregistrer les modifications' : 'Créer le produit',
   );
+
+  readonly validations = PRODUCT_FORM_VALIDATIONS;
+
+  setFieldValue(field: keyof ProductFormValues, nextValue: unknown): void {
+    const updated: Record<string, unknown> = {
+      ...this.formValues(),
+      [field]: nextValue,
+    };
+    this.emitValues(updated);
+  }
 
   onFormInput(): void {
     const form = this.formRef();
@@ -93,12 +131,17 @@ export class ProductForm {
   }
 
   onSubmit(form: NgForm): void {
+    this.submitted.set(true);
+
     if (form.invalid) {
       form.control.markAllAsTouched();
       return;
     }
 
-    const v = form.value as Record<string, unknown>;
+    const v = {
+      ...this.formValues(),
+      ...(form.value as Record<string, unknown>),
+    };
 
     const payload: SaveProduct = {
       reference: String(v['reference'] ?? '').trim(),
@@ -170,6 +213,15 @@ export class ProductForm {
       isFeatured: Boolean(p['isFeatured']),
       createdAt: rawDate.length >= 16 ? rawDate.slice(0, 16) : rawDate,
     };
+  }
+
+  onCancel(): void {
+    this.submitted.set(false);
+    this.cancel.emit();
+  }
+
+  getErrorMessage(field: ProductFormField, errors: ValidationErrors | null | undefined): string {
+    return getProductFieldErrorMessage(field, errors);
   }
 
   private parseMultiline(value: unknown): string[] {

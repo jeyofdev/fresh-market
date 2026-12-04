@@ -26,7 +26,7 @@
       <div class="flex flex-wrap items-center gap-gutter-sm">
         <button
           type="button"
-          (click)="fillDemoClient(loginForm)"
+          (click)="fillDemoClient()"
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change"
         >
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
@@ -36,7 +36,7 @@
         </button>
         <button
           type="button"
-          (click)="fillDemoAdmin(loginForm)"
+          (click)="fillDemoAdmin()"
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change"
         >
           <span class="material-symbols-outlined text-body-md" aria-hidden="true"
@@ -48,51 +48,14 @@
         </button>
       </div>
 
-      @if (globalError(); as errorMessage) {
-        <app-form-global-error [message]="errorMessage"></app-form-global-error>
-      }
-
-      <form
-        #loginForm="ngForm"
-        (ngSubmit)="onSubmit(loginForm)"
-        novalidate
-        class="flex flex-col gap-gutter-md"
-      >
-        <app-auth-form-field
-          label="Adresse e-mail"
-          icon="mail"
-          type="email"
-          name="email"
-          required
-          email
-          [ngModel]="email()"
-          (ngModelChange)="email.set($event)"
-          #emailCtrl="ngModel"
-          autocomplete="email"
-          placeholder="camille@freshmarket.fr"
-          errorMessage="Veuillez saisir une adresse e-mail valide."
-          [showError]="emailCtrl.invalid === true && (emailCtrl.touched || submitted())"
-        />
-
-        <app-auth-form-field
-          label="Mot de passe"
-          icon="key"
-          type="password"
-          name="password"
-          required
-          minlength="6"
-          [ngModel]="password()"
-          (ngModelChange)="password.set($event)"
-          #passwordCtrl="ngModel"
-          autocomplete="new-password"
-          placeholder="Minimum 6 caractères"
-          errorMessage="Le mot de passe doit contenir au moins 6 caractères."
-          [showError]="passwordCtrl.invalid === true && (passwordCtrl.touched || submitted())"
-          [togglePassword]="true"
-        />
-
-        <app-form-submit-button label="Se connecter" icon="login" [loading]="loading()" />
-      </form>
+      <app-login-form
+        [(email)]="email"
+        [(password)]="password"
+        [loading]="loading()"
+        [globalError]="globalError()"
+        (clearError)="globalError.set(null)"
+        (submitLogin)="onSubmit($event)"
+      />
 
       <app-auth-switch variant="to-register"></app-auth-switch>
     </div>

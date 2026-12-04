@@ -1,36 +1,27 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
+import { Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
 
 import { AuthCard } from '@app/components/card/auth-card/auth-card';
 import { AuthConfirmation } from '@app/components/auth/auth-confirmation/auth-confirmation';
-import { AuthFormField } from '@app/components/form/auth-form-field/auth-form-field';
 import { AuthService } from '@app/services/auth.service';
 import { AuthSwitch } from '@app/components/content/auth-switch/auth-switch';
-import { FormGlobalError } from '@app/components/error/form-global-error/form-global-error';
-import { FormSubmitButton } from '@app/components/button/form-submit-button/form-submit-button';
+import { FormsModule } from '@angular/forms';
+import { LoginCredentials } from '@app/model/login-credentials.model';
+import { LoginForm } from '@app/components/form/login-form/login-form';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-login',
-  imports: [
-    FormsModule,
-    AuthSwitch,
-    AuthCard,
-    AuthFormField,
-    FormSubmitButton,
-    AuthConfirmation,
-    FormGlobalError,
-  ],
+  imports: [FormsModule, AuthSwitch, AuthCard, AuthConfirmation, LoginForm],
   templateUrl: './login.html',
 })
 export class Login {
   private readonly authService = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
 
+  readonly formLoginRef = viewChild(LoginForm);
+
   email = signal<string>('');
   password = signal<string>('');
-  showPassword = signal<boolean>(false);
-  submitted = signal<boolean>(false);
   loading = signal<boolean>(false);
   globalError = signal<string | null>(null);
 
@@ -44,35 +35,24 @@ export class Login {
       : 'Barre de navigation adaptée : Catalogue, Panier persistant et Déconnexion.',
   );
 
-  togglePasswordVisibility(): void {
-    this.showPassword.update((visible) => !visible);
-  }
-
-  fillDemoClient(form?: NgForm): void {
+  fillDemoClient(): void {
     this.email.set('camille.laurent@freshmarket.fr');
     this.password.set('Camille123');
-    this.resetFormState(form);
+    this.resetParentFormState();
   }
 
-  fillDemoAdmin(form?: NgForm): void {
+  fillDemoAdmin(): void {
     this.email.set('alexandre.moreau@freshmarket.fr');
     this.password.set('Admin123');
-    this.resetFormState(form);
+    this.resetParentFormState();
   }
 
-  onSubmit(form: NgForm): void {
-    this.submitted.set(true);
+  onSubmit(credentials: LoginCredentials): void {
     this.globalError.set(null);
-
-    if (form.invalid) {
-      form.control.markAllAsTouched();
-      return;
-    }
-
     this.loading.set(true);
 
     this.authService
-      .login(this.email(), this.password())
+      .login(credentials.email, credentials.password)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (result) => {
@@ -88,18 +68,16 @@ export class Login {
       });
   }
 
-  onLogout(form?: NgForm): void {
+  onLogout(): void {
     this.authService.logout();
     this.email.set('');
     this.password.set('');
     this.loading.set(false);
-    this.resetFormState(form);
+    this.resetParentFormState();
   }
 
-  private resetFormState(form?: NgForm): void {
-    this.submitted.set(false);
+  private resetParentFormState(): void {
     this.globalError.set(null);
-    form?.control.markAsPristine();
-    form?.control.markAsUntouched();
+    this.formLoginRef()?.resetFormState();
   }
 }

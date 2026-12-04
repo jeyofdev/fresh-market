@@ -1,0 +1,28 @@
+<label class="flex flex-col gap-gutter-xs">
+  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+    {{ label() }}
+  </span>
+
+  <textarea
+    [id]="inputId()"
+    [attr.name]="name() || null"
+    [rows]="rows()"
+    [value]="value()"
+    [disabled]="isDisabled()"
+    [required]="required()"
+    [placeholder]="placeholder()"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+    [attr.aria-invalid]="hasError() || null"
+    [attr.aria-describedby]="hasError() ? errorId() : null"
+    class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary disabled:opacity-60"
+  ></textarea>
+
+  <app-form-errors
+    [id]="errorId()"
+    [errors]="errors()"
+    [messages]="errorMessage() ? { '*': errorMessage() } : {}"
+    [fieldLabel]="label()"
+    [show]="showError()"
+  />
+</label>

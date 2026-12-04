@@ -1,0 +1,43 @@
+@if (globalError(); as errorMessage) {
+  <app-form-global-error [message]="errorMessage" />
+}
+
+<form
+  #loginForm="ngForm"
+  (ngSubmit)="onSubmit(loginForm)"
+  novalidate
+  class="flex flex-col gap-gutter-md"
+>
+  <app-auth-form-field
+    label="Adresse e-mail"
+    icon="mail"
+    type="email"
+    name="email"
+    required
+    email
+    [(ngModel)]="email"
+    #emailCtrl="ngModel"
+    autocomplete="email"
+    placeholder="camille@freshmarket.fr"
+    errorMessage="Veuillez saisir une adresse e-mail valide."
+    [showError]="emailCtrl.invalid === true && (emailCtrl.touched || submitted())"
+  />
+
+  <app-auth-form-field
+    label="Mot de passe"
+    icon="key"
+    type="password"
+    name="password"
+    required
+    minlength="6"
+    [(ngModel)]="password"
+    #passwordCtrl="ngModel"
+    autocomplete="current-password"
+    placeholder="Minimum 6 caractères"
+    errorMessage="Le mot de passe doit contenir au moins 6 caractères."
+    [showError]="passwordCtrl.invalid === true && (passwordCtrl.touched || submitted())"
+    [togglePassword]="true"
+  />
+
+  <app-form-submit-button label="Se connecter" icon="login" [loading]="loading()" />
+</form>

@@ -5,119 +5,80 @@
   novalidate
   class="flex flex-col gap-gutter-md"
 >
-  <label class="flex flex-col gap-gutter-xs">
-    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
-      Nom de la catégorie
-    </span>
-    <input
-      id="cat-name-input"
-      name="title"
-      type="text"
-      [ngModel]="title()"
-      (ngModelChange)="title.set($event)"
-      required
-      placeholder="Ex. Herbes aromatiques"
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
-    />
-    @if (showTitleError()) {
-      <span id="cat-error" role="alert" class="font-label text-label-md text-light-error">
-        Veuillez saisir un nom de catégorie.
-      </span>
-    }
-  </label>
+  <app-text-field
+    id="cat-name-input"
+    name="title"
+    label="Nom de la catégorie"
+    placeholder="Ex. Herbes aromatiques"
+    [required]="!!validations.title.required"
+    [attr.minlength]="validations.title.minLength ?? null"
+    [attr.maxlength]="validations.title.maxLength ?? null"
+    [ngModel]="title()"
+    (ngModelChange)="title.set($event)"
+    #titleCtrl="ngModel"
+    [errors]="titleCtrl.errors"
+    [showError]="submitted() || !!titleCtrl.touched"
+    [errorMessage]="getErrorMessage('title', titleCtrl.errors)"
+  />
 
-  <label class="flex flex-col gap-gutter-xs">
-    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
-      Description courte
-    </span>
-    <textarea
-      id="cat-desc-input"
-      name="subtitle"
-      rows="2"
-      [ngModel]="subtitle()"
-      (ngModelChange)="subtitle.set($event)"
-      placeholder="Ex. Basilic, coriandre, menthe fraîche..."
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
-    ></textarea>
-  </label>
-
-  <label class="flex flex-col gap-gutter-xs">
-    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
-      Visuel (URL)
-    </span>
-    <input
-      id="cat-image-input"
-      name="imageSrc"
-      type="url"
-      [ngModel]="imageSrc()"
-      (ngModelChange)="imageSrc.set($event)"
-      placeholder="https://example.com/category.jpg"
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
-    />
-  </label>
+  <app-text-field
+    id="cat-image-input"
+    name="imageSrc"
+    type="url"
+    label="Visuel (URL)"
+    placeholder="https://example.com/category.jpg"
+    [attr.pattern]="validations.imageSrc.pattern ?? null"
+    [ngModel]="imageSrc()"
+    (ngModelChange)="imageSrc.set($event)"
+    #imageSrcCtrl="ngModel"
+    [errors]="imageSrcCtrl.errors"
+    [showError]="submitted() || !!imageSrcCtrl.touched"
+    [errorMessage]="getErrorMessage('imageSrc', imageSrcCtrl.errors)"
+  />
 
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-    <label class="flex flex-col gap-gutter-xs">
-      <span
-        data-design-text-token="label-md"
-        class="font-label text-label-md text-light-on-surface"
-      >
-        Texte alternatif
-      </span>
-      <input
-        id="cat-image-alt-input"
-        name="imageAlt"
-        type="text"
-        [ngModel]="imageAlt()"
-        (ngModelChange)="imageAlt.set($event)"
-        placeholder="Ex. Herbes fraîches"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
-      />
-    </label>
+    <app-text-field
+      id="cat-image-alt-input"
+      name="imageAlt"
+      type="text"
+      label="Texte alternatif"
+      placeholder="Ex. Herbes fraîches"
+      [attr.maxlength]="validations.imageAlt.maxLength ?? null"
+      [ngModel]="imageAlt()"
+      (ngModelChange)="imageAlt.set($event)"
+      #imageAltCtrl="ngModel"
+      [errors]="imageAltCtrl.errors"
+      [showError]="submitted() || !!imageAltCtrl.touched"
+      [errorMessage]="getErrorMessage('imageAlt', imageAltCtrl.errors)"
+    />
 
-    <label class="flex flex-col gap-gutter-xs">
-      <span
-        data-design-text-token="label-md"
-        class="font-label text-label-md text-light-on-surface"
-      >
-        Source Stitch (optionnel)
-      </span>
-      <input
-        id="cat-stitch-src-input"
-        name="stitchSrc"
-        type="text"
-        [ngModel]="stitchSrc()"
-        (ngModelChange)="stitchSrc.set($event)"
-        placeholder="Référence ou URL Stitch"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary"
-      />
-    </label>
+    <app-text-field
+      id="cat-stitch-src-input"
+      name="stitchSrc"
+      type="text"
+      label="Source Stitch (optionnel)"
+      placeholder="Référence ou URL Stitch"
+      [attr.maxlength]="validations.stitchSrc.maxLength ?? null"
+      [ngModel]="stitchSrc()"
+      (ngModelChange)="stitchSrc.set($event)"
+      #stitchSrcCtrl="ngModel"
+      [errors]="stitchSrcCtrl.errors"
+      [showError]="submitted() || !!stitchSrcCtrl.touched"
+      [errorMessage]="getErrorMessage('stitchSrc', stitchSrcCtrl.errors)"
+    />
   </div>
 
   <div class="flex items-center gap-gutter-sm pt-gutter-xs">
     @if (isEditing()) {
-      <button
-        id="cat-cancel-btn"
-        type="button"
-        (click)="onCancel()"
-        class="flex-1 px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low"
-      >
-        Annuler
-      </button>
+      <app-form-reset-button label="Annuler" class="flex-1" (cancelled)="onCancel()" />
     }
 
-    <button
+    <app-form-submit-button
       id="cat-submit-btn"
-      data-component-id="button-with-icon"
-      data-component-type="button"
-      data-component-variant="with-icon"
-      type="submit"
-      class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
-    >
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">{{
-        submitIcon()
-      }}</span>
-      <span id="cat-submit-label" data-design-text-token="label-lg">{{ submitLabel() }}</span>
-    </button>
+      labelId="cat-submit-label"
+      variant="with-icon"
+      [icon]="submitIcon()"
+      [label]="submitLabel()"
+    />
   </div>
 </form>

@@ -1,0 +1,77 @@
+@if (localError() || globalError(); as errorMessage) {
+  <app-form-global-error [message]="errorMessage" />
+}
+
+<form
+  #registerForm="ngForm"
+  (ngSubmit)="onSubmit(registerForm)"
+  novalidate
+  class="flex flex-col gap-gutter-md"
+>
+  <app-auth-form-field
+    label="Nom complet"
+    icon="badge"
+    type="text"
+    name="fullName"
+    required
+    [(ngModel)]="fullName"
+    #fullNameCtrl="ngModel"
+    autocomplete="name"
+    placeholder="Camille Laurent"
+    errorMessage="Veuillez saisir votre nom complet."
+    [showError]="fullNameCtrl.invalid === true && (fullNameCtrl.touched || submitted())"
+  />
+
+  <app-auth-form-field
+    label="Adresse e-mail"
+    icon="mail"
+    type="email"
+    name="email"
+    required
+    email
+    [(ngModel)]="email"
+    #emailCtrl="ngModel"
+    autocomplete="email"
+    placeholder="camille@freshmarket.fr"
+    errorMessage="Veuillez saisir une adresse e-mail valide."
+    [showError]="emailCtrl.invalid === true && (emailCtrl.touched || submitted())"
+  />
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+    <app-auth-form-field
+      label="Mot de passe"
+      icon="key"
+      type="password"
+      name="password"
+      required
+      minlength="6"
+      [(ngModel)]="password"
+      #passwordCtrl="ngModel"
+      autocomplete="new-password"
+      placeholder="Minimum 6 caractères"
+      errorMessage="Le mot de passe doit contenir au moins 6 caractères."
+      [showError]="passwordCtrl.invalid === true && (passwordCtrl.touched || submitted())"
+      [togglePassword]="true"
+    />
+
+    <app-auth-form-field
+      label="Confirmation"
+      icon="lock_reset"
+      type="password"
+      name="confirmPassword"
+      required
+      minlength="6"
+      [(ngModel)]="confirmPassword"
+      #confirmPasswordCtrl="ngModel"
+      autocomplete="new-password"
+      placeholder="Répéter le mot de passe"
+      errorMessage="Veuillez confirmer le mot de passe."
+      [showError]="
+        confirmPasswordCtrl.invalid === true && (confirmPasswordCtrl.touched || submitted())
+      "
+      [togglePassword]="true"
+    />
+  </div>
+
+  <app-form-submit-button label="Créer mon compte" icon="person_add" [loading]="loading()" />
+</form>

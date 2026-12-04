@@ -1,12 +1,20 @@
+import {
+  CATEGORY_FORM_VALIDATIONS,
+  getCategoryFieldErrorMessage,
+} from '@app/validations/category-form.validation';
 import { Component, computed, effect, input, output, signal } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormsModule, NgForm, ValidationErrors } from '@angular/forms';
 
+import { CategoryFormField } from '@app/types/type';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
+import { FormResetButton } from '@app/components/button/form-reset-button/form-reset-button';
+import { FormSubmitButton } from '@app/components/button/form-submit-button/form-submit-button';
 import { SaveCategory } from '@app/model/save-category';
+import { TextField } from '@app/components/ui/form/text-field/text-field';
 
 @Component({
   selector: 'app-category-form',
-  imports: [FormsModule],
+  imports: [FormsModule, TextField, FormResetButton, FormSubmitButton],
   templateUrl: './category-form.html',
 })
 export class CategoryForm {
@@ -43,7 +51,7 @@ export class CategoryForm {
 
   readonly isEditing = computed(() => {
     const id = this.editingCategory()?.id;
-    return typeof id === 'string' && id.trim().length > 0;
+    return typeof id === 'string' && id.trim().length > 0 && !id.startsWith('prefill-cat-');
   });
 
   readonly formTitle = computed(() =>
@@ -56,10 +64,11 @@ export class CategoryForm {
 
   readonly submitIcon = computed(() => (this.isEditing() ? 'check' : 'add'));
 
-  readonly showTitleError = computed(() => this.submitted() && this.title().trim().length === 0);
+  readonly validations = CATEGORY_FORM_VALIDATIONS;
 
   onSubmit(form: NgForm): void {
     this.submitted.set(true);
+    form.control.markAllAsTouched();
 
     const trimmedTitle = this.title().trim();
     const trimmedSubtitle = this.subtitle().trim();
@@ -67,7 +76,7 @@ export class CategoryForm {
     const trimmedImageAlt = this.imageAlt().trim() || trimmedTitle;
     const trimmedStitchSrc = this.stitchSrc().trim();
 
-    if (!trimmedTitle || form.invalid) {
+    if (form.invalid || !trimmedTitle) {
       return;
     }
 
@@ -82,22 +91,22 @@ export class CategoryForm {
     this.saveCategory.emit(payload);
 
     if (!this.isEditing()) {
-      this.resetForm(form);
+      this.resetFields(form);
     }
   }
 
   onCancel(): void {
-    this.submitted.set(false);
     this.title.set('');
     this.subtitle.set('');
     this.imageSrc.set('');
     this.imageAlt.set('');
     this.stitchSrc.set('');
+    this.submitted.set(false);
     this.lastEditingId = null;
     this.cancelEdit.emit();
   }
 
-  private resetForm(form: NgForm): void {
+  private resetFields(form: NgForm): void {
     this.title.set('');
     this.subtitle.set('');
     this.imageSrc.set('');
@@ -111,5 +120,9 @@ export class CategoryForm {
       imageAlt: '',
       stitchSrc: '',
     });
+  }
+
+  getErrorMessage(field: CategoryFormField, errors: ValidationErrors | null | undefined): string {
+    return getCategoryFieldErrorMessage(field, errors);
   }
 }

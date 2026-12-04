@@ -7,337 +7,248 @@
   class="flex flex-col gap-gutter-md"
 >
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-    <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Référence</span>
+    <app-text-field
+      id="prod-reference-input"
+      name="reference"
+      label="Référence"
+      placeholder="PRD-001"
+      [required]="!!validations.reference.required"
+      [ngModel]="formValues()['reference']"
+      (ngModelChange)="setFieldValue('reference', $event)"
+      #reference="ngModel"
+      [errors]="reference.errors"
+      [showError]="submitted() || !!reference.touched"
+      [errorMessage]="getErrorMessage('reference', reference.errors)"
+    />
 
-      <input
-        type="text"
-        name="reference"
-        [ngModel]="formValues()['reference']"
-        required
-        #reference="ngModel"
-        placeholder="PRD-001"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      />
-
-      @if (reference.touched && reference.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error">
-          La référence est requise.
-        </span>
-      }
-    </label>
-
-    <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Nom du produit</span>
-
-      <input
-        type="text"
-        name="name"
-        [ngModel]="formValues()['name']"
-        required
-        minlength="2"
-        #name="ngModel"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      />
-
-      @if (name.touched && name.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error">
-          Le nom du produit est requis.
-        </span>
-      }
-    </label>
+    <app-text-field
+      id="prod-name-input"
+      name="name"
+      label="Nom du produit"
+      [required]="!!validations.name.required"
+      [attr.minlength]="validations.name.minLength ?? null"
+      [ngModel]="formValues()['name']"
+      (ngModelChange)="setFieldValue('name', $event)"
+      #name="ngModel"
+      [errors]="name.errors"
+      [showError]="submitted() || !!name.touched"
+      [errorMessage]="getErrorMessage('name', name.errors)"
+    />
   </div>
 
-  <!-- Nom et catégorie -->
   <div class="grid grid-cols-1 sm:grid-cols-1 gap-gutter-md">
-    <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Catégorie</span>
-
-      <select
-        name="category"
-        [ngModel]="formValues()['category']"
-        required
-        #category="ngModel"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      >
-        <option value="" disabled>Sélectionner une catégorie</option>
-
-        @for (item of categories(); track item.id) {
-          <option [value]="item.id">
-            {{ item.title }}
-          </option>
-        }
-      </select>
-
-      @if (category.touched && category.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error">
-          La catégorie est requise.
-        </span>
-      }
-    </label>
+    <app-select-field
+      id="prod-category-select"
+      name="category"
+      label="Catégorie"
+      placeholder="Sélectionner une catégorie"
+      [options]="categoryOptions()"
+      [required]="!!validations.category.required"
+      [ngModel]="formValues()['category']"
+      (ngModelChange)="setFieldValue('category', $event)"
+      #category="ngModel"
+      [errors]="category.errors"
+      [showError]="submitted() || !!category.touched"
+      [errorMessage]="getErrorMessage('category', category.errors)"
+    />
   </div>
 
-  <!-- Prix, unité et stock -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-    <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Prix (€)</span>
+    <app-text-field
+      id="prod-price-input"
+      name="price"
+      type="number"
+      label="Prix (€)"
+      [required]="!!validations.price.required"
+      [attr.min]="validations.price.min ?? null"
+      [attr.step]="validations.price.step ?? null"
+      [ngModel]="formValues()['price']"
+      (ngModelChange)="setFieldValue('price', $event)"
+      #price="ngModel"
+      [errors]="price.errors"
+      [showError]="submitted() || !!price.touched"
+      [errorMessage]="getErrorMessage('price', price.errors)"
+    />
 
-      <input
-        type="number"
-        name="price"
-        [ngModel]="formValues()['price']"
-        required
-        min="0.1"
-        step="0.1"
-        #price="ngModel"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      />
+    <app-text-field
+      id="prod-unit-input"
+      name="unit"
+      type="text"
+      label="Unité de vente"
+      placeholder="kg, pièce, litre..."
+      [required]="!!validations.unit.required"
+      [ngModel]="formValues()['unit']"
+      (ngModelChange)="setFieldValue('unit', $event)"
+      #unit="ngModel"
+      [errors]="unit.errors"
+      [showError]="submitted() || !!unit.touched"
+      [errorMessage]="getErrorMessage('unit', unit.errors)"
+    />
 
-      @if (price.touched && price.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error"> Prix invalide. </span>
-      }
-    </label>
-
-    <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Unité de vente</span>
-
-      <input
-        type="text"
-        name="unit"
-        [ngModel]="formValues()['unit']"
-        required
-        #unit="ngModel"
-        placeholder="kg, pièce, litre..."
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      />
-
-      @if (unit.touched && unit.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error">
-          L'unité est requise.
-        </span>
-      }
-    </label>
-
-    <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Quantité en stock</span>
-
-      <input
-        type="number"
-        name="stock"
-        [ngModel]="formValues()['stock']"
-        required
-        min="0"
-        step="1"
-        #stock="ngModel"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      />
-
-      @if (stock.touched && stock.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error">
-          Stock requis (≥ 0).
-        </span>
-      }
-    </label>
+    <app-text-field
+      id="prod-stock-input"
+      name="stock"
+      type="number"
+      label="Quantité en stock"
+      [required]="!!validations.stock.required"
+      [attr.min]="validations.stock.min ?? null"
+      [attr.step]="validations.stock.step ?? null"
+      [ngModel]="formValues()['stock']"
+      (ngModelChange)="setFieldValue('stock', $event)"
+      #stock="ngModel"
+      [errors]="stock.errors"
+      [showError]="submitted() || !!stock.touched"
+      [errorMessage]="getErrorMessage('stock', stock.errors)"
+    />
   </div>
 
-  <!-- Image principale -->
-  <label class="flex flex-col gap-gutter-xs">
-    <span class="font-label text-label-lg text-light-on-surface">Visuel du produit</span>
+  <app-text-field
+    id="prod-image-input"
+    name="image"
+    type="url"
+    label="Visuel du produit"
+    placeholder="https://example.com/product.jpg"
+    [required]="!!validations.image.required"
+    [attr.pattern]="validations.image.pattern ?? null"
+    [ngModel]="formValues()['image']"
+    (ngModelChange)="setFieldValue('image', $event)"
+    #image="ngModel"
+    [errors]="image.errors"
+    [showError]="submitted() || !!image.touched"
+    [errorMessage]="getErrorMessage('image', image.errors)"
+  />
 
-    <input
-      type="url"
-      name="image"
-      [ngModel]="formValues()['image']"
-      required
-      #image="ngModel"
-      placeholder="https://example.com/product.jpg"
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-    />
+  <app-text-field
+    id="prod-short-description-input"
+    name="shortDescription"
+    type="text"
+    label="Description courte"
+    [required]="!!validations.shortDescription.required"
+    [attr.maxlength]="validations.shortDescription.maxLength ?? null"
+    [ngModel]="formValues()['shortDescription']"
+    (ngModelChange)="setFieldValue('shortDescription', $event)"
+    #shortDescription="ngModel"
+    [errors]="shortDescription.errors"
+    [showError]="submitted() || !!shortDescription.touched"
+    [errorMessage]="getErrorMessage('shortDescription', shortDescription.errors)"
+  />
 
-    @if (image.touched && image.invalid) {
-      <span role="alert" class="font-label text-label-md text-light-error">
-        Une URL d'image valide est requise.
-      </span>
-    }
-  </label>
+  <app-textarea-field
+    id="prod-description-input"
+    name="description"
+    label="Description"
+    [required]="!!validations.description.required"
+    [attr.minlength]="validations.description.minLength ?? null"
+    [rows]="4"
+    [ngModel]="formValues()['description']"
+    (ngModelChange)="setFieldValue('description', $event)"
+    #description="ngModel"
+    [errors]="description.errors"
+    [showError]="submitted() || !!description.touched"
+    [errorMessage]="getErrorMessage('description', description.errors)"
+  />
 
-  <!-- Description courte -->
-  <label class="flex flex-col gap-gutter-xs">
-    <span class="font-label text-label-lg text-light-on-surface">Description courte</span>
-
-    <input
-      type="text"
-      name="shortDescription"
-      [ngModel]="formValues()['shortDescription']"
-      required
-      maxlength="160"
-      #shortDescription="ngModel"
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-    />
-
-    @if (shortDescription.touched && shortDescription.invalid) {
-      <span role="alert" class="font-label text-label-md text-light-error">
-        La description courte est requise.
-      </span>
-    }
-  </label>
-
-  <!-- Description complète -->
-  <label class="flex flex-col gap-gutter-xs">
-    <span class="font-label text-label-lg text-light-on-surface">Description</span>
-
-    <textarea
-      name="description"
-      [ngModel]="formValues()['description']"
-      required
-      minlength="10"
-      rows="3"
-      #description="ngModel"
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-    ></textarea>
-
-    @if (description.touched && description.invalid) {
-      <span role="alert" class="font-label text-label-md text-light-error">
-        La description est requise.
-      </span>
-    }
-  </label>
-
-  <!-- Origine, conservation et conditionnement -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-    <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Origine</span>
+    <app-text-field
+      id="prod-origin-input"
+      name="origin"
+      type="text"
+      label="Origine"
+      [required]="!!validations.origin.required"
+      [ngModel]="formValues()['origin']"
+      (ngModelChange)="setFieldValue('origin', $event)"
+      #origin="ngModel"
+      [errors]="origin.errors"
+      [showError]="submitted() || !!origin.touched"
+      [errorMessage]="getErrorMessage('origin', origin.errors)"
+    />
 
-      <input
-        type="text"
-        name="origin"
-        [ngModel]="formValues()['origin']"
-        required
-        #origin="ngModel"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      />
+    <app-text-field
+      id="prod-conservation-input"
+      name="conservation"
+      type="text"
+      label="Conservation"
+      [required]="!!validations.conservation.required"
+      [ngModel]="formValues()['conservation']"
+      (ngModelChange)="setFieldValue('conservation', $event)"
+      #conservation="ngModel"
+      [errors]="conservation.errors"
+      [showError]="submitted() || !!conservation.touched"
+      [errorMessage]="getErrorMessage('conservation', conservation.errors)"
+    />
 
-      @if (origin.touched && origin.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error">
-          L'origine est requise.
-        </span>
-      }
-    </label>
-
-    <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Conservation</span>
-
-      <input
-        type="text"
-        name="conservation"
-        [ngModel]="formValues()['conservation']"
-        required
-        #conservation="ngModel"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      />
-
-      @if (conservation.touched && conservation.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error">
-          La conservation est requise.
-        </span>
-      }
-    </label>
-
-    <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Conditionnement</span>
-
-      <input
-        type="text"
-        name="packaging"
-        [ngModel]="formValues()['packaging']"
-        required
-        #packaging="ngModel"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      />
-
-      @if (packaging.touched && packaging.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error">
-          Le conditionnement est requis.
-        </span>
-      }
-    </label>
+    <app-text-field
+      id="prod-packaging-input"
+      name="packaging"
+      type="text"
+      label="Conditionnement"
+      [required]="!!validations.packaging.required"
+      [ngModel]="formValues()['packaging']"
+      (ngModelChange)="setFieldValue('packaging', $event)"
+      #packaging="ngModel"
+      [errors]="packaging.errors"
+      [showError]="submitted() || !!packaging.touched"
+      [errorMessage]="getErrorMessage('packaging', packaging.errors)"
+    />
   </div>
 
-  <!-- Tags -->
-  <label class="flex flex-col gap-gutter-xs">
-    <span class="font-label text-label-lg text-light-on-surface">Tags</span>
+  <app-text-field
+    id="prod-tags-input"
+    name="tags"
+    type="text"
+    label="Tags"
+    placeholder="bio, local, frais (séparés par des virgules)"
+    [ngModel]="formValues()['tags']"
+    (ngModelChange)="setFieldValue('tags', $event)"
+    #tags="ngModel"
+    [errors]="tags.errors"
+    [showError]="submitted() || !!tags.touched"
+    [errorMessage]="getErrorMessage('tags', tags.errors)"
+  />
 
-    <input
-      type="text"
-      name="tags"
-      [ngModel]="formValues()['tags']"
-      placeholder="bio, local, frais (séparés par des virgules)"
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-    />
-  </label>
-
-  <!-- Options -->
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-    <label class="flex items-center gap-gutter-sm">
-      <input
-        type="checkbox"
-        name="isOrganic"
-        [ngModel]="formValues()['isOrganic']"
-        class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary"
-      />
-      <span class="font-label text-label-lg text-light-on-surface"> Produit biologique </span>
-    </label>
-
-    <label class="flex items-center gap-gutter-sm">
-      <input
-        type="checkbox"
-        name="isFeatured"
-        [ngModel]="formValues()['isFeatured']"
-        class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary"
-      />
-      <span class="font-label text-label-lg text-light-on-surface"> Produit mis en avant </span>
-    </label>
-  </div>
-
-  <!-- Date de création -->
-  <label class="flex flex-col gap-gutter-xs">
-    <span class="font-label text-label-lg text-light-on-surface">Date de création</span>
-
-    <input
-      type="datetime-local"
-      name="createdAt"
-      [ngModel]="formValues()['createdAt']"
-      required
-      #createdAt="ngModel"
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
+    <app-checkbox-field
+      id="prod-organic-checkbox"
+      name="isOrganic"
+      label="Produit biologique"
+      [ngModel]="formValues()['isOrganic']"
+      (ngModelChange)="setFieldValue('isOrganic', $event)"
     />
 
-    @if (createdAt.touched && createdAt.invalid) {
-      <span role="alert" class="font-label text-label-md text-light-error">
-        La date de création est requise.
-      </span>
-    }
-  </label>
+    <app-checkbox-field
+      id="prod-featured-checkbox"
+      name="isFeatured"
+      label="Produit mis en avant"
+      [ngModel]="formValues()['isFeatured']"
+      (ngModelChange)="setFieldValue('isFeatured', $event)"
+    />
+  </div>
+
+  <app-text-field
+    id="prod-created-at-input"
+    name="createdAt"
+    type="date"
+    label="Date de création"
+    [required]="!!validations.createdAt.required"
+    [ngModel]="formValues()['createdAt']"
+    (ngModelChange)="setFieldValue('createdAt', $event)"
+    #createdAt="ngModel"
+    [errors]="createdAt.errors"
+    [showError]="submitted() || !!createdAt.touched"
+    [errorMessage]="getErrorMessage('createdAt', createdAt.errors)"
+  />
 
   <div
     class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-gutter-sm"
   >
-    <button
-      type="button"
-      (click)="cancel.emit()"
-      class="px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant"
-    >
-      Annuler
-    </button>
+    <app-form-reset-button label="Annuler" class="flex-1" (cancelled)="onCancel()" />
 
-    <button
-      type="submit"
-      [disabled]="productForm.invalid"
-      class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary disabled:opacity-50"
-    >
-      <span class="material-symbols-outlined" aria-hidden="true">save</span>
-
-      <span class="font-label text-label-lg">{{ submitLabel() }}</span>
-    </button>
+    <app-form-submit-button
+      labelId="prod-submit-label"
+      variant="with-icon"
+      icon="save"
+      [label]="submitLabel()"
+      [disabled]="productForm.invalid ?? true"
+    />
   </div>
 </form>

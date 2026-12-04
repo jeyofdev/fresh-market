@@ -1,11 +1,11 @@
 <button
-  data-component-id="button-primary"
+  [attr.data-component-id]="componentId()"
   data-component-type="button"
-  data-component-variant="primary"
+  [attr.data-component-variant]="componentVariant()"
   type="submit"
   [disabled]="disabled() || loading()"
   [attr.aria-busy]="loading() ? 'true' : null"
-  class="mt-gutter-sm w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
+  [class]="buttonClasses()"
 >
   @if (loading()) {
     <span class="material-symbols-outlined text-title-md animate-spin" aria-hidden="true">

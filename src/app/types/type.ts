@@ -1,3 +1,4 @@
+import { TextField } from '../components/ui/form/text-field/text-field';
 export type ProductCategory = 'fruits' | 'legumes' | 'epices' | (string & {});
 
 export type StockStatus = 'in-stock' | 'low-stock' | 'out-of-stock';
@@ -23,3 +24,27 @@ export type ProductStatVariant = 'default' | 'warning';
 export type AdminTab = 'products' | 'categories';
 
 export type ProductFormMode = 'create' | 'edit';
+
+export type TextFieldType = 'text' | 'url' | 'email' | 'number' | 'password' | 'search' | 'date';
+
+export type FormSubmitButtonVariant = 'default' | 'with-icon';
+
+export type FieldErrorMessages = Record<string, string>;
+
+export type ProductFormField =
+  | 'reference'
+  | 'name'
+  | 'category'
+  | 'price'
+  | 'unit'
+  | 'stock'
+  | 'image'
+  | 'shortDescription'
+  | 'description'
+  | 'origin'
+  | 'conservation'
+  | 'packaging'
+  | 'tags'
+  | 'createdAt';
+
+export type CategoryFormField = 'title' | 'imageSrc' | 'imageAlt' | 'stitchSrc';

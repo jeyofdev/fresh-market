@@ -506,13 +506,65 @@
       ],
       "createdAt": "2026-11-20",
       "id": "iovmecnAneA"
+    },
+    {
+      "reference": "FM-204",
+      "slug": "",
+      "name": "Tomates du coin",
+      "category": "fruits",
+      "description": "Variétés anciennes cultivées sans pesticides de synthèse, idéales en salade ou en coulis maison.",
+      "shortDescription": "Tomates savoureuses cueillies à maturité.",
+      "price": 3,
+      "unit": "kg",
+      "stock": 25,
+      "stockStatus": "",
+      "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+      "images": [],
+      "isOrganic": true,
+      "isFeatured": false,
+      "origin": "Nouvelle-Aquitaine, France",
+      "conservation": "À conserver à température ambiante, hors réfrigérateur.",
+      "packaging": "Barquette kraft 1 kg",
+      "tags": [
+        "bio",
+        "saison",
+        "local"
+      ],
+      "createdAt": "2026-12-04T15:42",
+      "id": "f9r1riT0Zeo"
+    },
+    {
+      "reference": "FM-204",
+      "slug": "",
+      "name": "Tomates du coin",
+      "category": "fruits",
+      "description": "Variétés anciennes cultivées sans pesticides de synthèse, idéales en salade ou en coulis maison.",
+      "shortDescription": "Tomates savoureuses cueillies à maturité.",
+      "price": 3,
+      "unit": "kg",
+      "stock": 5,
+      "stockStatus": "",
+      "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+      "images": [],
+      "isOrganic": true,
+      "isFeatured": false,
+      "origin": "Nouvelle-Aquitaine, France",
+      "conservation": "À conserver à température ambiante, hors réfrigérateur.",
+      "packaging": "Barquette kraft 1 kg",
+      "tags": [
+        "bio",
+        "saison",
+        "local"
+      ],
+      "createdAt": "2026-12-04T15:42",
+      "id": "PtNN4r1QOyc"
     }
   ],
   "categories": [
     {
       "id": "fruits",
       "title": "Fruits de saison",
-      "subtitle": "Mangues, fraises & vergers",
+      "subtitle": "La mangue c'est la vie",
       "imageSrc": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=900&auto=format&fit=crop&q=85",
       "imageAlt": "Fruits de saison",
       "stitchSrc": ""
@@ -577,26 +629,23 @@
       "password": "123456",
       "role": "USER",
       "id": "8t5_4hcSdXo"
+    },
+    {
+      "fullName": "gyhg",
+      "email": "ytgy@test.fr",
+      "password": "12345678",
+      "role": "USER",
+      "id": "1JJkV_fPz8k"
     }
   ],
   "carts": [
     {
       "id": "cart-001",
       "userId": "y1r8dHYBaL8",
-      "items": [
-        "prod-002",
-        "prod-002",
-        "prod-002",
-        "prod-006",
-        "prod-006",
-        "prod-006",
-        "prod-006",
-        "prod-006",
-        "prod-001"
-      ],
+      "items": [],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-04T06:36:32"
+      "updatedAt": "2026-12-04T15:41:51"
     },
     {
       "id": "cart-002",
@@ -729,6 +778,108 @@
       },
       "createdAt": "2026-12-03T20:01:44.969Z",
       "id": "J4BBhO4s8bY"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-006",
+          "title": "Tomates Cœur de Bœuf",
+          "quantity": 5,
+          "unitPrice": 3.4
+        },
+        {
+          "productId": "prod-001",
+          "title": "Mangues Kent Bio",
+          "quantity": 4,
+          "unitPrice": 4.9
+        },
+        {
+          "productId": "prod-003",
+          "title": "Pommes Gala",
+          "quantity": 1,
+          "unitPrice": 2.8
+        }
+      ],
+      "subtotal": 39.4,
+      "deliveryFee": 0,
+      "total": 39.4,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UitJz9XEmYHzXn3tgk71Smc",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-04T10:02:32.400Z",
+      "id": "DecGx654L0Y"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-017",
+          "title": "Huile d'Olive Vierge Extra",
+          "quantity": 1,
+          "unitPrice": 12.9
+        },
+        {
+          "productId": "prod-015",
+          "title": "Miel de Fleurs Sauvages",
+          "quantity": 1,
+          "unitPrice": 8.9
+        },
+        {
+          "productId": "prod-006",
+          "title": "Tomates Cœur de Bœuf",
+          "quantity": 4,
+          "unitPrice": 3.4
+        }
+      ],
+      "subtotal": 35.4,
+      "deliveryFee": 0,
+      "total": 35.4,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UiwQr9XEmYHzXn3Rrjc7KHi",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-04T13:21:49.397Z",
+      "id": "RXRHYh7aHao"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-002",
+          "title": "Fraises Gariguette",
+          "quantity": 7,
+          "unitPrice": 5.2
+        },
+        {
+          "productId": "prod-003",
+          "title": "Pommes Gala",
+          "quantity": 1,
+          "unitPrice": 2.8
+        }
+      ],
+      "subtotal": 39.199999999999996,
+      "deliveryFee": 0,
+      "total": 39.199999999999996,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UiycM9XEmYHzXn3IsMYCeA4",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-04T15:41:51.020Z",
+      "id": "Gncj1w43XNg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

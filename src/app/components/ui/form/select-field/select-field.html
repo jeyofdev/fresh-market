@@ -1,0 +1,34 @@
+<label class="flex flex-col gap-gutter-xs">
+  <span class="font-label text-label-lg text-light-on-surface">
+    {{ label() }}
+  </span>
+
+  <select
+    [id]="id()"
+    [name]="name()"
+    [value]="value()"
+    [required]="required()"
+    [disabled]="isDisabled()"
+    (change)="onSelectionChange($event)"
+    (blur)="onBlur()"
+    [attr.aria-invalid]="hasError() || null"
+    [attr.aria-describedby]="hasError() ? errorId() : null"
+    class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary disabled:opacity-60 disabled:pointer-events-none"
+  >
+    <option value="" disabled>{{ placeholder() }}</option>
+
+    @for (option of options(); track option.value) {
+      <option [value]="option.value" [disabled]="option.disabled ?? false">
+        {{ option.label }}
+      </option>
+    }
+  </select>
+
+  <app-form-errors
+    [id]="errorId()"
+    [errors]="errors()"
+    [messages]="errorMessage() ? { '*': errorMessage() } : {}"
+    [fieldLabel]="label()"
+    [show]="showError()"
+  />
+</label>
