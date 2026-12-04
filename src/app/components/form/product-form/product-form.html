@@ -28,29 +28,6 @@
     </label>
 
     <label class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-lg text-light-on-surface">Slug</span>
-
-      <input
-        type="text"
-        name="slug"
-        [ngModel]="formValues()['slug']"
-        required
-        #slug="ngModel"
-        placeholder="mangues-kent-bio"
-        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-      />
-
-      @if (slug.touched && slug.invalid) {
-        <span role="alert" class="font-label text-label-md text-light-error">
-          Le slug est requis.
-        </span>
-      }
-    </label>
-  </div>
-
-  <!-- Nom et catégorie -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-    <label class="flex flex-col gap-gutter-xs">
       <span class="font-label text-label-lg text-light-on-surface">Nom du produit</span>
 
       <input
@@ -69,7 +46,10 @@
         </span>
       }
     </label>
+  </div>
 
+  <!-- Nom et catégorie -->
+  <div class="grid grid-cols-1 sm:grid-cols-1 gap-gutter-md">
     <label class="flex flex-col gap-gutter-xs">
       <span class="font-label text-label-lg text-light-on-surface">Catégorie</span>
 
@@ -160,30 +140,6 @@
     </label>
   </div>
 
-  <!-- Statut du stock -->
-  <label class="flex flex-col gap-gutter-xs">
-    <span class="font-label text-label-lg text-light-on-surface">Statut du stock</span>
-
-    <select
-      name="stockStatus"
-      [ngModel]="formValues()['stockStatus']"
-      required
-      #stockStatus="ngModel"
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-    >
-      <option value="" disabled>Sélectionner un statut</option>
-      <option value="IN_STOCK">En stock</option>
-      <option value="LOW_STOCK">Stock faible</option>
-      <option value="OUT_OF_STOCK">Rupture de stock</option>
-    </select>
-
-    @if (stockStatus.touched && stockStatus.invalid) {
-      <span role="alert" class="font-label text-label-md text-light-error">
-        Le statut du stock est requis.
-      </span>
-    }
-  </label>
-
   <!-- Image principale -->
   <label class="flex flex-col gap-gutter-xs">
     <span class="font-label text-label-lg text-light-on-surface">Visuel du produit</span>
@@ -203,19 +159,6 @@
         Une URL d'image valide est requise.
       </span>
     }
-  </label>
-
-  <!-- Images supplémentaires -->
-  <label class="flex flex-col gap-gutter-xs">
-    <span class="font-label text-label-lg text-light-on-surface">Images supplémentaires</span>
-
-    <textarea
-      name="images"
-      [ngModel]="formValues()['images']"
-      rows="3"
-      placeholder="Une URL par ligne"
-      class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm"
-    ></textarea>
   </label>
 
   <!-- Description courte -->
