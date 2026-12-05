@@ -8,9 +8,7 @@
   <div
     class="p-gutter-lg border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"
   >
-    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">
-      Liste des produits
-    </h2>
+    <app-table-title label="Liste des produits" />
 
     <div class="flex items-center gap-gutter-sm">
       <app-select-field
@@ -90,7 +88,7 @@
 
   @if (filteredProducts().length > 0) {
     <div class="px-gutter-lg pb-gutter-lg">
-      <app-product-pagination
+      <app-pagination
         [currentPage]="currentPage()"
         [totalPages]="totalPages()"
         (pageChange)="onPageChange($event)"

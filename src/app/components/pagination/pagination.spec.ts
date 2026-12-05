@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProductPagination } from './product-pagination';
+import { ProductPagination } from './pagination';
 
 describe('ProductPagination', () => {
   let component: ProductPagination;

@@ -84,7 +84,7 @@
       </app-product-list>
 
       @if (!isEmpty()) {
-        <app-product-pagination
+        <app-pagination
           [currentPage]="currentPage()"
           [totalPages]="totalPages()"
           (pageChange)="pageChange.emit($event)"

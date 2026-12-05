@@ -51,7 +51,9 @@
           (click)="onPrefillCategory()"
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md transition-colors cursor-pointer"
         >
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_fix_high</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true"
+            >auto_fix_high</span
+          >
           <span>Préremplir</span>
         </button>
       </div>
@@ -73,7 +75,6 @@
         [products]="displayedProducts()"
         (editCategory)="onEditCategoryRow($event)"
         (deleteCategory)="onDeleteCategoryRow($event)"
-        [showForm]="false"
         [showHeader]="true"
       />
     </section>

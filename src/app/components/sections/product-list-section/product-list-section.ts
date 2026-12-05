@@ -5,7 +5,7 @@ import { CategoryService } from '@app/services/category.service';
 import { PriceRange } from '@app/model/price-range.model';
 import { ProductFilters } from '@app/components/sections/product-filters-section/product-filters-section';
 import { ProductList } from '@app/components/list/product-list/product-list';
-import { ProductPagination } from '@app/components/pagination/product-pagination/product-pagination';
+import { ProductPagination } from '@app/components/pagination/pagination';
 import { SortOption } from '@app/types/type';
 
 @Component({

@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-table-title',
   imports: [],
   templateUrl: './table-title.html',
-  styleUrl: './table-title.css',
 })
-export class TableTitle {}
+export class TableTitle {
+  label = input.required<string>();
+}

@@ -2,12 +2,13 @@ import { Component, computed, effect, input, output, signal } from '@angular/cor
 
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ProductPagination } from '@app/components/pagination/product-pagination/product-pagination';
+import { ProductPagination } from '@app/components/pagination/pagination';
 import { SelectField } from '@app/components/ui/form/select-field/select-field';
 import { TableCell } from '@app/components/ui/table/table-cell/table-cell';
 import { TableHead } from '@app/components/ui/table/table-head/table-head';
 import { TableRowActions } from '@app/components/ui/table/table-row-actions/table-row-actions';
 import { TableRowEmpty } from '@app/components/ui/table/table-row-empty/table-row-empty';
+import { TableTitle } from '@app/components/ui/table/table-title/table-title';
 
 export interface AdminProductRow {
   id: string | number;
@@ -33,8 +34,9 @@ export interface AdminCategoryFilterOption {
     TableCell,
     TableRowActions,
     TableRowEmpty,
-    SelectField
-],
+    SelectField,
+    TableTitle,
+  ],
   templateUrl: './product-table.html',
 })
 export class ProductTable {

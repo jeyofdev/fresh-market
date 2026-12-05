@@ -1,9 +1,9 @@
 import { Component, computed, input, output } from '@angular/core';
 
 @Component({
-  selector: 'app-product-pagination',
+  selector: 'app-pagination',
   imports: [],
-  templateUrl: './product-pagination.html',
+  templateUrl: './pagination.html',
 })
 export class ProductPagination {
   currentPage = input<number>(1);
