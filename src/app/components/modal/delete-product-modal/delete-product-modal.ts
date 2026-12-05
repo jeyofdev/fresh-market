@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 
+import { ConfirmModal } from '@app/components/ui/modal/confirm-modal/confirm-modal';
 import { CurrencyPipe } from '@angular/common';
 
 export interface DeleteProductModalItem {
@@ -18,9 +19,9 @@ const DEFAULT_DELETE_PRODUCT_IMAGE =
   'https://lh3.googleusercontent.com/aida/ALJJyrB15lEu03w0eiMMjGA9Ig9ClbD2HJHVlqeUrwq3mPU3Y8vUgdGxk-uF8UpzuCRZ2y9m2YBayVcr76B7UixSfdHKHgPBDqNc3SUcQSc2cltW5P6t33Rr0YnHkG85rPsr3iz13IgJYu0UySZ2GSEc9UU8CBx6CPyGks6t7Hhvx9ChXfp01knvpQI_eWSt0Qgq805MGIMv6egb6md7TZy6u3VLN_mjXPvXKeQ9OzyLQFAs8lPtNyNRNXHu2XgqiA';
 
 @Component({
-  selector: 'app-delete-modal',
-  imports: [CurrencyPipe],
-  templateUrl: './delete-modal.html',
+  selector: 'app-delete-product-modal',
+  imports: [CurrencyPipe, ConfirmModal],
+  templateUrl: './delete-product-modal.html',
 })
 export class DeleteModal {
   product = input<DeleteProductModalItem | null | undefined>(undefined);
@@ -30,8 +31,7 @@ export class DeleteModal {
   cancel = output<void>();
 
   readonly displayName = computed(() => {
-    const p = this.product();
-    const clean = (p?.name ?? p?.title)?.trim();
+    const clean = (this.product()?.name ?? this.product()?.title)?.trim();
     return clean ? clean : 'Mangues Kent Bio';
   });
 
@@ -63,12 +63,8 @@ export class DeleteModal {
 
   readonly stockSummary = computed(() => {
     const stock = this.displayStock();
-    if (stock <= 0) {
-      return 'Rupture (0)';
-    }
-    if (stock <= 5) {
-      return `Stock faible (${stock})`;
-    }
+    if (stock <= 0) return 'Rupture (0)';
+    if (stock <= 5) return `Stock faible (${stock})`;
     return `En stock (${stock})`;
   });
 
@@ -78,16 +74,7 @@ export class DeleteModal {
   });
 
   onConfirm(): void {
-    if (this.submitting()) {
-      return;
-    }
+    if (this.submitting()) return;
     this.confirmDelete.emit(this.product() ?? {});
-  }
-
-  onCancel(): void {
-    if (this.submitting()) {
-      return;
-    }
-    this.cancel.emit();
   }
 }

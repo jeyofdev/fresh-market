@@ -52,3 +52,5 @@ export type CategoryFormField = 'title' | 'imageSrc' | 'imageAlt' | 'stitchSrc';
 export type TableHeadAlign = 'left' | 'center' | 'right';
 
 export type TableCellVariant = 'primary' | 'secondary' | 'numeric' | 'badge' | 'actions';
+
+export type ConfirmModalVariant = 'default' | 'danger';

@@ -21,7 +21,7 @@
 />
 
 @if (productToDelete()) {
-  <app-delete-modal
+  <app-delete-product-modal
     [product]="productToDelete()"
     [submitting]="isDeleting()"
     (confirmDelete)="confirmDeleteProduct($event)"

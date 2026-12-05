@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DeleteModal } from './delete-modal';
+import { DeleteModal } from './delete-product-modal';
 
 describe('DeleteModal', () => {
   let component: DeleteModal;

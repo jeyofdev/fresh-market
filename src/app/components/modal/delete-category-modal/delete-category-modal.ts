@@ -1,10 +1,11 @@
-import { Component, HostListener, computed, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
+import { ConfirmModal } from '@app/components/ui/modal/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-delete-category-modal',
-  imports: [],
+  imports: [ConfirmModal],
   templateUrl: './delete-category-modal.html',
 })
 export class DeleteCategoryModal {
@@ -17,33 +18,14 @@ export class DeleteCategoryModal {
 
   readonly associatedProductsText = computed(() => {
     const count = this.productCount();
-    if (count <= 0) {
-      return 'Aucun produit associé à cette catégorie.';
-    }
-    if (count === 1) {
-      return '1 produit associé sera conservé sans catégorie.';
-    }
+    if (count <= 0) return 'Aucun produit associé à cette catégorie.';
+    if (count === 1) return '1 produit associé sera conservé sans catégorie.';
+
     return `${count} produits associés seront conservés sans catégorie.`;
   });
 
-  @HostListener('document:keydown.escape')
-  onEscapeKey(): void {
-    if (!this.submitting()) {
-      this.onCancel();
-    }
-  }
-
-  onCancel(): void {
-    if (this.submitting()) {
-      return;
-    }
-    this.cancel.emit();
-  }
-
   onConfirm(): void {
-    if (this.submitting()) {
-      return;
-    }
+    if (this.submitting()) return;
     this.confirmDelete.emit(this.category());
   }
 }

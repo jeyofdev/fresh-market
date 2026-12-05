@@ -1,118 +1,47 @@
-<div
-  class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-gutter-md transition-opacity duration-state-change"
-  (click)="onCancel()"
+<app-confirm-modal
+  dialogId="confirm-category-delete-modal"
+  title="Supprimer cette catégorie ?"
+  description="Cette action est irréversible. La catégorie sera retirée des filtres du catalogue FreshMarket."
+  confirmLabel="Supprimer la catégorie"
+  submittingLabel="Suppression..."
+  icon="delete_forever"
+  variant="danger"
+  [submitting]="submitting()"
+  (confirm)="onConfirm()"
+  (cancel)="cancel.emit()"
 >
   <div
-    id="confirm-category-delete-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="delete-cat-modal-title"
-    class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-xl flex flex-col gap-gutter-lg"
-    (click)="$event.stopPropagation()"
+    class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm"
   >
-    <div class="flex items-start justify-between gap-gutter-md">
-      <div class="flex items-start gap-gutter-md">
-        <span
-          class="w-12 h-12 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0"
-        >
-          <span class="material-symbols-outlined text-headline-md" aria-hidden="true"
-            >delete_forever</span
-          >
-        </span>
-        <div class="flex flex-col gap-gutter-xs">
-          <h1
-            id="delete-cat-modal-title"
-            data-design-text-token="headline-md"
-            class="font-headline text-headline-md text-light-on-surface"
-          >
-            Supprimer cette catégorie ?
-          </h1>
-          <p
-            data-design-text-token="body-md"
-            class="font-body text-body-md text-light-on-surface-variant text-pretty"
-          >
-            Cette action est irréversible. La catégorie sera retirée des filtres du catalogue
-            FreshMarket.
-          </p>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        [disabled]="submitting()"
-        (click)="onCancel()"
-        aria-label="Fermer la modale"
-        class="w-9 h-9 rounded-full hover:bg-light-surface-container-low disabled:opacity-50 flex items-center justify-center text-light-on-surface-variant shrink-0 transition-colors"
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <span
+        class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
       >
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
-      </button>
+        {{ category().title }}
+      </span>
+
+      <span
+        data-design-text-token="mono-sm"
+        class="font-mono text-mono-sm text-light-on-surface-variant"
+      >
+        {{ category().id }}
+      </span>
     </div>
 
-    <!-- Aperçu de la catégorie concernée -->
-    <div
-      class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm"
+    <p
+      data-design-text-token="body-md"
+      class="font-body text-body-md text-light-on-surface text-pretty"
     >
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <span
-          class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
-        >
-          {{ category().title }}
-        </span>
-        <span
-          data-design-text-token="mono-sm"
-          class="font-mono text-mono-sm text-light-on-surface-variant"
-        >
-          {{ category().id }}
-        </span>
-      </div>
-      <p
-        data-design-text-token="body-md"
-        class="font-body text-body-md text-light-on-surface text-pretty"
-      >
-        {{ category().subtitle || 'Aucune description renseignée.' }}
-      </p>
-      <div
-        class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant text-light-on-surface-variant"
-      >
-        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true"
-          >info</span
-        >
-        <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">
-          {{ associatedProductsText() }}
-        </span>
-      </div>
-    </div>
+      {{ category().subtitle || 'Aucune description renseignée.' }}
+    </p>
 
-    <!-- Actions de confirmation -->
     <div
-      class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant"
+      class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant text-light-on-surface-variant"
     >
-      <button
-        type="button"
-        [disabled]="submitting()"
-        data-component-id="button-secondary"
-        data-component-type="button"
-        data-component-variant="secondary"
-        (click)="onCancel()"
-        class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low disabled:opacity-50 transition-colors duration-state-change"
-      >
-        <span data-design-text-token="label-lg">Annuler</span>
-      </button>
-      <button
-        id="confirm-delete-btn"
-        type="button"
-        [disabled]="submitting()"
-        data-component-id="button-destructive"
-        data-component-type="button"
-        data-component-variant="destructive"
-        (click)="onConfirm()"
-        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-full bg-light-error text-light-on-error font-label text-label-lg hover:opacity-90 disabled:opacity-50 transition-opacity duration-state-change"
-      >
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
-        <span data-design-text-token="label-lg">{{
-          submitting() ? 'Suppression...' : 'Supprimer la catégorie'
-        }}</span>
-      </button>
+      <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">info</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">
+        {{ associatedProductsText() }}
+      </span>
     </div>
   </div>
-</div>
+</app-confirm-modal>

@@ -4,7 +4,10 @@ import {
   DashboardProductsSection,
 } from '@app/components/sections/dashboard-products-section/dashboard-products-section';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
-import { DeleteModal, DeleteProductModalItem } from '@app/components/modal/delete-modal/delete-modal';
+import {
+  DeleteModal,
+  DeleteProductModalItem,
+} from '@app/components/modal/delete-product-modal/delete-product-modal';
 import { Router, RouterLink } from '@angular/router';
 import { finalize, tap } from 'rxjs';
 

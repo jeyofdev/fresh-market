@@ -1,0 +1,48 @@
+<app-confirm-modal
+  dialogId="confirm-delete-modal"
+  title="Supprimer ce produit ?"
+  description="Cette action est irréversible. Le produit sera retiré du catalogue FreshMarket et des paniers en cours."
+  confirmLabel="Supprimer le produit"
+  submittingLabel="Suppression..."
+  icon="delete_forever"
+  variant="danger"
+  [submitting]="submitting()"
+  (confirm)="onConfirm()"
+  (cancel)="cancel.emit()"
+>
+  <div
+    class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md"
+  >
+    <img
+      [src]="displayImage()"
+      [alt]="displayName()"
+      class="w-16 h-16 rounded-lg object-cover shrink-0 border border-light-outline-variant"
+    />
+
+    <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span
+          data-design-text-token="title-md"
+          class="font-title text-title-md text-light-on-surface truncate"
+        >
+          {{ displayName() }}
+        </span>
+        <span
+          data-design-text-token="mono-sm"
+          class="font-mono text-mono-sm text-light-on-surface-variant shrink-0"
+        >
+          {{ displayReference() }}
+        </span>
+      </div>
+
+      <span
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-light-on-surface-variant tabular-nums"
+      >
+        {{ displayCategory() }} ·
+        {{ displayPrice() | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr' }} / {{ displayUnit() }} ·
+        {{ stockSummary() }}
+      </span>
+    </div>
+  </div>
+</app-confirm-modal>
