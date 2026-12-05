@@ -626,7 +626,7 @@
       "items": [],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-04T15:41:51"
+      "updatedAt": "2026-12-05T11:20:00"
     },
     {
       "id": "cart-002",
@@ -861,6 +861,30 @@
       },
       "createdAt": "2026-12-04T15:41:51.020Z",
       "id": "Gncj1w43XNg"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-003",
+          "title": "Pommes Gala",
+          "quantity": 1,
+          "unitPrice": 2.8
+        }
+      ],
+      "subtotal": 2.8,
+      "deliveryFee": 4.9,
+      "total": 7.7,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UjH0W9XEmYHzXn3wPUJJ3GP",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-05T11:20:00.391Z",
+      "id": "v5W0mKP_oBg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

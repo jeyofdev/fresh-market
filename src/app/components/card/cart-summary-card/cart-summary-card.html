@@ -1,0 +1,68 @@
+<aside
+  class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm"
+>
+  <h2 class="font-headline text-title-lg text-light-on-surface">Récapitulatif</h2>
+
+  @if (missingForFreeDelivery() > 0) {
+    <p
+      class="rounded-lg bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant"
+    >
+      Ajoutez encore
+      <strong class="text-light-primary tabular-nums">
+        {{ missingForFreeDelivery() | currency: 'EUR' : 'symbol' : '1.2-2' }}
+      </strong>
+      pour bénéficier de la livraison offerte.
+    </p>
+  } @else {
+    <p
+      class="rounded-lg bg-light-secondary-container/50 px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-secondary-container"
+    >
+      Livraison offerte débloquée !
+    </p>
+  }
+
+  <dl class="flex flex-col gap-gutter-sm border-y border-light-outline-variant py-gutter-md">
+    <div class="flex items-center justify-between font-body text-body-md">
+      <dt class="text-light-on-surface-variant">Sous-total</dt>
+      <dd class="text-light-on-surface tabular-nums">
+        {{ subtotal() | currency: 'EUR' : 'symbol' : '1.2-2' }}
+      </dd>
+    </div>
+
+    <div class="flex items-center justify-between font-body text-body-md">
+      <dt class="text-light-on-surface-variant">Livraison</dt>
+      <dd class="text-light-on-surface tabular-nums">
+        @if (deliveryFee() === 0) {
+          Gratuite
+        } @else {
+          {{ deliveryFee() | currency: 'EUR' : 'symbol' : '1.2-2' }}
+        }
+      </dd>
+    </div>
+  </dl>
+
+  <div class="flex items-center justify-between">
+    <span class="font-headline text-title-md text-light-on-surface">Total TTC</span>
+    <span class="font-headline text-title-lg text-light-primary tabular-nums">
+      {{ total() | currency: 'EUR' : 'symbol' : '1.2-2' }}
+    </span>
+  </div>
+
+  @if (showCheckoutButton()) {
+    <button
+      type="button"
+      [disabled]="disabled()"
+      (click)="checkout.emit()"
+      class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-50 transition-colors"
+    >
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+        >shopping_cart_checkout</span
+      >
+      <span>{{ disabled() ? 'Validation...' : 'Valider la commande' }}</span>
+    </button>
+  }
+
+  <a routerLink="/" class="text-center font-label text-label-md text-light-primary hover:underline">
+    Continuer mes achats
+  </a>
+</aside>

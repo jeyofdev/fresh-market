@@ -4,17 +4,20 @@ import {
   SimulatedCardPayment,
   SimulatedPaymentResult,
 } from '@app/components/simulated-card-payment/simulated-card-payment';
-import { map, switchMap, tap } from 'rxjs';
 
 import { AuthService } from '@app/services/auth.service';
+import { CartEmptyCard } from '@app/components/card/cart-empty-card/cart-empty-card';
 import { CartItemView } from '@app/model/cartItem';
+import { CartProductCard } from '@app/components/card/cart-product-card/cart-product-card';
 import { CartService } from '@app/services/cart.service';
-import { CurrencyPipe } from '@angular/common';
+import { CartSummaryCard } from '@app/components/card/cart-summary-card/cart-summary-card';
+import { OrderConfirmedCard } from '@app/components/card/order-confirmed-card/order-confirmed-card';
 import { OrderService } from '@app/services/orders.service';
+import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-cart',
-  imports: [CurrencyPipe, RouterLink, SimulatedCardPayment],
+  imports: [RouterLink, SimulatedCardPayment, CartProductCard, CartSummaryCard, CartEmptyCard, OrderConfirmedCard],
   templateUrl: './cart.html',
 })
 export class Cart {
@@ -45,9 +48,11 @@ export class Cart {
   );
 
   readonly deliveryFee = computed(() => {
-    const sub = this.subtotal();
-    if (sub === 0) return 0;
-    return sub >= 35 ? 0 : 4.9;
+    const subtotal = this.subtotal();
+
+    if (subtotal === 0) return 0;
+
+    return subtotal >= 35 ? 0 : 4.9;
   });
 
   readonly total = computed(() => this.subtotal() + this.deliveryFee());
@@ -55,7 +60,8 @@ export class Cart {
   readonly missingForFreeDelivery = computed(() => Math.max(0, 35 - this.subtotal()));
 
   ngOnInit(): void {
-    const userId = this.authService.currentUser()?.id;
+    const userId = this.currentUser()?.id;
+
     if (!userId) {
       this.cartProducts.set([]);
       return;
@@ -66,6 +72,7 @@ export class Cart {
 
   private loadProducts(userId: string): void {
     this.isLoading.set(true);
+
     this.cartService.getCartProducts(userId).subscribe({
       next: (products) => {
         this.cartProducts.set(products);
@@ -80,24 +87,26 @@ export class Cart {
 
   private buildItemsFromProducts(products: CartItemView[]): string[] {
     const result: string[] = [];
+
     for (const item of products) {
-      const qty = Math.max(0, Math.floor(item.quantity));
-      for (let i = 0; i < qty; i++) {
+      const quantity = Math.max(0, Math.floor(item.quantity));
+
+      for (let i = 0; i < quantity; i++) {
         result.push(String(item.productId));
       }
     }
+
     return result;
   }
 
   private persistProducts(nextProducts: CartItemView[]): void {
     const previousProducts = this.cartProducts();
+
     this.cartProducts.set(nextProducts);
     this.isSaving.set(true);
 
     this.cartService.updateCartItems(this.buildItemsFromProducts(nextProducts)).subscribe({
-      next: () => {
-        this.isSaving.set(false);
-      },
+      next: () => this.isSaving.set(false),
       error: (err) => {
         console.error('[Cart] Erreur sauvegarde panier :', err);
         this.cartProducts.set(previousProducts);
@@ -108,30 +117,37 @@ export class Cart {
 
   increment(productId: string): void {
     if (this.isSaving()) return;
+
     const next = this.cartProducts().map((item) =>
       item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
     );
+
     this.persistProducts(next);
   }
 
   decrement(productId: string): void {
     if (this.isSaving()) return;
+
     const next = this.cartProducts()
       .map((item) =>
         item.productId === productId ? { ...item, quantity: item.quantity - 1 } : item,
       )
       .filter((item) => item.quantity > 0);
+
     this.persistProducts(next);
   }
 
   removeProduct(productId: string): void {
     if (this.isSaving()) return;
+
     const next = this.cartProducts().filter((item) => item.productId !== productId);
+
     this.persistProducts(next);
   }
 
   clearCart(): void {
     if (this.isSaving()) return;
+
     this.showPaymentForm.set(false);
     this.checkoutError.set(null);
     this.persistProducts([]);
@@ -153,6 +169,7 @@ export class Cart {
     if (!result.success || this.isSaving()) return;
 
     const user = this.currentUser();
+
     if (!user) return;
 
     this.checkoutError.set(null);
@@ -185,7 +202,10 @@ export class Cart {
         next: () => {
           this.cartProducts.set([]);
           this.showPaymentForm.set(false);
-          this.paymentSummary.set({ brand: result.brand, last4: result.last4 });
+          this.paymentSummary.set({
+            brand: result.brand,
+            last4: result.last4,
+          });
           this.isSaving.set(false);
           this.orderConfirmed.set(true);
         },

@@ -56,12 +56,4 @@ export const routes: Routes = [
       ),
     canActivate: [authGuard],
   },
-  {
-    path: 'dashboard/categories/edit/:id',
-    loadComponent: () =>
-      import('@app/pages/dashboard/dashboard-category-edit/dashboard-category-edit').then(
-        (m) => m.DashboardCategoryEdit,
-      ),
-    canActivate: [authGuard],
-  },
 ];

@@ -1,0 +1,80 @@
+<article
+  class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md shadow-sm"
+>
+  <div class="flex items-center gap-gutter-md">
+    @if (product().imageSrc) {
+      <img
+        [src]="product().imageSrc"
+        [alt]="product().title"
+        class="w-16 h-16 rounded-lg object-cover bg-light-surface-container-low shrink-0"
+      />
+    } @else {
+      <div
+        class="w-16 h-16 rounded-lg bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+      </div>
+    }
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm text-light-primary uppercase tracking-wide">
+        {{ product().category }}
+      </span>
+      <h2 class="font-headline text-title-md text-light-on-surface">
+        {{ product().title }}
+      </h2>
+      <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+        {{ product().unitPrice | currency: 'EUR' : 'symbol' : '1.2-2' }}
+        @if (product().unit) {
+          <span>/ {{ product().unit }}</span>
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+    <div
+      class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low p-1"
+    >
+      <button
+        type="button"
+        [disabled]="disabled()"
+        (click)="decrement.emit(product().productId)"
+        [attr.aria-label]="'Diminuer la quantité de ' + product().title"
+        class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-lowest disabled:opacity-40 transition-colors"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+      </button>
+      <span
+        class="min-w-[32px] text-center font-label text-label-lg text-light-on-surface tabular-nums"
+      >
+        {{ product().quantity }}
+      </span>
+      <button
+        type="button"
+        [disabled]="disabled()"
+        (click)="increment.emit(product().productId)"
+        [attr.aria-label]="'Augmenter la quantité de ' + product().title"
+        class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-lowest disabled:opacity-40 transition-colors"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+      </button>
+    </div>
+
+    <span
+      class="min-w-[80px] text-right font-headline text-title-md text-light-on-surface tabular-nums"
+    >
+      {{ lineTotal() | currency: 'EUR' : 'symbol' : '1.2-2' }}
+    </span>
+
+    <button
+      type="button"
+      [disabled]="disabled()"
+      (click)="remove.emit(product().productId)"
+      [attr.aria-label]="'Retirer ' + product().title + ' du panier'"
+      class="p-2 rounded-full text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container disabled:opacity-40 transition-colors"
+    >
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+    </button>
+  </div>
+</article>

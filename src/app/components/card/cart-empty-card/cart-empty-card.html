@@ -1,0 +1,25 @@
+<div
+  class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md shadow-sm"
+>
+  <span
+    class="w-14 h-14 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center"
+  >
+    <span class="material-symbols-outlined text-headline-md" aria-hidden="true"
+      >shopping_basket</span
+    >
+  </span>
+
+  <h2 class="font-headline text-title-lg text-light-on-surface">{{ title() }}</h2>
+
+  <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+    {{ description() }}
+  </p>
+
+  <a
+    routerLink="/"
+    class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+  >
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+    <span>{{ btnLabel() }}</span>
+  </a>
+</div>

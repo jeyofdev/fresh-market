@@ -1,0 +1,24 @@
+<div
+  role="status"
+  class="rounded-xl border border-light-primary bg-light-primary-container/15 p-gutter-xl flex flex-col items-center text-center gap-gutter-md"
+>
+  <span
+    class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"
+  >
+    <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">check_circle</span>
+  </span>
+
+  <h2 class="font-headline text-title-lg text-light-on-surface">{{ title() }}</h2>
+
+  <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+    <ng-content />
+  </p>
+
+  <a
+    routerLink="/"
+    class="mt-2 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+  >
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+    <span>{{ btnLabel() }}</span>
+  </a>
+</div>

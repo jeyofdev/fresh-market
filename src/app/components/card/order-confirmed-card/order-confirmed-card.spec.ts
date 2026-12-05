@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DashboardCategoryEdit } from './dashboard-category-edit';
+import { OrderConfirmedCard } from './order-confirmed-card';
 
-describe('DashboardCategoryEdit', () => {
-  let component: DashboardCategoryEdit;
-  let fixture: ComponentFixture<DashboardCategoryEdit>;
+describe('OrderConfirmedCard', () => {
+  let component: OrderConfirmedCard;
+  let fixture: ComponentFixture<OrderConfirmedCard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardCategoryEdit],
+      imports: [OrderConfirmedCard],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DashboardCategoryEdit);
+    fixture = TestBed.createComponent(OrderConfirmedCard);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
