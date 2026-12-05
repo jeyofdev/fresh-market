@@ -12,23 +12,14 @@
   </span>
 
   <div class="flex items-center gap-gutter-sm">
-    <button
-      id="prev-page-btn"
-      data-component-id="button-secondary"
-      data-component-type="button"
-      data-component-variant="secondary"
-      type="button"
+    <app-button
+      label="Précédent"
+      icon="chevron_left"
+      variant="pagination"
       [disabled]="currentPage() <= 1"
-      (click)="prevPage()"
-      [class]="
-        currentPage() <= 1
-          ? 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant opacity-50 cursor-not-allowed transition-colors duration-state-change ease-state-change'
-          : 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change'
-      "
-    >
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
-      <span data-design-text-token="label-lg" class="font-label text-label-lg">Précédent</span>
-    </button>
+      (clicked)="prevPage()"
+      colorClasses="border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low"
+    />
 
     <div id="page-numbers" class="flex items-center gap-gutter-xs">
       @for (page of pages(); track page) {
@@ -48,22 +39,14 @@
       }
     </div>
 
-    <button
-      id="next-page-btn"
-      data-component-id="button-secondary"
-      data-component-type="button"
-      data-component-variant="secondary"
-      type="button"
+    <app-button
+      label="Suivant"
+      icon="chevron_right"
+      iconPosition="right"
+      variant="pagination"
       [disabled]="currentPage() >= totalPages()"
-      (click)="nextPage()"
-      [class]="
-        currentPage() >= totalPages()
-          ? 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant opacity-50 cursor-not-allowed transition-colors duration-state-change ease-state-change'
-          : 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change'
-      "
-    >
-      <span data-design-text-token="label-lg" class="font-label text-label-lg">Suivant</span>
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
-    </button>
+      (clicked)="nextPage()"
+      colorClasses="border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low"
+    />
   </div>
 </nav>

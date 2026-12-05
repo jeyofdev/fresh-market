@@ -158,47 +158,30 @@
         </div>
       </div>
 
-      <button
-        id="add-detail-btn"
-        data-component-id="button-with-icon-lg"
-        data-component-type="button"
-        data-component-variant="with-icon"
-        type="button"
+      <app-button
+        buttonId="add-detail-btn"
+        [variant]="isInCart() ? 'cart-remove' : 'cart-add'"
+        spacing="large"
+        [fullWidth]="true"
         [disabled]="(!isInCart() && maxSelectable() === 0) || isSubmitting()"
-        (click)="onCartAction()"
-        [class]="
-          isInCart()
-            ? 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-success-container text-on-success-container hover:opacity-90 disabled:opacity-50 transition-colors duration-state-change ease-state-change'
-            : 'w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 transition-colors duration-state-change ease-state-change'
+        [icon]="
+          isInCart() ? 'remove_shopping_cart' : addedSuccess() ? 'check' : 'add_shopping_cart'
         "
-      >
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">
-          @if (isInCart()) {
-            remove_shopping_cart
-          } @else if (addedSuccess()) {
-            check
-          } @else {
-            add_shopping_cart
-          }
-        </span>
-        <span
-          id="add-detail-label"
-          data-design-text-token="label-lg"
-          class="font-label text-label-lg"
-        >
-          @if (!isInCart() && maxSelectable() === 0) {
-            Indisponible
-          } @else if (isSubmitting()) {
-            {{ isInCart() ? 'Retrait en cours...' : 'Ajout en cours...' }}
-          } @else if (isInCart()) {
-            Retirer du panier
-          } @else if (addedSuccess()) {
-            Ajouté au panier
-          } @else {
-            Ajouter au panier
-          }
-        </span>
-      </button>
+        [label]="
+          !isInCart() && maxSelectable() === 0
+            ? 'Indisponible'
+            : isSubmitting()
+              ? isInCart()
+                ? 'Retrait en cours...'
+                : 'Ajout en cours...'
+              : isInCart()
+                ? 'Retirer du panier'
+                : addedSuccess()
+                  ? 'Ajouté au panier'
+                  : 'Ajouter au panier'
+        "
+        (clicked)="onCartAction()"
+      />
     </div>
 
     <dl

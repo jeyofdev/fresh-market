@@ -1,8 +1,10 @@
 import { Component, input, output } from '@angular/core';
 
+import { Button } from '../../button/button/button';
+
 @Component({
   selector: 'app-table-row-actions',
-  imports: [],
+  imports: [Button],
   templateUrl: './table-row-actions.html',
 })
 export class TableRowActions {

@@ -57,19 +57,23 @@
     <div
       class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant"
     >
-      <button
-        type="button"
+      <app-button
+        variant="cancel"
+        [label]="cancelLabel()"
         [disabled]="submitting()"
-        (click)="onCancel()"
-        data-component-id="button-secondary"
-        data-component-type="button"
-        data-component-variant="secondary"
-        class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change disabled:opacity-50"
-      >
-        <span data-design-text-token="label-lg">{{ cancelLabel() }}</span>
-      </button>
+        (clicked)="onCancel()"
+      />
 
-      <button
+      <app-button
+        [variant]="isDanger() ? 'delete' : 'default'"
+        [color]="isDanger() ? 'danger' : 'primary'"
+        [label]="submitting() ? submittingLabel() : confirmLabel()"
+        [icon]="isDanger() ? 'delete' : undefined"
+        [disabled]="submitting()"
+        (clicked)="onConfirm()"
+      />
+
+      <!-- <button
         type="button"
         [disabled]="submitting()"
         (click)="onConfirm()"
@@ -89,7 +93,7 @@
         <span data-design-text-token="label-lg">
           {{ submitting() ? submittingLabel() : confirmLabel() }}
         </span>
-      </button>
+      </button> -->
     </div>
   </div>
 </div>

@@ -68,35 +68,26 @@
         {{ product().price | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
       </span>
 
-      <button
-        type="button"
-        [disabled]="(!isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')) || isSubmitting()"
-        (click)="onCartClick($event)"
-        [class]="
-          isInCart()
-            ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container hover:opacity-90 disabled:opacity-50 font-label text-label-md transition-colors duration-state-change'
-            : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 font-label text-label-md transition-colors duration-state-change'
+      <app-button
+        [variant]="isInCart() ? 'cart-remove' : 'cart-add'"
+        [icon]="isInCart() ? 'remove_shopping_cart' : 'add_shopping_cart'"
+        [label]="
+          !isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')
+            ? 'Indisponible'
+            : isSubmitting()
+              ? isInCart()
+                ? 'Retrait...'
+                : 'Ajout...'
+              : isInCart()
+                ? 'Retirer'
+                : 'Ajouter'
         "
-      >
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">
-          @if (isInCart()) {
-            remove_shopping_cart
-          } @else {
-            add_shopping_cart
-          }
-        </span>
-        <span>
-          @if (!isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')) {
-            Indisponible
-          } @else if (isSubmitting()) {
-            {{ isInCart() ? 'Retrait...' : 'Ajout...' }}
-          } @else if (isInCart()) {
-            Retirer
-          } @else {
-            Ajouter
-          }
-        </span>
-      </button>
+        [disabled]="
+          (!isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')) ||
+          isSubmitting()
+        "
+        (clicked)="onCartClick($event)"
+      />
     </div>
   </div>
 </a>

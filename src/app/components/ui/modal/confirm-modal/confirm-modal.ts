@@ -1,10 +1,11 @@
 import { Component, HostListener, computed, input, output } from '@angular/core';
 
+import { Button } from '../../button/button/button';
 import { ConfirmModalVariant } from '@app/types/type';
 
 @Component({
   selector: 'app-confirm-modal',
-  imports: [],
+  imports: [Button],
   templateUrl: './confirm-modal.html',
 })
 export class ConfirmModal {

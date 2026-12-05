@@ -5,6 +5,7 @@ import {
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 import { FormsModule, NgForm, ValidationErrors } from '@angular/forms';
 
+import { Button } from '@app/components/ui/button/button/button';
 import { CategoryFormField } from '@app/types/type';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { FormResetButton } from '@app/components/button/form-reset-button/form-reset-button';
@@ -14,7 +15,7 @@ import { TextField } from '@app/components/ui/form/text-field/text-field';
 
 @Component({
   selector: 'app-category-form',
-  imports: [FormsModule, TextField, FormResetButton, FormSubmitButton],
+  imports: [FormsModule, TextField, FormResetButton, FormSubmitButton, Button],
   templateUrl: './category-form.html',
 })
 export class CategoryForm {

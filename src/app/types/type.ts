@@ -54,3 +54,12 @@ export type TableHeadAlign = 'left' | 'center' | 'right';
 export type TableCellVariant = 'primary' | 'secondary' | 'numeric' | 'badge' | 'actions';
 
 export type ConfirmModalVariant = 'default' | 'danger';
+
+export type ActionButtonVariant =
+  'default' | 'pagination' | 'cta' | 'cart-add' | 'cart-remove' | 'cancel' | 'delete';
+
+export type IconPosition = 'left' | 'right';
+
+export type ButtonSpacing = 'default' | 'large';
+
+export type ButtonColor = 'default' | 'primary' | 'danger' | 'success' | 'warning';

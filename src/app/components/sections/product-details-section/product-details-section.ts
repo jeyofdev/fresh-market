@@ -1,5 +1,6 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
+import { Button } from '@app/components/ui/button/button/button';
 import { CurrencyPipe } from '@angular/common';
 import { Product } from '@app/model/product.model';
 
@@ -22,7 +23,7 @@ const DEFAULT_HIGHLIGHTS: ProductHighlight[] = [
 
 @Component({
   selector: 'app-product-details-section',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, Button],
   templateUrl: './product-details-section.html',
 })
 export class ProductDetailsSection {

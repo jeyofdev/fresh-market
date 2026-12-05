@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 
+import { Button } from '@app/components/ui/button/button/button';
 import { CurrencyPipe } from '@angular/common';
 import { Product } from '@app/model/product.model';
 import { RelatedProductBadge } from '@app/model/ralated-product-badhe.model';
@@ -7,7 +8,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-product-card',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, Button],
   templateUrl: './product-card.html',
 })
 export class ProductCard {

@@ -1,0 +1,55 @@
+<button
+  [id]="buttonId() ?? null"
+  [type]="type()"
+  [disabled]="disabled()"
+  [attr.data-component-id]="
+    isWithIcon()
+      ? 'button-with-icon'
+      : isCart() && isLarge()
+        ? 'button-with-icon-lg'
+        : isCancel()
+          ? 'button-secondary'
+          : null
+  "
+  [attr.data-component-type]="
+    isWithIcon() || (isCart() && isLarge()) || isCancel() ? 'button' : null
+  "
+  [attr.data-component-variant]="
+    isCart() && isLarge() ? 'with-icon' : isCancel() ? 'secondary' : variant()
+  "
+  [attr.data-component-color]="color()"
+  (click)="clicked.emit($event)"
+  class="inline-flex items-center gap-gutter-xs rounded-full font-label text-label-lg transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+  [class]="computedClass()"
+  [class.w-full]="fullWidth()"
+>
+  @if (icon() && iconPosition() === 'left') {
+    <span
+      class="material-symbols-outlined"
+      [class.text-title-lg]="isCart() && isLarge()"
+      [class.text-title-md]="!(isCart() && isLarge())"
+      aria-hidden="true"
+    >
+      {{ icon() }}
+    </span>
+  }
+
+  <span
+    [attr.data-design-text-token]="
+      isWithIcon() || (isCart() && isLarge()) || isCancel() ? 'label-lg' : null
+    "
+  >
+    {{ label() }}
+  </span>
+
+  @if (icon() && iconPosition() === 'right') {
+    <span
+      class="material-symbols-outlined"
+      [class.text-title-lg]="isCart() && isLarge()"
+      [class.text-title-md]="!(isCart() && isLarge())"
+      aria-hidden="true"
+    >
+      {{ icon() }}
+    </span>
+  }
+</button>

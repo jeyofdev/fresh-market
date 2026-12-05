@@ -1,10 +1,11 @@
 import { Component, input, output } from '@angular/core';
 
+import { Button } from '@app/components/ui/button/button/button';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard-header-section',
-  imports: [RouterLink],
+  imports: [RouterLink, Button],
   templateUrl: './dashboard-header-section.html',
 })
 export class DashboardHeader {

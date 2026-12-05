@@ -1,8 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 
+import { Button } from '../ui/button/button/button';
+
 @Component({
   selector: 'app-pagination',
-  imports: [],
+  imports: [Button],
   templateUrl: './pagination.html',
 })
 export class ProductPagination {

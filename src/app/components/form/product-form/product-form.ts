@@ -7,6 +7,7 @@ import {
 import { ProductCategory, ProductFormField, ProductFormMode, StockStatus } from '@app/types/type';
 import { SelectField, SelectOption } from '../../ui/form/select-field/select-field';
 
+import { Button } from '@app/components/ui/button/button/button';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { CheckboxField } from '@app/components/ui/form/checkbox-field/checkbox-field';
 import { FormResetButton } from '@app/components/button/form-reset-button/form-reset-button';
@@ -46,8 +47,8 @@ export interface ProductFormValues {
     TextareaField,
     SelectField,
     CheckboxField,
-    FormResetButton,
     FormSubmitButton,
+    Button,
   ],
   templateUrl: './product-form.html',
 })

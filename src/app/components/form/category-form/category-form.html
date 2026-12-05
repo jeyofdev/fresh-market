@@ -70,7 +70,7 @@
 
   <div class="flex items-center gap-gutter-sm pt-gutter-xs">
     @if (isEditing()) {
-      <app-form-reset-button label="Annuler" class="flex-1" (cancelled)="onCancel()" />
+      <app-button variant="cancel" label="Annuler" class="flex-1" (clicked)="onCancel()" />
     }
 
     <app-form-submit-button

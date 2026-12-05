@@ -16,23 +16,13 @@
   </div>
 
   @if (hasCTA()) {
-    <button
-      [id]="buttonId()"
-      data-component-id="button-with-icon"
-      data-component-type="button"
-      data-component-variant="with-icon"
-      type="button"
-      (click)="ctaClick.emit()"
-      class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change shrink-0"
-    >
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">{{
-        ctaIcon()
-      }}</span>
-
-      <span data-design-text-token="label-lg" class="font-label text-label-lg">{{
-        ctaLabel()
-      }}</span>
-    </button>
+    <app-button
+      [buttonId]="buttonId()"
+      variant="cta"
+      [label]="ctaLabel()"
+      [icon]="ctaIcon()"
+      (clicked)="ctaClick.emit()"
+    />
   }
 
   @if (hasBackToProduct()) {
