@@ -3,6 +3,11 @@ import { Component, computed, effect, input, output, signal } from '@angular/cor
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductPagination } from '@app/components/pagination/product-pagination/product-pagination';
+import { SelectField } from '@app/components/ui/form/select-field/select-field';
+import { TableCell } from '@app/components/ui/table/table-cell/table-cell';
+import { TableHead } from '@app/components/ui/table/table-head/table-head';
+import { TableRowActions } from '@app/components/ui/table/table-row-actions/table-row-actions';
+import { TableRowEmpty } from '@app/components/ui/table/table-row-empty/table-row-empty';
 
 export interface AdminProductRow {
   id: string | number;
@@ -20,7 +25,16 @@ export interface AdminCategoryFilterOption {
 
 @Component({
   selector: 'app-product-table',
-  imports: [CurrencyPipe, FormsModule, ProductPagination],
+  imports: [
+    CurrencyPipe,
+    FormsModule,
+    ProductPagination,
+    TableHead,
+    TableCell,
+    TableRowActions,
+    TableRowEmpty,
+    SelectField
+],
   templateUrl: './product-table.html',
 })
 export class ProductTable {
@@ -45,6 +59,14 @@ export class ProductTable {
       label: cat.title,
     })),
   );
+
+  readonly categorySelectOptions = computed(() => [
+    { value: 'all', label: 'Toutes les catégories' },
+    ...this.filterOptions().map((opt) => ({
+      value: opt.value,
+      label: opt.label,
+    })),
+  ]);
 
   readonly filteredProducts = computed(() => {
     const filter = this.selectedCategoryFilter();

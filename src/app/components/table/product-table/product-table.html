@@ -11,21 +11,14 @@
     <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">
       Liste des produits
     </h2>
+
     <div class="flex items-center gap-gutter-sm">
-      <label class="flex items-center gap-gutter-xs">
-        <span class="sr-only">Filtrer par catégorie</span>
-        <select
-          id="admin-cat-filter"
-          [ngModel]="selectedCategoryFilter()"
-          (ngModelChange)="onCategoryFilterChange($event)"
-          class="rounded-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
-        >
-          <option value="all">Toutes les catégories</option>
-          @for (option of filterOptions(); track option.value) {
-            <option [value]="option.value">{{ option.label }}</option>
-          }
-        </select>
-      </label>
+      <app-select-field
+        id="admin-cat-filter"
+        name="categoryFilter"
+        [options]="categorySelectOptions()"
+        [(ngModel)]="selectedCategoryFilter"
+      />
     </div>
   </div>
 
@@ -33,55 +26,33 @@
     <table class="w-full text-left border-collapse">
       <thead>
         <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
-          <th
-            class="px-gutter-lg py-gutter-sm font-label text-label-md text-light-on-surface-variant"
-          >
-            Produit
-          </th>
-          <th
-            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
-          >
-            Catégorie
-          </th>
-          <th
-            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
-          >
-            Prix
-          </th>
-          <th
-            class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"
-          >
-            Stock disponible
-          </th>
-          <th
-            class="px-gutter-lg py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right"
-          >
-            Actions
-          </th>
+          <th appTableHead label="Produit"></th>
+          <th appTableHead label="Catégorie"></th>
+          <th appTableHead label="Prix"></th>
+          <th appTableHead label="Stock disponible"></th>
+          <th appTableHead label="Actions" align="right"></th>
         </tr>
       </thead>
       <tbody id="admin-products-tbody" class="divide-y divide-light-outline-variant">
         @for (product of paginatedProducts(); track product.id) {
+          <tr class="hover:bg-light-surface-container-low/60 transition-colors"></tr>
           <tr class="hover:bg-light-surface-container-low/60 transition-colors">
-            <td
-              class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface font-medium"
-            >
+            <td appTableCell variant="primary">
               {{ product.title }}
             </td>
-            <td
-              class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant"
-            >
+
+            <td appTableCell variant="secondary">
               {{ product.category }}
             </td>
-            <td
-              class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface tabular-nums"
-            >
+
+            <td appTableCell variant="numeric">
               {{ product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr' }}
               @if (product.unit) {
                 <span class="text-light-on-surface-variant">/ {{ product.unit }}</span>
               }
             </td>
-            <td class="px-gutter-md py-gutter-md font-label text-label-md tabular-nums">
+
+            <td appTableCell variant="badge">
               @if (product.stock <= 0) {
                 <span
                   class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-red-500/30 text-on-error"
@@ -102,40 +73,16 @@
                 </span>
               }
             </td>
-            <td class="px-gutter-lg py-gutter-md text-right">
-              <div class="inline-flex items-center justify-end gap-gutter-xs">
-                <button
-                  type="button"
-                  (click)="editProduct.emit(product)"
-                  class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md transition-colors"
-                >
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true"
-                    >edit</span
-                  >
-                  <span>Modifier</span>
-                </button>
-                <button
-                  type="button"
-                  (click)="deleteProduct.emit(product)"
-                  class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md transition-colors"
-                >
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true"
-                    >delete</span
-                  >
-                  <span>Supprimer</span>
-                </button>
-              </div>
+
+            <td appTableCell variant="actions">
+              <app-table-row-actions
+                (editClick)="editProduct.emit(product)"
+                (deleteClick)="deleteProduct.emit(product)"
+              />
             </td>
           </tr>
         } @empty {
-          <tr>
-            <td
-              colspan="5"
-              class="px-gutter-lg py-gutter-lg text-center font-body text-body-md text-light-on-surface-variant"
-            >
-              Aucun produit à afficher pour ce filtre.
-            </td>
-          </tr>
+          <app-table-row-empty label="Aucun produit à afficher pour ce filtre." />
         }
       </tbody>
     </table>

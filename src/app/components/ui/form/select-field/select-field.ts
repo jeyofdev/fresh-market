@@ -24,7 +24,7 @@ export interface SelectOption {
 export class SelectField implements ControlValueAccessor {
   id = input.required<string>();
   name = input.required<string>();
-  label = input.required<string>();
+  label = input<string>('');
   placeholder = input<string>('Sélectionner une option');
   options = input<SelectOption[]>([]);
   required = input<boolean>(false);

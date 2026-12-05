@@ -1,0 +1,23 @@
+<div class="inline-flex items-center justify-end gap-gutter-xs">
+  <button
+    type="button"
+    [disabled]="disabled()"
+    (click)="editClick.emit()"
+    class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-md transition-colors disabled:opacity-50 disabled:pointer-events-none"
+  >
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">{{ editIcon() }}</span>
+    <span>{{ editLabel() }}</span>
+  </button>
+
+  <button
+    type="button"
+    [disabled]="disabled()"
+    (click)="deleteClick.emit()"
+    class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md transition-colors disabled:opacity-50 disabled:pointer-events-none"
+  >
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">{{
+      deleteIcon()
+    }}</span>
+    <span>{{ deleteLabel() }}</span>
+  </button>
+</div>

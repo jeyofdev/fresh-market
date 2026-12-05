@@ -2,6 +2,10 @@ import { Component, computed, effect, input, output, signal } from '@angular/cor
 
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { FormsModule } from '@angular/forms';
+import { TableCell } from '@app/components/ui/table/table-cell/table-cell';
+import { TableHead } from '@app/components/ui/table/table-head/table-head';
+import { TableRowActions } from '@app/components/ui/table/table-row-actions/table-row-actions';
+import { TableRowEmpty } from '@app/components/ui/table/table-row-empty/table-row-empty';
 
 export interface AdminCategoryRow {
   id?: string | number;
@@ -14,7 +18,7 @@ export interface CategoryProductLink {
 
 @Component({
   selector: 'app-category-table',
-  imports: [FormsModule],
+  imports: [FormsModule, TableCell, TableHead, TableRowActions, TableRowEmpty],
   templateUrl: './category-table.html',
 })
 export class CategoryTable {

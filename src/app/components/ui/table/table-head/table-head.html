@@ -1,0 +1,9 @@
+<span
+  class="block px-gutter-lg py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap"
+  [class.text-left]="align() === 'left'"
+  [class.text-center]="align() === 'center'"
+  [class.text-right]="align() === 'right'"
+>
+  {{ label().trim() }}
+  <ng-content />
+</span>
