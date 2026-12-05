@@ -1,11 +1,8 @@
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  AddToCartEvent,
-  ProductDetailsSection,
-} from '@app/components/sections/product-details-section/product-details-section';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
 import { catchError, forkJoin, of, switchMap, tap } from 'rxjs';
 
+import { AddToCartEvent } from '@app/model/add-to-cart-event.model';
 import { AuthService } from '@app/services/auth.service';
 import { Breadcrumb } from '@app/components/breadcrumb/breadcrumb';
 import { Breadcrumb as BreadcrumbItem } from '@app/model/breadcrumb.model';
@@ -13,6 +10,7 @@ import { CartService } from '@app/services/cart.service';
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { Product } from '@app/model/product.model';
+import { ProductDetailsSection } from '@app/components/sections/product-details-section/product-details-section';
 import { ProductService } from '@app/services/product.service';
 import { RelatedProductSection } from '@app/components/sections/related-product-section/related-product-section';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';

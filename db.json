@@ -516,7 +516,7 @@
       "shortDescription": "Tomates savoureuses cueillies à maturité.",
       "price": 4.5,
       "unit": "kg",
-      "stock": 25,
+      "stock": 5,
       "stockStatus": "IN_STOCK",
       "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
       "images": [
@@ -534,34 +534,6 @@
       ],
       "createdAt": "2026-12-05T13:55",
       "id": "tRwfD8on9g4"
-    },
-    {
-      "reference": "FM-204",
-      "slug": "tomates-anciennes-de-plein-champ",
-      "name": "Tomates anciennes de plein champ",
-      "category": "fruits",
-      "description": "Variétés anciennes cultivées sans pesticides de synthèse, idéales en salade ou en coulis maison.",
-      "shortDescription": "Tomates savoureuses cueillies à maturité.",
-      "price": 4.5,
-      "unit": "kg",
-      "stock": 2,
-      "stockStatus": "IN_STOCK",
-      "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
-      "images": [
-        "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80"
-      ],
-      "isOrganic": true,
-      "isFeatured": false,
-      "origin": "Nouvelle-Aquitaine, France",
-      "conservation": "À conserver à température ambiante, hors réfrigérateur.",
-      "packaging": "Barquette kraft 1 kg",
-      "tags": [
-        "bio",
-        "saison",
-        "local"
-      ],
-      "createdAt": "2026-12-05T13:55",
-      "id": "mUqJpnafvJQ"
     }
   ],
   "categories": [

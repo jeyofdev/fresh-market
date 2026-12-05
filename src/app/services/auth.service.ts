@@ -2,25 +2,14 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, map, of, switchMap, throwError } from 'rxjs';
 
+import { AuthResult } from '@app/model/auth-result.model';
 import { AuthUser } from '@app/model/auth.model';
+import { JsonServerUser } from '@app/model/json-server-user.model';
 import { LocalStorageService } from '@app/services/local-storage.service';
 import { UserRole } from '@app/types/type';
 
 export const STORAGE_KEY = 'freshmarket_user';
 const USERS_API_URL = 'http://localhost:3000/users';
-
-export interface JsonServerUser {
-  id?: string | number;
-  fullName: string;
-  email: string;
-  password: string;
-  role: 'USER' | 'ADMIN';
-}
-
-export interface AuthResult {
-  success: boolean;
-  error?: string;
-}
 
 @Injectable({
   providedIn: 'root',

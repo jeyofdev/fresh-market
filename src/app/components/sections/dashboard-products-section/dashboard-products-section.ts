@@ -1,24 +1,11 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
+import { AdminCategoryRow } from '@app/model/admin-category-row.model';
+import { AdminProductRow } from '@app/model/admin-product-row.model';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
-import { CategoryTable } from '@app/components/table/category-table/category-table';
 import { FormsModule } from '@angular/forms';
 import { ProductTable } from '@app/components/table/product-table/product-table';
 import { RouterLink } from '@angular/router';
-
-export interface AdminProductRow {
-  id: string | number;
-  title: string;
-  category: string;
-  price: number;
-  stock: number;
-  unit?: string;
-}
-
-export interface AdminCategoryRow {
-  id?: string | number;
-  title: string;
-}
 
 export type AdminTab = 'products' | 'categories';
 

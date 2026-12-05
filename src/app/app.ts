@@ -4,16 +4,14 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { catchError, filter, map, of, startWith } from 'rxjs';
 
 import { AuthService } from '@app/services/auth.service';
-import { AuthUser } from '@app/model/auth.model';
 import { CartService } from '@app/services/cart.service';
 import { Footer } from './components/footer/footer';
-import { HlmButtonImports } from '@app/components/ui/button/src';
 import { Navbar } from './components/header/navbar/navbar';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HlmButtonImports, Navbar, Footer],
+  imports: [RouterOutlet, Navbar, Footer],
   templateUrl: './app.html',
 })
 export class App {

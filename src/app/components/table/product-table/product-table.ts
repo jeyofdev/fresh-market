@@ -1,5 +1,7 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
+import { AdminCategoryFilterOption } from '@app/model/admin-category-filter-option';
+import { AdminProductRow } from '@app/model/admin-product-row.model';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductPagination } from '@app/components/pagination/pagination';
@@ -9,20 +11,6 @@ import { TableHead } from '@app/components/ui/table/table-head/table-head';
 import { TableRowActions } from '@app/components/ui/table/table-row-actions/table-row-actions';
 import { TableRowEmpty } from '@app/components/ui/table/table-row-empty/table-row-empty';
 import { TableTitle } from '@app/components/ui/table/table-title/table-title';
-
-export interface AdminProductRow {
-  id: string | number;
-  title: string;
-  category: string;
-  price: number;
-  stock: number;
-  unit?: string;
-}
-
-export interface AdminCategoryFilterOption {
-  id?: string | number;
-  title: string;
-}
 
 @Component({
   selector: 'app-product-table',

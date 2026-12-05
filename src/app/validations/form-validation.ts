@@ -1,9 +1,5 @@
+import { FieldValidationRule } from '@app/model/field-validation-rule.model';
 import { ValidationErrors } from '@angular/forms';
-
-export interface FieldValidationRule {
-  messages: Record<string, string>;
-  fallbackMessage?: string;
-}
 
 export function getFieldErrorMessage<TField extends string, TRule extends FieldValidationRule>(
   validations: Record<TField, TRule>,

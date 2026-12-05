@@ -1,5 +1,6 @@
-import { Component, computed, effect, input, output, signal } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 
+import { CategoryProductLink } from '@app/model/category-product-link.model';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { FormsModule } from '@angular/forms';
 import { TableCell } from '@app/components/ui/table/table-cell/table-cell';
@@ -7,15 +8,6 @@ import { TableHead } from '@app/components/ui/table/table-head/table-head';
 import { TableRowActions } from '@app/components/ui/table/table-row-actions/table-row-actions';
 import { TableRowEmpty } from '@app/components/ui/table/table-row-empty/table-row-empty';
 import { TableTitle } from '@app/components/ui/table/table-title/table-title';
-
-export interface AdminCategoryRow {
-  id?: string | number;
-  title: string;
-}
-
-export interface CategoryProductLink {
-  category?: string;
-}
 
 @Component({
   selector: 'app-category-table',

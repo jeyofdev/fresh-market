@@ -1,17 +1,7 @@
 import { Component, computed, input, signal } from '@angular/core';
 
 import { CurrencyPipe } from '@angular/common';
-
-export interface ProductPreviewData {
-  name?: string;
-  category?: string;
-  shortDescription?: string;
-  description?: string;
-  price?: number;
-  unit?: string;
-  stock?: number;
-  image?: string;
-}
+import { ProductPreviewData } from '@app/model/product-preview-data.model';
 
 const DEFAULT_PREVIEW_IMAGE =
   'https://lh3.googleusercontent.com/aida/ALJJyrBATKBGZMIoRJmTOa49S-QU2mTaRgp25cbXtel6_9k4O0lA1aSM-uZyGJNigLm2vvluA8dDA5j8IwOD9M0j91tmxgYx_4vqQjRlsCGCPyVpdSgYb8G9OJg14QQL7l9ZbbsyEHbQZqKxR2oMDnEpg7tVotnzxtxLg5soOmkyjSM8aN7jRk8GjzET_WhD1Ara-Sw_sX_G_Wr934RbXMkGK3NIjYc7EMk_byqmakbJEpzVgvRwjqm5VCqioOV2oQ';

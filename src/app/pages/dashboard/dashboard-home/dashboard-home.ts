@@ -1,20 +1,16 @@
-import {
-  AdminCategoryRow,
-  AdminProductRow,
-  DashboardProductsSection,
-} from '@app/components/sections/dashboard-products-section/dashboard-products-section';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
-import {
-  DeleteModal,
-  DeleteProductModalItem,
-} from '@app/components/modal/delete-product-modal/delete-product-modal';
 import { Router, RouterLink } from '@angular/router';
 import { finalize, tap } from 'rxjs';
 
+import { AdminCategoryRow } from '@app/model/admin-category-row.model';
+import { AdminProductRow } from '@app/model/admin-product-row.model';
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { DashboardHeader } from '@app/components/sections/dashboard-header-section/dashboard-header-section';
 import { DashboardProductStatsSection } from '@app/components/sections/dashboard-product-stats-section/dashboard-product-stats-section';
+import { DashboardProductsSection } from '@app/components/sections/dashboard-products-section/dashboard-products-section';
+import { DeleteModal } from '@app/components/modal/delete-product-modal/delete-product-modal';
+import { DeleteProductModalItem } from '@app/model/delete-product-modal-item.model';
 import { Product } from '@app/model/product.model';
 import { ProductService } from '@app/services/product.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';

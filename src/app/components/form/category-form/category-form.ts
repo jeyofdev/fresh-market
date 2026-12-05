@@ -8,14 +8,13 @@ import { FormsModule, NgForm, ValidationErrors } from '@angular/forms';
 import { Button } from '@app/components/ui/button/button/button';
 import { CategoryFormField } from '@app/types/type';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
-import { FormResetButton } from '@app/components/button/form-reset-button/form-reset-button';
 import { FormSubmitButton } from '@app/components/button/form-submit-button/form-submit-button';
 import { SaveCategory } from '@app/model/save-category';
 import { TextField } from '@app/components/ui/form/text-field/text-field';
 
 @Component({
   selector: 'app-category-form',
-  imports: [FormsModule, TextField, FormResetButton, FormSubmitButton, Button],
+  imports: [FormsModule, TextField, FormSubmitButton, Button],
   templateUrl: './category-form.html',
 })
 export class CategoryForm {

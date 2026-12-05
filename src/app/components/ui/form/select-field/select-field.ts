@@ -2,12 +2,7 @@ import { Component, computed, forwardRef, input, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ValidationErrors } from '@angular/forms';
 
 import { FormErrors } from '../form-errors/form-errors';
-
-export interface SelectOption {
-  value: string;
-  label: string;
-  disabled?: boolean;
-}
+import { SelectOption } from '@app/model/select-option.model';
 
 @Component({
   selector: 'app-select-field',

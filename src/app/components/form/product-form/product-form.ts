@@ -5,39 +5,18 @@ import {
   getProductFieldErrorMessage,
 } from '@app/validations/product-form.validation';
 import { ProductCategory, ProductFormField, ProductFormMode, StockStatus } from '@app/types/type';
-import { SelectField, SelectOption } from '../../ui/form/select-field/select-field';
 
 import { Button } from '@app/components/ui/button/button/button';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { CheckboxField } from '@app/components/ui/form/checkbox-field/checkbox-field';
-import { FormResetButton } from '@app/components/button/form-reset-button/form-reset-button';
 import { FormSubmitButton } from '@app/components/button/form-submit-button/form-submit-button';
 import { Product } from '@app/model/product.model';
+import { ProductFormValues } from '@app/model/product-form-values.model';
 import { SaveProduct } from '@app/model/save-product.model';
+import { SelectField } from '@app/components/ui/form/select-field/select-field';
+import { SelectOption } from '@app/model/select-option.model';
 import { TextField } from '../../ui/form/text-field/text-field';
 import { TextareaField } from '@app/components/ui/form/textarea-field/textarea-field';
-
-export interface ProductFormValues {
-  reference: string;
-  slug: string;
-  name: string;
-  category: string;
-  price: number | null;
-  unit: string;
-  stock: number | null;
-  stockStatus: string;
-  image: string;
-  images: string;
-  shortDescription: string;
-  description: string;
-  origin: string;
-  conservation: string;
-  packaging: string;
-  tags: string;
-  isOrganic: boolean;
-  isFeatured: boolean;
-  createdAt: string;
-}
 
 @Component({
   selector: 'app-product-form',

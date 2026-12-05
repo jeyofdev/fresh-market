@@ -2,18 +2,7 @@ import { Component, computed, input, output } from '@angular/core';
 
 import { ConfirmModal } from '@app/components/ui/modal/confirm-modal/confirm-modal';
 import { CurrencyPipe } from '@angular/common';
-
-export interface DeleteProductModalItem {
-  id?: string | number;
-  reference?: string;
-  name?: string;
-  title?: string;
-  category?: string;
-  price?: number;
-  unit?: string;
-  stock?: number;
-  image?: string;
-}
+import { DeleteProductModalItem } from '@app/model/delete-product-modal-item.model';
 
 const DEFAULT_DELETE_PRODUCT_IMAGE =
   'https://lh3.googleusercontent.com/aida/ALJJyrB15lEu03w0eiMMjGA9Ig9ClbD2HJHVlqeUrwq3mPU3Y8vUgdGxk-uF8UpzuCRZ2y9m2YBayVcr76B7UixSfdHKHgPBDqNc3SUcQSc2cltW5P6t33Rr0YnHkG85rPsr3iz13IgJYu0UySZ2GSEc9UU8CBx6CPyGks6t7Hhvx9ChXfp01knvpQI_eWSt0Qgq805MGIMv6egb6md7TZy6u3VLN_mjXPvXKeQ9OzyLQFAs8lPtNyNRNXHu2XgqiA';

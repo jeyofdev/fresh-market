@@ -1,9 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import {
-  SimulatedCardPayment,
-  SimulatedPaymentResult,
-} from '@app/components/simulated-card-payment/simulated-card-payment';
 
 import { AuthService } from '@app/services/auth.service';
 import { CartEmptyCard } from '@app/components/card/cart-empty-card/cart-empty-card';
@@ -13,11 +9,20 @@ import { CartService } from '@app/services/cart.service';
 import { CartSummaryCard } from '@app/components/card/cart-summary-card/cart-summary-card';
 import { OrderConfirmedCard } from '@app/components/card/order-confirmed-card/order-confirmed-card';
 import { OrderService } from '@app/services/orders.service';
+import { SimulatedCardPayment } from '@app/components/simulated-card-payment/simulated-card-payment';
+import { SimulatedPaymentResult } from '@app/model/simulated-payment-result.model';
 import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-cart',
-  imports: [RouterLink, SimulatedCardPayment, CartProductCard, CartSummaryCard, CartEmptyCard, OrderConfirmedCard],
+  imports: [
+    RouterLink,
+    SimulatedCardPayment,
+    CartProductCard,
+    CartSummaryCard,
+    CartEmptyCard,
+    OrderConfirmedCard,
+  ],
   templateUrl: './cart.html',
 })
 export class Cart {

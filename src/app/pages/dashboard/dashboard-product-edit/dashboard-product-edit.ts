@@ -1,10 +1,6 @@
 import { ActivatedRoute, Router } from '@angular/router';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
 import { EMPTY, map, switchMap, tap } from 'rxjs';
-import {
-  ProductPreview,
-  ProductPreviewData,
-} from '@app/components/card/product-preview/product-preview';
 
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
@@ -12,6 +8,8 @@ import { DashboardBreadcrumb } from '@app/components/breadcrumb/dashboard-breadc
 import { DashboardHeader } from '@app/components/sections/dashboard-header-section/dashboard-header-section';
 import { Product } from '@app/model/product.model';
 import { ProductForm } from '@app/components/form/product-form/product-form';
+import { ProductPreview } from '@app/components/card/product-preview/product-preview';
+import { ProductPreviewData } from '@app/model/product-preview-data.model';
 import { ProductService } from '@app/services/product.service';
 import { SaveProduct } from '@app/model/save-product.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -113,7 +111,7 @@ export class DashboardProductEdit {
   onSave(payload: SaveProduct): void {
     this.formValues.set({ ...payload });
 
-    this.productService.save(payload).subscribe({
+    this.productService.update(this.productId(), payload).subscribe({
       next: () => {
         this.router.navigateByUrl('/dashboard');
       },

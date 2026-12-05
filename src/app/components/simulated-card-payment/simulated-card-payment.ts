@@ -12,15 +12,8 @@ import { Stripe, StripeCardElement, StripeElements, loadStripe } from '@stripe/s
 
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { SimulatedPaymentResult } from '@app/model/simulated-payment-result.model';
 import { environment } from '../../../environments/environment';
-
-export interface SimulatedPaymentResult {
-  success: boolean;
-  last4: string;
-  brand: string;
-  paymentMethodId?: string;
-  message?: string;
-}
 
 @Component({
   selector: 'app-simulated-card-payment',

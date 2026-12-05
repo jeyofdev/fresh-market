@@ -12,30 +12,17 @@ import {
 import { finalize, tap } from 'rxjs';
 
 import { CategoryForm } from '@app/components/form/category-form/category-form';
+import { CategoryRowLike } from '@app/model/category-row-like.model';
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
 import { CategoryTable } from '@app/components/table/category-table/category-table';
 import { DashboardHeader } from '@app/components/sections/dashboard-header-section/dashboard-header-section';
 import { DeleteCategoryModal } from '@app/components/modal/delete-category-modal/delete-category-modal';
+import { LegacyCategoryFormEvent } from '@app/model/legacy-category-form-event.model';
 import { Product } from '@app/model/product.model';
 import { ProductService } from '@app/services/product.service';
 import { SaveCategory } from '@app/model/save-category';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-
-export interface LegacyCategoryFormEvent {
-  name: string;
-  editingId?: string | number;
-}
-
-export interface LegacyCategoryRowEvent {
-  id: string | number;
-  title: string;
-}
-
-export interface CategoryRowLike {
-  id?: string | number;
-  title?: string;
-}
 
 @Component({
   selector: 'app-dashboard-categories',

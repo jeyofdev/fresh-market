@@ -1,19 +1,10 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
+import { AddToCartEvent } from '@app/model/add-to-cart-event.model';
 import { Button } from '@app/components/ui/button/button/button';
 import { CurrencyPipe } from '@angular/common';
 import { Product } from '@app/model/product.model';
-
-export interface ProductHighlight {
-  icon: string;
-  title: string;
-  subtitle: string;
-}
-
-export interface AddToCartEvent {
-  product: Product;
-  quantity: number;
-}
+import { ProductHighlight } from '@app/model/product-highlight.model';
 
 const DEFAULT_HIGHLIGHTS: ProductHighlight[] = [
   { icon: 'eco', title: 'Agriculture bio', subtitle: 'Sans traitement' },

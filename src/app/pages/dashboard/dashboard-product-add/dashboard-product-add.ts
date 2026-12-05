@@ -1,8 +1,4 @@
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
-import {
-  ProductPreview,
-  ProductPreviewData,
-} from '@app/components/card/product-preview/product-preview';
 
 import { CategoryService } from '@app/services/category.service';
 import { CategoryShowcaseItem } from '@app/model/category-showcase-item.model';
@@ -11,6 +7,8 @@ import { DashboardHeader } from '@app/components/sections/dashboard-header-secti
 import { FormsModule } from '@angular/forms';
 import { Product } from '@app/model/product.model';
 import { ProductForm } from '@app/components/form/product-form/product-form';
+import { ProductPreview } from '@app/components/card/product-preview/product-preview';
+import { ProductPreviewData } from '@app/model/product-preview-data.model';
 import { ProductService } from '@app/services/product.service';
 import { Router } from '@angular/router';
 import { SaveProduct } from '@app/model/save-product.model';
