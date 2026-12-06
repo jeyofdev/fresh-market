@@ -189,7 +189,6 @@
       "createdAt": "2026-11-18"
     },
     {
-      "id": "prod-009",
       "reference": "FM-204",
       "slug": "poivrons-tricolores",
       "name": "Poivrons Tricolores",
@@ -198,7 +197,7 @@
       "shortDescription": "Un assortiment coloré et croquant.",
       "price": 4.1,
       "unit": "kg",
-      "stock": 2,
+      "stock": 6,
       "stockStatus": "low-stock",
       "image": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=900",
       "images": [
@@ -213,7 +212,8 @@
         "Coloré",
         "Cuisine"
       ],
-      "createdAt": "2026-11-19"
+      "createdAt": "2026-11-19",
+      "id": "prod-009"
     },
     {
       "id": "prod-010",
@@ -516,7 +516,7 @@
       "shortDescription": "Tomates savoureuses cueillies à maturité.",
       "price": 4.5,
       "unit": "kg",
-      "stock": 5,
+      "stock": 2,
       "stockStatus": "IN_STOCK",
       "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
       "images": [
@@ -532,8 +532,36 @@
         "saison",
         "local"
       ],
-      "createdAt": "2026-12-05T13:55",
-      "id": "tRwfD8on9g4"
+      "createdAt": "2026-12-06T17:28",
+      "id": "6dUMcBJsnW8"
+    },
+    {
+      "reference": "FM-204",
+      "slug": "tomates-anciennes-de-plein-champ",
+      "name": "Tomates anciennes de plein champ",
+      "category": "fruits",
+      "description": "Variétés anciennes cultivées sans pesticides de synthèse, idéales en salade ou en coulis maison.",
+      "shortDescription": "Tomates savoureuses cueillies à maturité.",
+      "price": 4.5,
+      "unit": "kg",
+      "stock": 25,
+      "stockStatus": "IN_STOCK",
+      "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80"
+      ],
+      "isOrganic": true,
+      "isFeatured": false,
+      "origin": "Nouvelle-Aquitaine, France",
+      "conservation": "À conserver à température ambiante, hors réfrigérateur.",
+      "packaging": "Barquette kraft 1 kg",
+      "tags": [
+        "bio",
+        "saison",
+        "local"
+      ],
+      "createdAt": "2026-12-06T17:29",
+      "id": "B1S2D2iADpA"
     }
   ],
   "categories": [
@@ -604,35 +632,10 @@
     {
       "id": "cart-001",
       "userId": "y1r8dHYBaL8",
-      "items": [
-        {
-          "productId": "prod-002",
-          "quantity": 1
-        },
-        {
-          "productId": "prod-002",
-          "quantity": 1
-        },
-        {
-          "productId": "prod-002",
-          "quantity": 1
-        },
-        {
-          "productId": "prod-006",
-          "quantity": 1
-        },
-        {
-          "productId": "prod-006",
-          "quantity": 1
-        },
-        {
-          "productId": "prod-004",
-          "quantity": 3
-        }
-      ],
+      "items": [],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-06T17:22:06"
+      "updatedAt": "2026-12-06T17:27:37"
     },
     {
       "id": "cart-002",

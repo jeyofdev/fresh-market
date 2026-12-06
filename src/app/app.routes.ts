@@ -8,14 +8,19 @@ export const routes: Routes = [
     loadComponent: () => import('@features/product/pages/home/home').then((m) => m.Home),
   },
   {
-    path: 'auth/login',
-    loadComponent: () => import('@features/auth/pages/login/login').then((m) => m.Login),
+    path: 'auth',
     canActivate: [guestGuard],
-  },
-  {
-    path: 'auth/register',
-    loadComponent: () => import('@features/auth/pages/register/register').then((m) => m.Register),
-    canActivate: [guestGuard],
+    children: [
+      {
+        path: 'login',
+        loadComponent: () => import('@features/auth/pages/login/login').then((m) => m.Login),
+      },
+      {
+        path: 'register',
+        loadComponent: () =>
+          import('@features/auth/pages/register/register').then((m) => m.Register),
+      },
+    ],
   },
   {
     path: 'product/details/:productId',
@@ -30,34 +35,36 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    loadComponent: () =>
-      import('@features/dashboard/pages/dashboard-home/dashboard-home').then(
-        (m) => m.DashboardHome,
-      ),
     canActivate: [authGuard],
-  },
-  {
-    path: 'dashboard/product/add',
-    loadComponent: () =>
-      import('@features/dashboard/pages/dashboard-product-add/dashboard-product-add').then(
-        (m) => m.DashboardProductAdd,
-      ),
-    canActivate: [authGuard],
-  },
-  {
-    path: 'dashboard/product/edit/:id',
-    loadComponent: () =>
-      import('@features/dashboard/pages/dashboard-product-edit/dashboard-product-edit').then(
-        (m) => m.DashboardProductEdit,
-      ),
-    canActivate: [authGuard],
-  },
-  {
-    path: 'dashboard/categories',
-    loadComponent: () =>
-      import('@features/dashboard/pages/dashboard-categories/dashboard-categories').then(
-        (m) => m.DashboardCategories,
-      ),
-    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('@features/dashboard/pages/dashboard-home/dashboard-home').then(
+            (m) => m.DashboardHome,
+          ),
+      },
+      {
+        path: 'product/add',
+        loadComponent: () =>
+          import('@features/dashboard/pages/dashboard-product-add/dashboard-product-add').then(
+            (m) => m.DashboardProductAdd,
+          ),
+      },
+      {
+        path: 'product/edit/:id',
+        loadComponent: () =>
+          import('@features/dashboard/pages/dashboard-product-edit/dashboard-product-edit').then(
+            (m) => m.DashboardProductEdit,
+          ),
+      },
+      {
+        path: 'categories',
+        loadComponent: () =>
+          import('@features/dashboard/pages/dashboard-categories/dashboard-categories').then(
+            (m) => m.DashboardCategories,
+          ),
+      },
+    ],
   },
 ];
