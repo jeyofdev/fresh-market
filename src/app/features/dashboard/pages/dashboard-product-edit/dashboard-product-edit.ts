@@ -1,9 +1,9 @@
 import { ActivatedRoute, Router } from '@angular/router';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
-import { EMPTY, map, switchMap, tap } from 'rxjs';
+import { EMPTY, switchMap, tap } from 'rxjs';
 
-import { CategoryService } from '@features/category/services/category.service';
 import { Category } from '@features/category/models/category.model';
+import { CategoryService } from '@features/category/services/category.service';
 import { DashboardBreadcrumb } from '@features/dashboard/components/dashboard/dashboard-breadcrumb/dashboard-breadcrumb';
 import { DashboardHeader } from '@features/dashboard/components/section/dashboard-header-section/dashboard-header-section';
 import { Product } from '@features/product/models/product.model';

@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 
 import { Product } from '@features/product/models/product.model';
 import { ProductCard } from '@features/product/components/card/product-card/product-card';

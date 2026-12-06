@@ -7,7 +7,6 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 
 import { AuthService } from '@core/services/auth/auth.service';
@@ -19,6 +18,7 @@ import { ProductCard } from '@features/product/components/card/product-card/prod
 import { ProductHeroSection } from '@features/product/components/section/hero-section/product-hero-section/product-hero-section';
 import { ProductListSection } from '@features/product/components/section/product-list-section/product-list-section';
 import { ProductService } from '@features/product/services/product.service';
+import { Router } from '@angular/router';
 import { SortOption } from '@shared/types/type';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 

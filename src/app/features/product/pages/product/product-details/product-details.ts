@@ -1,6 +1,6 @@
 import { ActivatedRoute, Router } from '@angular/router';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
-import { catchError, forkJoin, of, switchMap, tap } from 'rxjs';
+import { catchError, of, switchMap, tap } from 'rxjs';
 
 import { AddToCart } from '@features/cart/model/add-to-cart.model';
 import { AuthService } from '@core/services/auth/auth.service';

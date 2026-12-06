@@ -21,7 +21,9 @@
       "@app/*": ["./src/app/*"],
       "@chadcn/button": ["./src/app/shared/ui/button/src/index.ts"],
       "@chadcn/utils": ["./src/app/shared/ui/utils/src/index.ts"]
-    }
+    },
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

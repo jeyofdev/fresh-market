@@ -1,5 +1,4 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { map, tap } from 'rxjs';
+import { Component, inject, input, output, signal } from '@angular/core';
 
 import { CategoryService } from '@features/category/services/category.service';
 import { PriceRange } from '@shared/models/price-range.model';
@@ -7,6 +6,7 @@ import { ProductFilters } from '@features/product/components/section/product-fil
 import { ProductList } from '@features/product/components/product-list/product-list';
 import { ProductPagination } from '@shared/ui/pagination/pagination';
 import { SortOption } from '@shared/types/type';
+import { tap } from 'rxjs';
 
 @Component({
   selector: 'app-product-list-section',
