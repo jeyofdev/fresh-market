@@ -618,12 +618,10 @@
     {
       "id": "cart-001",
       "userId": "y1r8dHYBaL8",
-      "items": [
-        "prod-002"
-      ],
+      "items": [],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-05T13:09:00"
+      "updatedAt": "2026-12-05T17:07:10"
     },
     {
       "id": "cart-002",
@@ -882,6 +880,30 @@
       },
       "createdAt": "2026-12-05T11:20:00.391Z",
       "id": "v5W0mKP_oBg"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-002",
+          "title": "Fraises Gariguette",
+          "quantity": 1,
+          "unitPrice": 5.2
+        }
+      ],
+      "subtotal": 5.2,
+      "deliveryFee": 4.9,
+      "total": 10.100000000000001,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UjMQU9XEmYHzXn3PlsCD1CA",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-05T17:07:10.585Z",
+      "id": "AsFbHNDK7do"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

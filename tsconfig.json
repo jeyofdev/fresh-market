@@ -13,13 +13,13 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
+      "@core/*": ["./src/app/core/*"],
+      "@shared/*": ["./src/app/shared/*"],
+      "@layout/*": ["./src/app/layout/*"],
+      "@features/*": ["./src/app/features/*"],
       "@app/*": ["./src/app/*"],
-      "@pages/*": ["./src/app/pages/*"],
-      "@components/*": ["./src/app/components/*"],
-      "@services/*": ["./src/app/services/*"],
-
-      "@chadcn/button": ["./src/app/components/ui/button/src/index.ts"],
-      "@chadcn/utils": ["./src/app/components/ui/utils/src/index.ts"]
+      "@chadcn/button": ["./src/app/shared/ui/button/src/index.ts"],
+      "@chadcn/utils": ["./src/app/shared/ui/utils/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

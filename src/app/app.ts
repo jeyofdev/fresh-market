@@ -1,12 +1,12 @@
-import { ActiveRouteType, HeaderVariant } from '@app/types/type';
+import { ActiveRouteType, HeaderVariant } from '@shared/types/type';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { catchError, filter, map, of, startWith } from 'rxjs';
 
-import { AuthService } from '@app/services/auth.service';
-import { CartService } from '@app/services/cart.service';
-import { Footer } from './components/footer/footer';
-import { Navbar } from './components/header/navbar/navbar';
+import { AuthService } from '@core/services/auth/auth.service';
+import { CartService } from '@features/cart/services/cart.service';
+import { Footer } from '@layout/footer/footer';
+import { Navbar } from '@layout/header/navbar/navbar';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
