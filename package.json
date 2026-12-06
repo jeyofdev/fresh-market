@@ -5,7 +5,7 @@
     "ng": "ng",
     "generate-env:dev": "NODE_ENV=development node scripts/generate-env.mjs",
     "generate-env:prod": "NODE_ENV=production node scripts/generate-env.mjs",
-    "start": "npm run generate-env:dev && ng serve --configuration development --port 4200 -o",
+    "start": "npm run generate-env:dev && npm run generate-env:prod && ng serve --configuration development --port 4200 -o",
     "build": "npm run generate-env:prod && ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

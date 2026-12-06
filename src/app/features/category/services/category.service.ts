@@ -4,13 +4,14 @@ import { SaveCategory, UpdateCategory } from '@features/dashboard/models/save-ca
 
 import { Category } from '@features/category/models/category.model';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '@environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CategoryService {
   private httpClient: HttpClient = inject(HttpClient);
-  private BASE_URL = 'http://localhost:3000';
+  private BASE_URL = environment.apiUrl;
 
   findAll(): Observable<Category[]> {
     return this.httpClient

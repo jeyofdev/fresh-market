@@ -1,11 +1,12 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, forkJoin, of, throwError } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
 
 import { AuthService } from '@core/services/auth/auth.service';
 import { CartDocument } from '@features/cart/model/cart-document.model';
 import { CartItemView } from '@features/cart/model/cart-item-model';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '@environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +14,7 @@ import { CartItemView } from '@features/cart/model/cart-item-model';
 export class CartService {
   private readonly httpClient = inject(HttpClient);
   private readonly authService = inject(AuthService);
-  private readonly BASE_URL = 'http://localhost:3000';
+  private readonly BASE_URL = environment.apiUrl;
 
   readonly activeCart = signal<CartDocument | null>(null);
 

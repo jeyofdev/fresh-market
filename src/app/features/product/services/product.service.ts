@@ -4,13 +4,14 @@ import { Observable, map } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Product } from '@features/product/models/product.model';
 import { SaveProduct } from '@features/dashboard/models/save-product.model';
+import { environment } from '@environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProductService {
   private httpClient: HttpClient = inject(HttpClient);
-  private BASE_URL = 'http://localhost:3000';
+  private BASE_URL = environment.apiUrl;
 
   findAll(): Observable<Product[]> {
     return this.httpClient

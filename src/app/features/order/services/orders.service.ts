@@ -4,13 +4,14 @@ import { CreateOrderPayload } from '@features/order/models/save-order-payload.mo
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { OrderDocument } from '@features/order/models/order-document.model';
+import { environment } from '@environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class OrderService {
   private readonly httpClient = inject(HttpClient);
-  private readonly BASE_URL = 'http://localhost:3000';
+  private readonly BASE_URL = environment.apiUrl;
 
   createOrder(payload: CreateOrderPayload): Observable<OrderDocument> {
     return this.httpClient.post<OrderDocument>(`${this.BASE_URL}/orders`, payload);

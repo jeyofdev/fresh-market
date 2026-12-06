@@ -17,6 +17,7 @@
       "@shared/*": ["./src/app/shared/*"],
       "@layout/*": ["./src/app/layout/*"],
       "@features/*": ["./src/app/features/*"],
+      "@environments/*": ["./src/environments/*"],
       "@app/*": ["./src/app/*"],
       "@chadcn/button": ["./src/app/shared/ui/button/src/index.ts"],
       "@chadcn/utils": ["./src/app/shared/ui/utils/src/index.ts"]

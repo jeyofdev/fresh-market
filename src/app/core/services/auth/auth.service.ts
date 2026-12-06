@@ -7,9 +7,10 @@ import { AuthUser } from '@features/auth/models/auth.model';
 import { JsonServerUser } from '@core/models/json-server-user.model';
 import { LocalStorageService } from '@core/services/local-storage/local-storage.service';
 import { UserRole } from '@shared/types/type';
+import { environment } from '@environments/environment';
 
 export const STORAGE_KEY = 'freshmarket_user';
-const USERS_API_URL = 'http://localhost:3000/users';
+const USERS_API_URL = `${environment.apiUrl}/users`;
 
 @Injectable({
   providedIn: 'root',
