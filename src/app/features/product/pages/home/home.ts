@@ -164,7 +164,7 @@ export class Home {
     this.submittingProductId.set(id);
     this.cartItemAdded.set(product);
 
-    this.cartService.addProductIdToCart(id).subscribe({
+    this.cartService.addProductIdToCart(id, 1).subscribe({
       next: () => {
         this.submittingProductId.set(null);
       },

@@ -7,8 +7,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { Breadcrumb } from '@shared/ui/breadcrumb/breadcrumb';
 import { Breadcrumb as BreadcrumbItem } from '@shared/models/breadcrumb.model';
 import { CartService } from '@features/cart/services/cart.service';
-import { CategoryService } from '@features/category/services/category.service';
 import { Category } from '@features/category/models/category.model';
+import { CategoryService } from '@features/category/services/category.service';
 import { Product } from '@features/product/models/product.model';
 import { ProductDetailsSection } from '@features/product/components/section/product-details-section/product-details-section';
 import { ProductService } from '@features/product/services/product.service';
@@ -161,7 +161,7 @@ export class ProductDetails {
     this.isAddingToCart.set(true);
     this.addedToCart.set(false);
 
-    this.cartService.addProductIdToCart(String(event.product.id)).subscribe({
+    this.cartService.addProductIdToCart(String(event.product.id), event.quantity).subscribe({
       next: () => {
         this.isAddingToCart.set(false);
         this.addedToCart.set(true);

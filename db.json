@@ -598,20 +598,6 @@
       "password": "Admin123",
       "role": "ADMIN",
       "id": "sdLS-xNHToQ"
-    },
-    {
-      "fullName": "tototototot",
-      "email": "cccc@test.fr",
-      "password": "123456",
-      "role": "USER",
-      "id": "8t5_4hcSdXo"
-    },
-    {
-      "fullName": "gyhg",
-      "email": "ytgy@test.fr",
-      "password": "12345678",
-      "role": "USER",
-      "id": "1JJkV_fPz8k"
     }
   ],
   "carts": [
@@ -619,11 +605,34 @@
       "id": "cart-001",
       "userId": "y1r8dHYBaL8",
       "items": [
-        "iovmecnAneA"
+        {
+          "productId": "prod-002",
+          "quantity": 1
+        },
+        {
+          "productId": "prod-002",
+          "quantity": 1
+        },
+        {
+          "productId": "prod-002",
+          "quantity": 1
+        },
+        {
+          "productId": "prod-006",
+          "quantity": 1
+        },
+        {
+          "productId": "prod-006",
+          "quantity": 1
+        },
+        {
+          "productId": "prod-004",
+          "quantity": 3
+        }
       ],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-06T17:03:48"
+      "updatedAt": "2026-12-06T17:22:06"
     },
     {
       "id": "cart-002",

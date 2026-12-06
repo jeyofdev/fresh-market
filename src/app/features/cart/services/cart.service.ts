@@ -20,8 +20,16 @@ export class CartService {
 
   readonly cartProductIds = computed<string[]>(() => {
     const items = this.activeCart()?.items;
+
     if (!Array.isArray(items)) return [];
-    return items.map((item) => String(item).trim()).filter(Boolean);
+
+    return items
+      .map((item) =>
+        typeof item === 'string' || typeof item === 'number'
+          ? String(item).trim()
+          : String(item.productId).trim(),
+      )
+      .filter(Boolean);
   });
 
   readonly cartCount = computed<number>(() => {
@@ -140,12 +148,17 @@ export class CartService {
     );
   }
 
-  addProductIdToCart(productId: string | number): Observable<CartDocument> {
+  addProductIdToCart(productId: string | number, quantity: number): Observable<CartDocument> {
     const cleanProductId = String(productId).trim();
+    const cleanQuantity = Math.floor(Number(quantity));
     const userId = this.authService.currentUser()?.id;
 
     if (!cleanProductId) {
       return throwError(() => new Error('Identifiant produit manquant.'));
+    }
+
+    if (!Number.isSafeInteger(cleanQuantity) || cleanQuantity < 1) {
+      return throwError(() => new Error('Quantité invalide.'));
     }
 
     if (userId === undefined || userId === null || String(userId).trim() === '') {
@@ -154,13 +167,32 @@ export class CartService {
 
     return this.resolveTargetCart(userId).pipe(
       switchMap((cart) => {
-        const currentItems = Array.isArray(cart.items)
-          ? cart.items.map((item) => String(item).trim())
-          : [];
+        const currentItems = Array.isArray(cart.items) ? cart.items : [];
 
-        const nextItems = currentItems.includes(cleanProductId)
-          ? currentItems
-          : [...currentItems, cleanProductId];
+        const nextItems = currentItems.map((item) => {
+          if (typeof item === 'string' || typeof item === 'number') {
+            return {
+              productId: String(item).trim(),
+              quantity: 1,
+            };
+          }
+
+          return {
+            productId: String(item.productId).trim(),
+            quantity: Number(item.quantity) || 1,
+          };
+        });
+
+        const existingItem = nextItems.find((item) => item.productId === cleanProductId);
+
+        if (existingItem) {
+          existingItem.quantity += cleanQuantity;
+        } else {
+          nextItems.push({
+            productId: cleanProductId,
+            quantity: cleanQuantity,
+          });
+        }
 
         const updatedAt = new Date().toISOString().slice(0, 19);
 
@@ -188,11 +220,16 @@ export class CartService {
 
     return this.resolveTargetCart(userId).pipe(
       switchMap((cart) => {
-        const currentItems = Array.isArray(cart.items)
-          ? cart.items.map((item) => String(item).trim())
-          : [];
+        const currentItems = Array.isArray(cart.items) ? cart.items : [];
 
-        const nextItems = currentItems.filter((id) => id !== cleanProductId);
+        const nextItems = currentItems
+          .map((item) =>
+            typeof item === 'string' || typeof item === 'number'
+              ? { productId: String(item).trim(), quantity: 1 }
+              : item,
+          )
+          .filter((item) => item.productId !== cleanProductId);
+
         const updatedAt = new Date().toISOString().slice(0, 19);
 
         return this.httpClient
