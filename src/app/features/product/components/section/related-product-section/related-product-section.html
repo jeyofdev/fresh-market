@@ -22,7 +22,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
       @for (product of displayedProducts(); track product.id) {
-        <app-product-card [product]="product" [showBadge]="true"></app-product-card>
+        <app-product-card [showAddToCartButton]="showAddToCartButton()" [product]="product" [showBadge]="true"></app-product-card>
       }
     </div>
   </section>

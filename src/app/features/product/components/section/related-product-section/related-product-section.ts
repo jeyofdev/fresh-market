@@ -14,6 +14,7 @@ export class RelatedProductSection {
   products = input.required<Product[]>();
   currentProductId = input<string | null>(null);
   showBadge = input<boolean>(false);
+  showAddToCartButton = input<boolean>(false);
 
   maxItems = input<number>(3);
   heading = input<string>('À associer avec votre panier');

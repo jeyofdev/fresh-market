@@ -36,6 +36,8 @@ export class ProductDetails {
   isLoading: WritableSignal<boolean> = signal<boolean>(true);
   notFound: WritableSignal<boolean> = signal<boolean>(false);
 
+  readonly connectedUser = this.authService.currentUser();
+
   readonly isAddingToCart = signal(false);
   readonly addedToCart = signal(false);
 

@@ -5,6 +5,7 @@ import { Button } from '@shared/ui/button/button/button';
 import { CurrencyPipe } from '@angular/common';
 import { Product } from '@features/product/models/product.model';
 import { ProductHighlight } from '@features/product/models/product-highlight.model';
+import { RouterLink } from '@angular/router';
 
 const DEFAULT_HIGHLIGHTS: ProductHighlight[] = [
   { icon: 'eco', title: 'Agriculture bio', subtitle: 'Sans traitement' },
@@ -14,7 +15,7 @@ const DEFAULT_HIGHLIGHTS: ProductHighlight[] = [
 
 @Component({
   selector: 'app-product-details-section',
-  imports: [CurrencyPipe, Button],
+  imports: [CurrencyPipe, Button, RouterLink],
   templateUrl: './product-details-section.html',
 })
 export class ProductDetailsSection {
@@ -24,6 +25,7 @@ export class ProductDetailsSection {
   isInCart = input<boolean>(false);
   isSubmitting = input<boolean>(false);
   addedSuccess = input<boolean>(false);
+  showAddToCartButton = input<boolean>(false);
 
   addToCart = output<AddToCart>();
   removeFromCart = output<Product>();

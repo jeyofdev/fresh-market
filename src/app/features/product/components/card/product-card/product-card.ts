@@ -12,6 +12,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './product-card.html',
 })
 export class ProductCard {
+  showAddToCartButton = input<boolean>();
   product = input.required<Product>();
 
   showBadge = input<boolean>(false);

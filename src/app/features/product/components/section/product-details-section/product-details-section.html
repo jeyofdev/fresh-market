@@ -158,57 +158,65 @@
         </div>
       </div>
 
-      <app-button
-        buttonId="add-detail-btn"
-        [variant]="isInCart() ? 'cart-remove' : 'cart-add'"
-        spacing="large"
-        [fullWidth]="true"
-        [disabled]="(!isInCart() && maxSelectable() === 0) || isSubmitting()"
-        [icon]="
-          isInCart() ? 'remove_shopping_cart' : addedSuccess() ? 'check' : 'add_shopping_cart'
-        "
-        [label]="
-          !isInCart() && maxSelectable() === 0
-            ? 'Indisponible'
-            : isSubmitting()
-              ? isInCart()
-                ? 'Retrait en cours...'
-                : 'Ajout en cours...'
-              : isInCart()
-                ? 'Retirer du panier'
-                : addedSuccess()
-                  ? 'Ajouté au panier'
-                  : 'Ajouter au panier'
-        "
-        (clicked)="onCartAction()"
-      />
+      @if (showAddToCartButton()) {
+        <app-button
+          buttonId="add-detail-btn"
+          [variant]="isInCart() ? 'cart-remove' : 'cart-add'"
+          spacing="large"
+          [fullWidth]="true"
+          [disabled]="(!isInCart() && maxSelectable() === 0) || isSubmitting()"
+          [icon]="
+            isInCart() ? 'remove_shopping_cart' : addedSuccess() ? 'check' : 'add_shopping_cart'
+          "
+          [label]="
+            !isInCart() && maxSelectable() === 0
+              ? 'Indisponible'
+              : isSubmitting()
+                ? isInCart()
+                  ? 'Retrait en cours...'
+                  : 'Ajout en cours...'
+                : isInCart()
+                  ? 'Retirer du panier'
+                  : addedSuccess()
+                    ? 'Ajouté au panier'
+                    : 'Ajouter au panier'
+          "
+          (clicked)="onCartAction()"
+        />
+      }
     </div>
 
-    <dl
-      class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
+    <div
+      class="pt-gutter-md border-t border-light-outline-variant flex justify-between gap-gutter-md"
     >
       <div class="flex flex-col gap-gutter-xs">
-        <dt
-          data-design-text-token="label-md"
-          class="font-label text-label-md text-light-on-surface-variant"
-        >
-          Conservation
-        </dt>
-        <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+        <div class="font-label text-label-md text-light-on-surface-variant">Conservation</div>
+        <div class="font-body text-body-md text-light-on-surface">
           {{ product().conservation }}
-        </dd>
+        </div>
       </div>
+
       <div class="flex flex-col gap-gutter-xs">
-        <dt
-          data-design-text-token="label-md"
-          class="font-label text-label-md text-light-on-surface-variant"
-        >
-          Conditionnement
-        </dt>
-        <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+        <div class="font-label text-label-md text-light-on-surface-variant">Conditionnement</div>
+        <div class="font-body text-body-md text-light-on-surface">
           {{ product().packaging }}
-        </dd>
+        </div>
       </div>
-    </dl>
+
+      @if (!showAddToCartButton()) {
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button
+            type="button"
+            [routerLink]="['/dashboard/product/edit', product().id]"
+            aria-label="Modifier le produit"
+            title="Modifier"
+            class="inline-flex items-center justify-center size-10 rounded-lg text-success hover:bg-light-primary/10 transition-colors cursor-pointer"
+            (click)="$event.stopPropagation()"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true"> edit </span>
+          </button>
+        </div>
+      }
+    </div>
   </div>
 </section>

@@ -1,6 +1,6 @@
-<a
+<article
   [routerLink]="['/product/details/', product().id]"
-  class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col shadow-sm hover:border-light-primary transition-colors duration-state-change"
+  class="cursor-pointer rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col shadow-sm hover:border-light-primary transition-colors duration-state-change"
 >
   <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container-low">
     <img [src]="product().image" [alt]="product().name" class="w-full h-full object-cover" />
@@ -68,26 +68,42 @@
         {{ product().price | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
       </span>
 
-      <app-button
-        [variant]="isInCart() ? 'cart-remove' : 'cart-add'"
-        [icon]="isInCart() ? 'remove_shopping_cart' : 'add_shopping_cart'"
-        [label]="
-          !isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')
-            ? 'Indisponible'
-            : isSubmitting()
-              ? isInCart()
-                ? 'Retrait...'
-                : 'Ajout...'
-              : isInCart()
-                ? 'Retirer'
-                : 'Ajouter'
-        "
-        [disabled]="
-          (!isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')) ||
-          isSubmitting()
-        "
-        (clicked)="onCartClick($event)"
-      />
+      @if (showAddToCartButton()) {
+        <app-button
+          [variant]="isInCart() ? 'cart-remove' : 'cart-add'"
+          [icon]="isInCart() ? 'remove_shopping_cart' : 'add_shopping_cart'"
+          [label]="
+            !isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')
+              ? 'Indisponible'
+              : isSubmitting()
+                ? isInCart()
+                  ? 'Retrait...'
+                  : 'Ajout...'
+                : isInCart()
+                  ? 'Retirer'
+                  : 'Ajouter'
+          "
+          [disabled]="
+            (!isInCart() && (product().stock <= 0 || product().stockStatus === 'out-of-stock')) ||
+            isSubmitting()
+          "
+          (clicked)="onCartClick($event)"
+        />
+      }
+
+      @if (!showAddToCartButton()) {
+        <div class="flex items-center justify-end gap-gutter-sm p-gutter-m">
+          <button
+            [routerLink]="['/dashboard/product/edit/', product().id]"
+            aria-label="Modifier le produit"
+            title="Modifier"
+            class="inline-flex items-center justify-center size-10 rounded-lg text-success hover:bg-light-primary/10 transition-colors cursor-pointer"
+            (click)="$event.stopPropagation()"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+          </button>
+        </div>
+      }
     </div>
   </div>
-</a>
+</article>

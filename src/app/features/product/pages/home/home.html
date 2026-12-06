@@ -23,6 +23,7 @@
 >
   @for (product of paginatedProducts(); track product.id) {
     <app-product-card
+      [showAddToCartButton]="!connectedUser || connectedUser.role !== 'admin'"
       [product]="product"
       [isInCart]="isProductInCart(product.id)"
       [isSubmitting]="submittingProductId() === product.id"

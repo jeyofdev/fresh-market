@@ -5,18 +5,20 @@
 ></app-breadcrumb>
 
 @if (product(); as currentProduct) {
- <app-product-details-section
+  <app-product-details-section
     [product]="currentProduct"
     [categoryLabel]="categoryLabel()"
     [isInCart]="isInCart()"
     [isSubmitting]="isAddingToCart()"
     [addedSuccess]="addedToCart()"
+    [showAddToCartButton]="!connectedUser || connectedUser.role !== 'admin'"
     (addToCart)="onAddToCart($event)"
     (removeFromCart)="onRemoveFromCart($event)"
   />
 }
 
 <app-related-product-section
+  [showAddToCartButton]="!connectedUser || connectedUser.role !== 'admin'"
   [products]="relatedProducts()"
   [currentProductId]="product()?.id ?? null"
   [showBadge]="true"

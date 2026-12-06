@@ -48,6 +48,8 @@ export class Home {
 
   readonly cartProductIds = this.cartService.cartProductIds;
 
+  readonly connectedUser = this.authService.currentUser();
+
   filteredProducts = computed(() => {
     const query = this.searchQuery().trim().toLowerCase();
     const category = this.selectedCategory();
@@ -108,6 +110,7 @@ export class Home {
 
   ngOnInit(): void {
     const userId = this.authService.currentUser()?.id;
+
     if (
       userId !== undefined &&
       userId !== null &&
