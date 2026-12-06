@@ -207,6 +207,7 @@ Angular (Frontend)
 ```
 
 Les clés secrètes Stripe restent exclusivement côté serveur et ne sont jamais exposées dans l'application Angular.
+Il est necessaire d'avoir un compte de développeur auprès de [stripe](https://dashboard.stripe.com/login) pour obtenir la clé publique et secrête.
 
 ## 📜 Scripts disponibles
 
