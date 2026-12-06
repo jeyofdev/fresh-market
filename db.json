@@ -621,7 +621,7 @@
       "items": [],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-05T17:07:10"
+      "updatedAt": "2026-12-06T16:28:58"
     },
     {
       "id": "cart-002",
@@ -904,6 +904,174 @@
       },
       "createdAt": "2026-12-05T17:07:10.585Z",
       "id": "AsFbHNDK7do"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-004",
+          "title": "Avocats Hass",
+          "quantity": 1,
+          "unitPrice": 1.6
+        }
+      ],
+      "subtotal": 1.6,
+      "deliveryFee": 4.9,
+      "total": 6.5,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1Uje049XEmYHzXn3YaeFOsWI",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-06T11:53:05.416Z",
+      "id": "R8p3gsI_iV8"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-004",
+          "title": "Avocats Hass",
+          "quantity": 2,
+          "unitPrice": 1.6
+        }
+      ],
+      "subtotal": 3.2,
+      "deliveryFee": 4.9,
+      "total": 8.100000000000001,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UjhNi9XEmYHzXn3ItNLKB24",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-06T15:29:43.750Z",
+      "id": "i7vuBXN4siU"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-001",
+          "title": "Mangues Kent Bio",
+          "quantity": 1,
+          "unitPrice": 4.9
+        }
+      ],
+      "subtotal": 4.9,
+      "deliveryFee": 4.9,
+      "total": 9.8,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UjhfJ9XEmYHzXn3rI2hIz5R",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-06T15:47:54.575Z",
+      "id": "qRvuNcs-MZ0"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-001",
+          "title": "Mangues Kent Bio",
+          "quantity": 1,
+          "unitPrice": 4.9
+        }
+      ],
+      "subtotal": 4.9,
+      "deliveryFee": 4.9,
+      "total": 9.8,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1Ujhjb9XEmYHzXn3OthOpdI4",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-06T15:52:20.311Z",
+      "id": "Z6-vkZgh2Ps"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-001",
+          "title": "Mangues Kent Bio",
+          "quantity": 1,
+          "unitPrice": 4.9
+        }
+      ],
+      "subtotal": 4.9,
+      "deliveryFee": 4.9,
+      "total": 9.8,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1Ujhqi9XEmYHzXn3TQpPeSJB",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-06T15:59:41.512Z",
+      "id": "LQy2UHLY-Ug"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-002",
+          "title": "Fraises Gariguette",
+          "quantity": 1,
+          "unitPrice": 5.2
+        }
+      ],
+      "subtotal": 5.2,
+      "deliveryFee": 4.9,
+      "total": 10.100000000000001,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UjhxH9XEmYHzXn3UnUJcFPU",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-06T16:06:28.094Z",
+      "id": "3NeYYehLOLY"
+    },
+    {
+      "userId": "y1r8dHYBaL8",
+      "userEmail": "camille.laurent@freshmarket.fr",
+      "items": [
+        {
+          "productId": "prod-002",
+          "title": "Fraises Gariguette",
+          "quantity": 1,
+          "unitPrice": 5.2
+        }
+      ],
+      "subtotal": 5.2,
+      "deliveryFee": 4.9,
+      "total": 10.100000000000001,
+      "payment": {
+        "provider": "stripe-simulated",
+        "paymentMethodId": "pm_1UjiJ29XEmYHzXn386A2DxqL",
+        "brand": "visa",
+        "last4": "4242",
+        "status": "SUCCEEDED_TEST"
+      },
+      "createdAt": "2026-12-06T16:28:57.812Z",
+      "id": "Y0ejID7WZjI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

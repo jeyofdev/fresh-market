@@ -21,4 +21,14 @@ export class OrderService {
       `${this.BASE_URL}/orders?userId=${encodeURIComponent(String(userId))}`,
     );
   }
+
+  updatePaymentDescription(
+    paymentIntentId: string,
+    description: string,
+  ): Observable<{ success: boolean }> {
+    return this.httpClient.patch<{ success: boolean }>(`${this.BASE_URL}/update-description`, {
+      paymentIntentId,
+      description,
+    });
+  }
 }

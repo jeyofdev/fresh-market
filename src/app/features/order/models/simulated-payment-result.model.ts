@@ -3,5 +3,6 @@ export interface SimulatedPaymentResult {
   last4: string;
   brand: string;
   paymentMethodId?: string;
+  paymentIntentId?: string;
   message?: string;
 }

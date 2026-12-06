@@ -114,6 +114,7 @@
         @if (showPaymentForm()) {
           <app-simulated-card-payment
             [amount]="total()"
+            [email]="currentUser()?.email ?? ''"
             [disabled]="isSaving()"
             (cancel)="showPaymentForm.set(false)"
             (paymentCompleted)="onPaymentCompleted($event)"

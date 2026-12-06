@@ -23,6 +23,8 @@ import { environment } from '../../../../../../environments/environment';
 export class SimulatedCardPayment implements AfterViewInit, OnDestroy {
   amount = input.required<number>();
   disabled = input<boolean>(false);
+  email = input.required<string>();
+  paymentIntentId?: string;
 
   cancel = output<void>();
   paymentCompleted = output<SimulatedPaymentResult>();
@@ -93,35 +95,75 @@ export class SimulatedCardPayment implements AfterViewInit, OnDestroy {
     this.errorMessage.set(null);
     this.isProcessing.set(true);
 
-    const { error, paymentMethod } = await this.stripe.createPaymentMethod({
-      type: 'card',
-      card: this.cardElement,
-      billing_details: {
-        name: this.holderName.trim(),
-      },
-    });
-
-    this.isProcessing.set(false);
-
-    const last4 = paymentMethod?.card?.last4 ?? '0000';
-    const brand = paymentMethod?.card?.brand ?? 'Carte';
-
-    if (error || !paymentMethod) {
-      this.errorMessage.set(error?.message ?? 'Paiement refusé par Stripe (mode test).');
-      this.paymentCompleted.emit({
-        success: false,
-        last4,
-        brand,
-        message: error?.message,
+    try {
+      // Server-side PaymentIntent creation
+      const response = await fetch('http://localhost:3001/api/payments/create-intent', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          amount: Math.round(this.amount() * 100),
+          email: this.email(),
+          customerName: this.holderName.trim(),
+          billingName: this.holderName.trim(),
+          billingEmail: this.email(),
+        }),
       });
-      return;
-    }
 
-    this.paymentCompleted.emit({
-      success: true,
-      last4,
-      brand,
-      paymentMethodId: paymentMethod.id,
-    });
+      if (!response.ok) {
+        throw new Error('Impossible de créer le paiement Stripe.');
+      }
+
+      const { clientSecret } = await response.json();
+
+      if (!clientSecret) {
+        throw new Error('Le clientSecret Stripe est introuvable.');
+      }
+
+      // Payment method creation
+      const { error: methodError, paymentMethod } = await this.stripe.createPaymentMethod({
+        type: 'card',
+        card: this.cardElement,
+        billing_details: {
+          name: this.holderName.trim(),
+          email: this.email(),
+        },
+      });
+
+      if (methodError || !paymentMethod) {
+        throw new Error(methodError?.message ?? 'Impossible de créer le moyen de paiement.');
+      }
+
+      // Payment confirmation
+      const { error, paymentIntent } = await this.stripe.confirmCardPayment(clientSecret, {
+        payment_method: paymentMethod.id,
+      });
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      if (!paymentIntent || paymentIntent.status !== 'succeeded') {
+        throw new Error('Le paiement n’a pas été confirmé.');
+      }
+
+      // Payment confirmed: transmitting identifiers
+      this.paymentCompleted.emit({
+        success: true,
+        last4: paymentMethod.card?.last4 ?? '0000',
+        brand: paymentMethod.card?.brand ?? 'Carte',
+        paymentMethodId: paymentMethod.id,
+        paymentIntentId: paymentIntent.id,
+      });
+    } catch (error) {
+      console.error('[SimulatedCardPayment] Erreur de paiement :', error);
+
+      this.errorMessage.set(
+        error instanceof Error ? error.message : 'Une erreur est survenue pendant le paiement.',
+      );
+    } finally {
+      this.isProcessing.set(false);
+    }
   }
 }

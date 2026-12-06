@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { map, switchMap } from 'rxjs';
 
 import { AuthService } from '@core/services/auth/auth.service';
 import { CartEmptyCard } from '@features/cart/components/cards/cart-empty-card/cart-empty-card';
@@ -9,9 +10,9 @@ import { CartService } from '@features/cart/services/cart.service';
 import { CartSummaryCard } from '@features/cart/components/cards/cart-summary-card/cart-summary-card';
 import { OrderConfirmedCard } from '@features/cart/components/cards/order-confirmed-card/order-confirmed-card';
 import { OrderService } from '@features/order/services/orders.service';
+import { PaymentService } from '@features/payment/services/payment.service';
 import { SimulatedCardPayment } from '@features/cart/components/cards/simulated-card-payment/simulated-card-payment';
 import { SimulatedPaymentResult } from '@features/order/models/simulated-payment-result.model';
-import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-cart',
@@ -27,6 +28,7 @@ import { switchMap } from 'rxjs';
 })
 export class Cart {
   private readonly cartService = inject(CartService);
+  private readonly paymentService = inject(PaymentService);
   private readonly orderService = inject(OrderService);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
@@ -202,7 +204,23 @@ export class Cart {
         },
         createdAt: new Date().toISOString(),
       })
-      .pipe(switchMap(() => this.cartService.updateCartItems([])))
+      .pipe(
+        switchMap((order) => {
+          const paymentIntentId = result.paymentIntentId;
+
+          if (!paymentIntentId) {
+            throw new Error('PaymentIntent ID introuvable.');
+          }
+
+          return this.paymentService
+            .updatePaymentDescription(result.paymentIntentId!, `Commande FreshMarket - ${order.id}`)
+            .pipe(
+              switchMap(() => this.cartService.updateCartItems([])),
+              // On conserve l'objet commande pour la suite.
+              map(() => order),
+            );
+        }),
+      )
       .subscribe({
         next: () => {
           this.cartProducts.set([]);

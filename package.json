@@ -3,8 +3,10 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve --port 4200 -o",
-    "build": "ng build",
+    "generate-env:dev": "NODE_ENV=development node scripts/generate-env.mjs",
+    "generate-env:prod": "NODE_ENV=production node scripts/generate-env.mjs",
+    "start": "npm run generate-env:dev && ng serve --configuration development --port 4200 -o",
+    "build": "npm run generate-env:prod && ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "server": "npx json-server db.json"
@@ -23,6 +25,7 @@
     "@stripe/stripe-js": "^10.5.0",
     "class-variance-authority": "^0.7.0",
     "cn": "^0.5.2",
+    "dotenv": "^18.0.10",
     "json-server": "^1.0.0-beta.15",
     "lucide-angular": "^1.0.0",
     "rxjs": "~7.8.0",
