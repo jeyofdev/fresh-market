@@ -3,3 +3,5 @@ export interface RegisterCredentials {
   email: string;
   password: string;
 }
+
+export interface LoginCredentials extends Omit<RegisterCredentials, 'fullName'> {}

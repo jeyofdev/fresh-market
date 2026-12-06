@@ -1,8 +1,9 @@
-import { CreateOrderPayload, OrderDocument } from '@features/order/models/order.model';
 import { Injectable, inject } from '@angular/core';
 
+import { CreateOrderPayload } from '@features/order/models/save-order-payload.model';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { OrderDocument } from '@features/order/models/order-document.model';
 
 @Injectable({
   providedIn: 'root',

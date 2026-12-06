@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 
 import { CategoryProductLink } from '@features/dashboard/models/category-product-link.model';
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
 import { FormsModule } from '@angular/forms';
 import { TableCell } from '@shared/ui/table/table-cell/table-cell';
 import { TableHead } from '@shared/ui/table/table-head/table-head';
@@ -15,13 +15,13 @@ import { TableTitle } from '@shared/ui/table/table-title/table-title';
   templateUrl: './category-table.html',
 })
 export class CategoryTable {
-  categories = input<CategoryShowcaseItem[]>([]);
+  categories = input<Category[]>([]);
   products = input<CategoryProductLink[]>([]);
   active = input<boolean>(false);
   showHeader = input<boolean>(true);
 
-  editCategory = output<CategoryShowcaseItem>();
-  deleteCategory = output<CategoryShowcaseItem>();
+  editCategory = output<Category>();
+  deleteCategory = output<Category>();
 
   readonly countLabel = computed(() => {
     const count = this.categoryRowsWithCount().length;

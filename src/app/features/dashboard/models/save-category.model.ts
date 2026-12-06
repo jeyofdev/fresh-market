@@ -1,4 +1,4 @@
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
 
-export type SaveCategory = Omit<CategoryShowcaseItem, 'id'>;
-export type UpdateCategory = Omit<CategoryShowcaseItem, 'id'>;
+export interface SaveCategory extends Omit<Category, 'id'> {}
+export interface UpdateCategory extends Omit<Category, 'id'> {}

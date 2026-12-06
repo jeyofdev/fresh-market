@@ -1,7 +1,7 @@
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
 
 import { CategoryService } from '@features/category/services/category.service';
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
 import { DashboardBreadcrumb } from '@features/dashboard/components/dashboard/dashboard-breadcrumb/dashboard-breadcrumb';
 import { DashboardHeader } from '@features/dashboard/components/section/dashboard-header-section/dashboard-header-section';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,7 @@ export class DashboardProductAdd {
   private readonly destroyRef = inject(DestroyRef);
   readonly router = inject(Router);
 
-  categories: WritableSignal<CategoryShowcaseItem[]> = signal([]);
+  categories: WritableSignal<Category[]> = signal([]);
   formValues = signal<Record<string, unknown>>({});
   readonly prefillProduct = signal<Partial<Product> | null | undefined>(undefined);
 

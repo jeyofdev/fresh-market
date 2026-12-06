@@ -7,7 +7,7 @@ import { FormsModule, NgForm, ValidationErrors } from '@angular/forms';
 
 import { Button } from '@shared/ui/button/button/button';
 import { CategoryFormField } from '@shared/types/type';
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
 import { FormSubmitButton } from '@shared/ui/button/form-submit-button/form-submit-button';
 import { SaveCategory } from '@features/dashboard/models/save-category.model';
 import { TextField } from '@shared/ui/form/fields/text-field/text-field';
@@ -18,7 +18,7 @@ import { TextField } from '@shared/ui/form/fields/text-field/text-field';
   templateUrl: './category-form.html',
 })
 export class CategoryForm {
-  editingCategory = input<CategoryShowcaseItem | null | undefined>(undefined);
+  editingCategory = input<Category | null | undefined>(undefined);
 
   saveCategory = output<SaveCategory>();
   cancelEdit = output<void>();

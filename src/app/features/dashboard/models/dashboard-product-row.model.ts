@@ -1,4 +1,4 @@
-export interface AdminProductRow {
+export interface DashboardProductRow {
   id: string | number;
   title: string;
   category: string;

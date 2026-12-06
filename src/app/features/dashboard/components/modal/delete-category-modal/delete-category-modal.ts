@@ -1,6 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
 import { ConfirmModal } from '@shared/ui/modal/confirm-modal/confirm-modal';
 
 @Component({
@@ -9,11 +9,11 @@ import { ConfirmModal } from '@shared/ui/modal/confirm-modal/confirm-modal';
   templateUrl: './delete-category-modal.html',
 })
 export class DeleteCategoryModal {
-  category = input.required<CategoryShowcaseItem>();
+  category = input.required<Category>();
   productCount = input<number>(0);
   submitting = input<boolean>(false);
 
-  confirmDelete = output<CategoryShowcaseItem>();
+  confirmDelete = output<Category>();
   cancel = output<void>();
 
   readonly associatedProductsText = computed(() => {

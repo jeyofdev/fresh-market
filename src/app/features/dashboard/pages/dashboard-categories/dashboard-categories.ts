@@ -14,7 +14,7 @@ import { finalize, tap } from 'rxjs';
 import { CategoryForm } from '@features/dashboard/components/form/category-form/category-form';
 import { CategoryRowLike } from '@features/dashboard/models/category-row-like.model';
 import { CategoryService } from '@features/category/services/category.service';
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
 import { CategoryTable } from '@features/dashboard/components/table/category-table/category-table';
 import { DashboardHeader } from '@features/dashboard/components/section/dashboard-header-section/dashboard-header-section';
 import { DeleteCategoryModal } from '@features/dashboard/components/modal/delete-category-modal/delete-category-modal';
@@ -34,18 +34,18 @@ export class DashboardCategories {
   private readonly productService = inject(ProductService);
   private readonly destroyRef = inject(DestroyRef);
 
-  categories = input<CategoryShowcaseItem[]>([]);
+  categories = input<Category[]>([]);
   products = input<Product[]>([]);
   activeTab = input<'products' | 'categories'>('categories');
 
-  categoriesChange = output<CategoryShowcaseItem[]>();
+  categoriesChange = output<Category[]>();
   saveCategory = output<SaveCategory>();
-  deleteCategory = output<CategoryShowcaseItem>();
+  deleteCategory = output<Category>();
 
-  readonly categoriesState: WritableSignal<CategoryShowcaseItem[]> = signal([]);
+  readonly categoriesState: WritableSignal<Category[]> = signal([]);
   readonly productsState: WritableSignal<Product[]> = signal([]);
-  readonly editingCategory: WritableSignal<CategoryShowcaseItem | null> = signal(null);
-  readonly categoryToDelete: WritableSignal<CategoryShowcaseItem | null> = signal(null);
+  readonly editingCategory: WritableSignal<Category | null> = signal(null);
+  readonly categoryToDelete: WritableSignal<Category | null> = signal(null);
   readonly isDeletingCategory: WritableSignal<boolean> = signal(false);
   readonly errorMessage: WritableSignal<string | null> = signal(null);
 
@@ -128,7 +128,7 @@ export class DashboardCategories {
     this.errorMessage.set(null);
     this.prefillCounter += 1;
 
-    const samples: Array<Omit<CategoryShowcaseItem, 'id'>> = [
+    const samples: Array<Omit<Category, 'id'>> = [
       {
         title: 'Légumes du potager',
         subtitle: 'Légumes frais cueillis en circuit court.',
@@ -227,7 +227,7 @@ export class DashboardCategories {
     this.categoryToDelete.set(null);
   }
 
-  getAssociatedProductCount(category: CategoryShowcaseItem): number {
+  getAssociatedProductCount(category: Category): number {
     const catId = String(category.id ?? '')
       .trim()
       .toLowerCase();
@@ -243,7 +243,7 @@ export class DashboardCategories {
     }).length;
   }
 
-  confirmDeleteCategory(category?: CategoryShowcaseItem | null): void {
+  confirmDeleteCategory(category?: Category | null): void {
     const target = category ?? this.categoryToDelete();
     if (!target?.id || this.isDeletingCategory()) {
       return;
@@ -302,7 +302,7 @@ export class DashboardCategories {
       const currentEditing = this.displayedCategories().find(
         (cat) => String(cat.id) === String(editingId),
       );
-      const updatedItem: CategoryShowcaseItem = {
+      const updatedItem: Category = {
         ...(currentEditing ?? {
           id: editingId,
           title: payload.title,
@@ -339,7 +339,7 @@ export class DashboardCategories {
     }
 
     const slug = this.toSlug(payload.title);
-    const itemToCreate: CategoryShowcaseItem = {
+    const itemToCreate: Category = {
       id: slug || crypto.randomUUID(),
       ...payload,
     };
@@ -365,7 +365,7 @@ export class DashboardCategories {
       });
   }
 
-  private findShowcaseCategory(target: CategoryRowLike): CategoryShowcaseItem | undefined {
+  private findShowcaseCategory(target: CategoryRowLike): Category | undefined {
     const idKey = String(target.id ?? '')
       .trim()
       .toLowerCase();

@@ -3,7 +3,7 @@ import { Component, DestroyRef, WritableSignal, computed, inject, signal } from 
 import { EMPTY, map, switchMap, tap } from 'rxjs';
 
 import { CategoryService } from '@features/category/services/category.service';
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
 import { DashboardBreadcrumb } from '@features/dashboard/components/dashboard/dashboard-breadcrumb/dashboard-breadcrumb';
 import { DashboardHeader } from '@features/dashboard/components/section/dashboard-header-section/dashboard-header-section';
 import { Product } from '@features/product/models/product.model';
@@ -28,7 +28,7 @@ export class DashboardProductEdit {
 
   private readonly destroyRef = inject(DestroyRef);
 
-  categories: WritableSignal<CategoryShowcaseItem[]> = signal([]);
+  categories: WritableSignal<Category[]> = signal([]);
   productId: WritableSignal<string> = signal<string>('');
   product = signal<Product | null>(null);
   formValues = signal<Record<string, unknown>>({});

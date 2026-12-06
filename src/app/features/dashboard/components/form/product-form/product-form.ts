@@ -12,7 +12,7 @@ import {
 } from '@shared/types/type';
 
 import { Button } from '@shared/ui/button/button/button';
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
 import { CheckboxField } from '@shared/ui/form/fields/checkbox-field/checkbox-field';
 import { FormSubmitButton } from '@shared/ui/button/form-submit-button/form-submit-button';
 import { Product } from '@features/product/models/product.model';
@@ -38,7 +38,7 @@ import { TextareaField } from '@shared/ui/form/fields/textarea-field/textarea-fi
 })
 export class ProductForm {
   mode = input<ProductFormMode>('create');
-  categories = input<CategoryShowcaseItem[]>([]);
+  categories = input<Category[]>([]);
   initialProduct = input<Product | null | undefined>(undefined);
 
   save = output<SaveProduct>();

@@ -1,17 +1,11 @@
-import {
-  CartDocument,
-  CartItem,
-  CartItemView,
-  CartServerItem,
-} from '@features/cart/model/cart-item-model';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Observable, forkJoin, of, throwError } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
 
 import { AuthService } from '@core/services/auth/auth.service';
-
-const PRODUCTS_API_URL = 'http://localhost:3000/products';
+import { CartDocument } from '@features/cart/model/cart-document.model';
+import { CartItemView } from '@features/cart/model/cart-item-model';
 
 @Injectable({
   providedIn: 'root',

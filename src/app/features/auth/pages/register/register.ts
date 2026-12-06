@@ -5,9 +5,8 @@ import { AuthConfirmation } from '@features/auth/components/auth-confirmation/au
 import { AuthService } from '@core/services/auth/auth.service';
 import { AuthSwitch } from '@features/auth/components/auth-switch/auth-switch';
 import { FormsModule } from '@angular/forms';
-import { RegisterCredentials } from '@features/auth/models/register-credentials.model';
+import { RegisterCredentials } from '@features/auth/models/auth-credentials.model';
 import { RegisterForm } from '@features/auth/components/forms/register-form/register-form';
-import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({

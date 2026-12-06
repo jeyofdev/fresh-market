@@ -2,13 +2,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Component, DestroyRef, WritableSignal, computed, inject, signal } from '@angular/core';
 import { catchError, forkJoin, of, switchMap, tap } from 'rxjs';
 
-import { AddToCartEvent } from '@features/cart/model/add-to-cart-event.model';
+import { AddToCart } from '@features/cart/model/add-to-cart.model';
 import { AuthService } from '@core/services/auth/auth.service';
 import { Breadcrumb } from '@shared/ui/breadcrumb/breadcrumb';
 import { Breadcrumb as BreadcrumbItem } from '@shared/models/breadcrumb.model';
 import { CartService } from '@features/cart/services/cart.service';
 import { CategoryService } from '@features/category/services/category.service';
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
 import { Product } from '@features/product/models/product.model';
 import { ProductDetailsSection } from '@features/product/components/section/product-details-section/product-details-section';
 import { ProductService } from '@features/product/services/product.service';
@@ -31,7 +31,7 @@ export class ProductDetails {
 
   product: WritableSignal<Product | null> = signal<Product | null>(null);
   relatedProducts = signal<Product[]>([]);
-  category: WritableSignal<CategoryShowcaseItem | null> = signal<CategoryShowcaseItem | null>(null);
+  category: WritableSignal<Category | null> = signal<Category | null>(null);
   categoryLabel: WritableSignal<string> = signal<string>('');
   isLoading: WritableSignal<boolean> = signal<boolean>(true);
   notFound: WritableSignal<boolean> = signal<boolean>(false);
@@ -150,7 +150,7 @@ export class ProductDetails {
     return items;
   });
 
-  onAddToCart(event: AddToCartEvent): void {
+  onAddToCart(event: AddToCart): void {
     if (!this.authService.isAuthenticated()) {
       void this.router.navigate(['/auth/login']);
       return;

@@ -1,21 +1,13 @@
-export interface ProductFormValues {
-  reference: string;
-  slug: string;
-  name: string;
+import { Product } from '@features/product/models/product.model';
+
+export interface ProductFormValues extends Omit<
+  Product,
+  'id' | 'category' | 'price' | 'stock' | 'stockStatus' | 'tags' | 'images'
+> {
   category: string;
   price: number | null;
-  unit: string;
   stock: number | null;
   stockStatus: string;
-  image: string;
-  images: string;
-  shortDescription: string;
-  description: string;
-  origin: string;
-  conservation: string;
-  packaging: string;
   tags: string;
-  isOrganic: boolean;
-  isFeatured: boolean;
-  createdAt: string;
+  images: string;
 }

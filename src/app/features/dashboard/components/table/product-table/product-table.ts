@@ -1,8 +1,8 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
-import { AdminCategoryFilterOption } from '@features/dashboard/models/admin-category-filter-option';
-import { AdminProductRow } from '@features/dashboard/models/admin-product-row.model';
 import { CurrencyPipe } from '@angular/common';
+import { DashboardCategoryFilterOption } from '@features/dashboard/models/admin-category-filter-option';
+import { DashboardProductRow } from '@features/dashboard/models/dashboard-product-row.model';
 import { FormsModule } from '@angular/forms';
 import { ProductPagination } from '@shared/ui/pagination/pagination';
 import { SelectField } from '@shared/ui/form/fields/select-field/select-field';
@@ -28,13 +28,13 @@ import { TableTitle } from '@shared/ui/table/table-title/table-title';
   templateUrl: './product-table.html',
 })
 export class ProductTable {
-  products = input<AdminProductRow[]>([]);
-  categories = input<AdminCategoryFilterOption[]>([]);
+  products = input<DashboardProductRow[]>([]);
+  categories = input<DashboardCategoryFilterOption[]>([]);
   active = input<boolean>(true);
   pageSize = input<number>(8);
 
-  editProduct = output<AdminProductRow>();
-  deleteProduct = output<AdminProductRow>();
+  editProduct = output<DashboardProductRow>();
+  deleteProduct = output<DashboardProductRow>();
 
   selectedCategoryFilter = signal<string>('all');
   currentPage = signal<number>(1);

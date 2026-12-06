@@ -1,8 +1,8 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
-import { AdminCategoryRow } from '@features/dashboard/models/admin-category-row.model';
-import { AdminProductRow } from '@features/dashboard/models/admin-product-row.model';
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { Category } from '@features/category/models/category.model';
+import { DashboardCategoryRow } from '@features/dashboard/models/dashboard-category-row.model';
+import { DashboardProductRow } from '@features/dashboard/models/dashboard-product-row.model';
 import { FormsModule } from '@angular/forms';
 import { ProductTable } from '@features/dashboard/components/table/product-table/product-table';
 import { RouterLink } from '@angular/router';
@@ -15,14 +15,14 @@ export type AdminTab = 'products' | 'categories';
   templateUrl: './dashboard-products-section.html',
 })
 export class DashboardProductsSection {
-  products = input<AdminProductRow[]>([]);
-  categories = input<AdminCategoryRow[]>([]);
+  products = input<DashboardProductRow[]>([]);
+  categories = input<DashboardCategoryRow[]>([]);
   initialTab = input<AdminTab>('products');
 
-  editProduct = output<AdminProductRow>();
-  deleteProduct = output<AdminProductRow>();
+  editProduct = output<DashboardProductRow>();
+  deleteProduct = output<DashboardProductRow>();
   saveCategory = output<{ name: string; editingId?: string | number }>();
-  deleteCategory = output<AdminCategoryRow>();
+  deleteCategory = output<DashboardCategoryRow>();
 
   activeTab = signal<AdminTab>('products');
   selectedCategoryFilter = signal<string>('all');
@@ -36,7 +36,7 @@ export class DashboardProductsSection {
     });
   }
 
-  readonly productShowcaseCategories = computed<CategoryShowcaseItem[]>(() =>
+  readonly productShowcaseCategories = computed<Category[]>(() =>
     this.categories().map((cat, index) => ({
       id:
         cat.id !== undefined && String(cat.id).trim() !== ''
@@ -105,14 +105,14 @@ export class DashboardProductsSection {
     this.selectedCategoryFilter.set(value);
   }
 
-  onDeleteCategoryFromTable(cat: CategoryShowcaseItem): void {
+  onDeleteCategoryFromTable(cat: Category): void {
     this.deleteCategory.emit({
       id: cat.id,
       title: cat.title,
     });
   }
 
-  startEditCategory(cat: AdminCategoryRow): void {
+  startEditCategory(cat: DashboardCategoryRow): void {
     this.editingCategoryId.set(cat.id ?? cat.title);
     this.categoryTitleInput.set(cat.title);
   }
@@ -134,13 +134,16 @@ export class DashboardProductsSection {
     this.cancelEditCategory();
   }
 
-  private getCategoryKey(cat: AdminCategoryRow): string {
+  private getCategoryKey(cat: DashboardCategoryRow): string {
     return String(cat.id ?? cat.title)
       .trim()
       .toLowerCase();
   }
 
-  private matchesProductToCategory(productCategory: string, category: AdminCategoryRow): boolean {
+  private matchesProductToCategory(
+    productCategory: string,
+    category: DashboardCategoryRow,
+  ): boolean {
     const prodCat = (productCategory ?? '').trim().toLowerCase();
     if (!prodCat) {
       return false;

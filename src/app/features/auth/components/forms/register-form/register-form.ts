@@ -4,7 +4,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { AuthFormField } from '@shared/ui/form/fields/auth-form-field/auth-form-field';
 import { FormGlobalError } from '@shared/ui/form/form-global-error/form-global-error';
 import { FormSubmitButton } from '@shared/ui/button/form-submit-button/form-submit-button';
-import { RegisterCredentials } from '@features/auth/models/register-credentials.model';
+import { RegisterCredentials } from '@features/auth/models/auth-credentials.model';
 
 @Component({
   selector: 'app-register-form',

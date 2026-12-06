@@ -1,6 +1,6 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
 
-import { AddToCartEvent } from '@features/cart/model/add-to-cart-event.model';
+import { AddToCart } from '@features/cart/model/add-to-cart.model';
 import { Button } from '@shared/ui/button/button/button';
 import { CurrencyPipe } from '@angular/common';
 import { Product } from '@features/product/models/product.model';
@@ -25,7 +25,7 @@ export class ProductDetailsSection {
   isSubmitting = input<boolean>(false);
   addedSuccess = input<boolean>(false);
 
-  addToCart = output<AddToCartEvent>();
+  addToCart = output<AddToCart>();
   removeFromCart = output<Product>();
 
   quantity = signal<number>(1);

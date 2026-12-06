@@ -5,7 +5,7 @@ import { AuthConfirmation } from '@features/auth/components/auth-confirmation/au
 import { AuthService } from '@core/services/auth/auth.service';
 import { AuthSwitch } from '@features/auth/components/auth-switch/auth-switch';
 import { FormsModule } from '@angular/forms';
-import { LoginCredentials } from '@features/auth/models/login-credentials.model';
+import { LoginCredentials } from '@features/auth/models/auth-credentials.model';
 import { LoginForm } from '@features/auth/components/forms/login-form/login-form';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 

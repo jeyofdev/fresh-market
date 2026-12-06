@@ -62,3 +62,11 @@ export type IconPosition = 'left' | 'right';
 export type ButtonSpacing = 'default' | 'large';
 
 export type ButtonColor = 'default' | 'primary' | 'danger' | 'success' | 'warning';
+
+export type CartStatus = 'ACTIVE' | 'ORDERED';
+
+export type RelatedProductBadgeVariant = 'success' | 'warning' | 'error';
+
+export type OrderPaymentPayloadStatus = 'SUCCEEDED_TEST';
+
+export type OrderPaymentPayloadProvider = 'stripe-simulated';

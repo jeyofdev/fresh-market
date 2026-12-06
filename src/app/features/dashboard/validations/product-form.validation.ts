@@ -1,4 +1,4 @@
-import { ProductFieldValidation } from '@shared/models/product-field-validation.model';
+import { ProductFieldValidation } from '@features/dashboard/models/product-field-validation.model';
 import { ProductFormField } from '@shared/types/type';
 import { ValidationErrors } from '@angular/forms';
 import { getFieldErrorMessage } from '@shared/validations/form-validation';

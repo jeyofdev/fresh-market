@@ -2,11 +2,11 @@ import { Component, DestroyRef, WritableSignal, computed, inject, signal } from 
 import { Router, RouterLink } from '@angular/router';
 import { finalize, tap } from 'rxjs';
 
-import { AdminCategoryRow } from '@features/dashboard/models/admin-category-row.model';
-import { AdminProductRow } from '@features/dashboard/models/admin-product-row.model';
+import { Category } from '@features/category/models/category.model';
 import { CategoryService } from '@features/category/services/category.service';
-import { CategoryShowcaseItem } from '@features/category/models/category-showcase-item.model';
+import { DashboardCategoryRow } from '@features/dashboard/models/dashboard-category-row.model';
 import { DashboardHeader } from '@features/dashboard/components/section/dashboard-header-section/dashboard-header-section';
+import { DashboardProductRow } from '@features/dashboard/models/dashboard-product-row.model';
 import { DashboardProductStatsSection } from '@features/dashboard/components/section/dashboard-product-stats-section/dashboard-product-stats-section';
 import { DashboardProductsSection } from '@features/dashboard/components/section/dashboard-products-section/dashboard-products-section';
 import { DeleteModal } from '@features/dashboard/components/modal/delete-product-modal/delete-product-modal';
@@ -32,7 +32,7 @@ export class DashboardHome {
   private readonly destroyRef = inject(DestroyRef);
   router: Router = inject(Router);
 
-  categories: WritableSignal<CategoryShowcaseItem[]> = signal([]);
+  categories: WritableSignal<Category[]> = signal([]);
   products: WritableSignal<Product[]> = signal<Product[]>([]);
 
   readonly productToDelete = signal<Product | null>(null);
@@ -44,7 +44,7 @@ export class DashboardHome {
 
   readonly alertCount = computed(() => this.products().filter((p) => p.stock <= 5).length);
 
-  readonly adminProductRows = computed<AdminProductRow[]>(() => {
+  readonly adminProductRows = computed<DashboardProductRow[]>(() => {
     const categoryTitleById = new Map<string, string>();
 
     for (const cat of this.categories()) {
@@ -66,7 +66,7 @@ export class DashboardHome {
     });
   });
 
-  readonly adminCategoryRows = computed<AdminCategoryRow[]>(() =>
+  readonly adminCategoryRows = computed<DashboardCategoryRow[]>(() =>
     this.categories().map((item, index) => ({
       id: item.id ?? index,
       title: item.title,
@@ -95,12 +95,12 @@ export class DashboardHome {
       .subscribe();
   }
 
-  onEditProduct(row: AdminProductRow): void {
+  onEditProduct(row: DashboardProductRow): void {
     const target = this.products().find((p) => p.id === row.id);
     this.router.navigateByUrl(`/dashboard/product/edit/${target?.id}`);
   }
 
-  onDeleteProduct(row: AdminProductRow): void {
+  onDeleteProduct(row: DashboardProductRow): void {
     const target = this.products().find((p) => String(p.id) === String(row.id));
     if (target) {
       this.productToDelete.set(target);
@@ -158,7 +158,7 @@ export class DashboardHome {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '');
 
-    const newCategory: CategoryShowcaseItem = {
+    const newCategory: Category = {
       id: slug || crypto.randomUUID(),
       title: event.name,
       subtitle: '',
@@ -170,7 +170,7 @@ export class DashboardHome {
     this.categories.update((list) => [...list, newCategory]);
   }
 
-  onDeleteCategory(row: AdminCategoryRow): void {
+  onDeleteCategory(row: DashboardCategoryRow): void {
     const catId = row.id !== undefined ? String(row.id).trim().toLowerCase() : '';
     const hasProducts =
       catId !== '' &&

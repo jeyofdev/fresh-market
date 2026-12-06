@@ -1,4 +1,4 @@
-export interface CategoryShowcaseItem {
+export interface Category {
   id: string;
   title: string;
   subtitle: string;
