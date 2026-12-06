@@ -46,3 +46,6 @@ Thumbs.db
 
 .env
 /**/.env
+
+/src/environments/environment.development.ts
+/src/environments/environment.ts
