@@ -1,7 +1,19 @@
-import { config } from 'dotenv';
-import { writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs';
 
-config();
+import { config } from 'dotenv';
+import { fileURLToPath } from 'node:url';
+
+const scriptDirectory = dirname(fileURLToPath(import.meta.url));
+const projectRoot = dirname(scriptDirectory);
+
+const envPath = join(projectRoot, '.env');
+
+const { error } = config({ path: envPath });
+
+if (error) {
+  throw new Error(`Impossible de charger ${envPath}`, { cause: error });
+}
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -10,7 +22,7 @@ const apiUrl = isProduction ? process.env.API_URL_PRODUCTION : process.env.API_U
 const stripePublishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
 
 if (!apiUrl || !stripePublishableKey) {
-  throw new Error('Variables d’environnement manquantes.');
+  throw new Error('Variables d’environnement Angular manquantes.');
 }
 
 const content = `export const environment = {
@@ -20,10 +32,12 @@ const content = `export const environment = {
 };
 `;
 
-const targetFile = isProduction
-  ? 'src/environments/environment.ts'
-  : 'src/environments/environment.development.ts';
+const fileName = isProduction ? 'environment.ts' : 'environment.development.ts';
 
-writeFileSync(targetFile, content);
+const targetFile = join(projectRoot, 'src', 'environments', fileName);
+
+mkdirSync(dirname(targetFile), { recursive: true });
+
+writeFileSync(targetFile, content, 'utf8');
 
 console.log(`Environment ${isProduction ? 'production' : 'development'} généré.`);
