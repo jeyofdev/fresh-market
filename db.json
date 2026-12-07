@@ -578,13 +578,13 @@
       "userId": "y1r8dHYBaL8",
       "items": [
         {
-          "productId": "prod-002",
-          "quantity": 1
+          "productId": "prod-003",
+          "quantity": 3
         }
       ],
       "status": "ACTIVE",
       "createdAt": "2026-12-01T10:30:00",
-      "updatedAt": "2026-12-06T20:12:43"
+      "updatedAt": "2026-12-06T20:21:25"
     },
     {
       "id": "cart-002",

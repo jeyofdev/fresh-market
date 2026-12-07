@@ -6,9 +6,7 @@ import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 
-// -----------------------------------------------------------------------------
 // Configuration
-// -----------------------------------------------------------------------------
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 
@@ -38,9 +36,7 @@ console.log('[START] Stripe server configuration', {
       : 'UNKNOWN',
 });
 
-// -----------------------------------------------------------------------------
 // Helpers
-// -----------------------------------------------------------------------------
 
 const log = (requestId, step, data = {}) => {
   console.log(`[${requestId}] ${step}`, data);
@@ -81,9 +77,7 @@ const readBody = (req) =>
     req.on('error', reject);
   });
 
-// -----------------------------------------------------------------------------
 // Stripe Customer
-// -----------------------------------------------------------------------------
 
 const getOrCreateCustomer = async (data, requestId) => {
   const { customerName, customerEmail } = data;
@@ -115,9 +109,7 @@ const getOrCreateCustomer = async (data, requestId) => {
   });
 };
 
-// -----------------------------------------------------------------------------
 // Server
-// -----------------------------------------------------------------------------
 
 const server = createServer(async (req, res) => {
   const requestId = randomUUID().slice(0, 8);
@@ -151,9 +143,7 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
 
   try {
-    // -------------------------------------------------------------------------
     // GET /health
-    // -------------------------------------------------------------------------
 
     if (req.method === 'GET' && url.pathname === '/health') {
       log(requestId, 'HEALTH - OK');
@@ -164,16 +154,13 @@ const server = createServer(async (req, res) => {
       });
     }
 
-    // -------------------------------------------------------------------------
     // POST /api/payments/create-intent
-    // -------------------------------------------------------------------------
 
     if (req.method === 'POST' && url.pathname === '/api/payments/create-intent') {
       log(requestId, 'PAYMENT INTENT - Début');
 
       const data = await readBody(req);
 
-      // Ne jamais afficher de données sensibles complètes.
       log(requestId, 'PAYLOAD reçu', {
         amount: data.amount,
         customerName: Boolean(data.customerName),
@@ -206,7 +193,8 @@ const server = createServer(async (req, res) => {
         });
       }
 
-      // Création ou récupération du Customer
+      // create ou get Customer
+
       log(requestId, 'CUSTOMER - Début');
 
       const customer = await getOrCreateCustomer(
@@ -221,7 +209,7 @@ const server = createServer(async (req, res) => {
         customerId: customer.id,
       });
 
-      // Création du PaymentIntent
+      // create PaymentIntent
       log(requestId, 'PAYMENT INTENT - Création Stripe', {
         amount,
         currency: 'eur',
@@ -261,9 +249,7 @@ const server = createServer(async (req, res) => {
       });
     }
 
-    // -------------------------------------------------------------------------
     // PATCH /api/payments/update-description
-    // -------------------------------------------------------------------------
 
     if (req.method === 'PATCH' && url.pathname === '/api/payments/update-description') {
       log(requestId, 'UPDATE DESCRIPTION - Début');
@@ -316,10 +302,6 @@ const server = createServer(async (req, res) => {
     });
   }
 });
-
-// -----------------------------------------------------------------------------
-// Start
-// -----------------------------------------------------------------------------
 
 server.listen(PORT, () => {
   console.log(`Stripe server running: http://localhost:${PORT}`);
